@@ -23,6 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
 :root {
   --bg: #14110f; --panel: #221b16; --ink: #f2ead9; --muted: #b3a491; --line: #3b2f25;
@@ -30,12 +31,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --display: "Anton", Impact, sans-serif; --body: "Barlow", system-ui, sans-serif;
   --mono: "Space Mono", ui-monospace, Consolas, monospace; color-scheme: dark;
 }
+/* light: the system's choice unless the corner button picked one (kept in the browser) */
+:root[data-theme=light] {
+  --bg: #f5efe4; --panel: #fffaf2; --ink: #211a14; --muted: #6a5a48; --line: #dccdb6;
+  --orange: #a8480c; --orange-soft: #fbe4d0; --plate: #ede3d2; --gold: #8a5300; color-scheme: light;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) {
+  --bg: #f5efe4; --panel: #fffaf2; --ink: #211a14; --muted: #6a5a48; --line: #dccdb6;
+  --orange: #a8480c; --orange-soft: #fbe4d0; --plate: #ede3d2; --gold: #8a5300; color-scheme: light;
+} }
+.theme { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.theme:hover { border-color: var(--muted); }
+.theme:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); }
 main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 18px; }
 h1 { font: 400 clamp(30px, 7vw, 46px)/1.05 var(--display); letter-spacing: .02em; margin: 0; text-transform: uppercase; }
 h1 span { color: var(--orange); }
-.brand { display: flex; align-items: center; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
 .brand img { height: 88px; width: auto; flex: none; }
 @media (max-width: 520px) { .brand img { height: 64px; } }
 .sub { color: var(--muted); margin: 6px 0 0; max-width: 64ch; }
@@ -102,9 +116,26 @@ h2 { font: 400 22px var(--display); letter-spacing: .04em; text-transform: upper
 #shot { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--plate); color: var(--ink); max-width: 96vw; max-height: 94vh; }
 body:has(#shot[open]) { overflow: hidden; }
 #shot::backdrop { background: rgb(0 0 0 / .8); }
-#shot figure { margin: 0; display: grid; gap: 8px; padding: 12px; cursor: zoom-out; }
-#shot img { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 70px); width: auto; height: auto; object-fit: contain; image-rendering: pixelated; justify-self: center; }
-#shot figcaption { font: 700 16px var(--body); text-align: center; padding-right: 32px; }
+#shot figure { margin: 0; display: grid; gap: 8px; padding: 12px; }
+.stage { position: relative; justify-self: center; cursor: zoom-out; }
+.stage.cmp { cursor: ew-resize; touch-action: none; }
+#shot img { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 120px); width: auto; height: auto; object-fit: contain; image-rendering: pixelated; }
+#shot-cmp { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: fill !important; }
+.split { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--orange); pointer-events: none; }
+.side { position: absolute; bottom: 6px; font: 700 12px var(--body); padding: 2px 7px; border-radius: 4px; background: rgb(0 0 0 / .7); color: #fff; pointer-events: none; }
+.side.l { left: 6px; } .side.r { right: 6px; }
+#shot figcaption { font: 700 16px var(--body); text-align: center; padding: 0 32px; }
+#shot figcaption small { color: var(--muted); font-weight: 600; }
+.shot-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 0 12px 12px; font-size: 15px; }
+.shot-bar button, .shot-bar select, .sounds-bar button { font: 600 15px var(--body); padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.shot-bar button:disabled { opacity: .4; cursor: default; }
+.shot-bar :focus-visible, .sounds-bar :focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+#shot-n { color: var(--muted); min-width: 4.5em; text-align: center; }
+/* every announcer clip in one place */
+#sounds h3 { font: 700 16px var(--body); color: var(--ink); margin: 14px 0 6px; }
+.sounds-bar { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.srow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); }
+.srow span { min-width: 12em; flex: 1 1 12em; color: var(--muted); }
 .shot-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); font: 700 16px var(--body); cursor: pointer; }
 .shot-close:focus-visible { outline: 2px solid var(--orange); }
@@ -129,18 +160,19 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
 </style>
 </head>
 <body>
+<button type="button" class="theme" id="theme"></button>
 <main>
   <header>
-    <div class="brand"><img id="brand-logo" src="img/logo_nbajam.png" width="209" height="190" alt=""><h1>NBA Jam &amp; Hangtime <span>Secret Codes</span></h1></div>
+    <div class="brand"><img id="brand-logo" src="img/logo_nbajam.webp" width="209" height="190" alt=""><h1>NBA Jam &amp; Hangtime <span>Secret Codes</span></h1></div>
     <p class="sub">Every secret character and hidden code for NBA Jam, Tournament Edition and NBA Hangtime, read from the
       games' own code and tested in emulators. <b>★ New</b> marks codes that no published list had.
-      Got an NBA Jam password? <a href="./">Check it here</a>.</p>
+      Got an NBA Jam password? <a href="./">Check it here</a>. Hear every announcer clip in the <a href="#sounds" id="to-sounds">Sound room</a>.</p>
   </header>
 
   <div class="gcards" role="group" aria-label="Game">
-    <button type="button" class="gcard" data-game="0" aria-pressed="true"><img src="img/logo_nbajam.png" width="209" height="190" alt="">NBA Jam<small>6 versions</small></button>
-    <button type="button" class="gcard" data-game="1" aria-pressed="false"><img src="img/logo_te.png" width="395" height="254" alt="">Tournament Edition<small>10 versions</small></button>
-    <button type="button" class="gcard" data-game="2" aria-pressed="false"><img src="img/logo_hangtime.png" width="311" height="154" alt="">Hangtime<small>6 versions</small></button>
+    <button type="button" class="gcard" data-game="0" aria-pressed="true"><img src="img/logo_nbajam.webp" width="209" height="190" alt="">NBA Jam<small>6 versions</small></button>
+    <button type="button" class="gcard" data-game="1" aria-pressed="false"><img src="img/logo_te.webp" width="395" height="254" alt="">Tournament Edition<small>10 versions</small></button>
+    <button type="button" class="gcard" data-game="2" aria-pressed="false"><img src="img/logo_hangtime.webp" width="311" height="154" alt="">Hangtime<small>6 versions</small></button>
   </div>
 
   <div class="bar">
@@ -188,8 +220,19 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
   </div>
   <p class="hint" id="sum" aria-live="polite"></p>
   <div id="codes"></div>
-  <dialog id="shot" aria-label="Screenshot"><figure><img id="shot-img" alt=""><figcaption id="shot-cap"></figcaption></figure>
+  <dialog id="shot" aria-label="Screenshot"><figure><div class="stage" id="stage"><img id="shot-img" alt=""><img id="shot-cmp" alt="" hidden>
+      <div class="split" id="split" hidden></div><span class="side l" id="side-l" hidden></span><span class="side r" id="side-r" hidden></span></div>
+      <figcaption id="shot-cap"></figcaption></figure>
+    <div class="shot-bar"><button type="button" id="shot-prev" aria-label="Previous picture">‹ Prev</button><span id="shot-n" aria-live="polite"></span>
+      <button type="button" id="shot-next" aria-label="Next picture">Next ›</button>
+      <select id="shot-vs" aria-label="Compare with another version" hidden></select></div>
     <button type="button" class="shot-close" aria-label="Close">✕</button></dialog>
+
+  <details id="sounds">
+    <summary>Sound room</summary>
+    <div class="sounds-bar"><button type="button" id="play-all">▶ Play all</button><span id="sounds-n"></span></div>
+    <div id="sounds-list"></div>
+  </details>
 
   <details>
     <summary>Where these come from</summary>
@@ -199,7 +242,7 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
       <a href="https://github.com/maxxthunder/nbajam/tree/main/docs">research notes</a>.</p>
   </details>
 
-  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.7.4</a></footer>
+  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.8.0</a></footer>
 </main>
 <script>
 // Card: [title, where, input, new?, note]. Input: "ini:MJT|Mar 22" = initials (and birthday);
@@ -958,15 +1001,18 @@ const SHOT_FULL = { 'shots/ht_unused_anim': 'full/ht_unused_anim', 'shots/te32x_
   'hangtime/snes_ball_flash': 'full/snes_ball_flash', 'hangtime/gen_aba': 'full/gen_aba', 'hangtime/gen_rooftop': 'hangtime/gen_rooftop',
   'hangtime/gen_hawaii': 'hangtime/gen_hawaii', 'hangtime/gen_credits': 'hangtime/gen_credits',
   'shots/arcade_stats_menu': 'full/arcade_stats_menu', 'shots/te_secret_menu': 'full/te_secret_menu' };
+const clipBtn = (c, label) => `<button type="button" class="play" data-src="audio/${c.includes('_') ? c : 'genesis_' + c.toLowerCase()}.mp3">▶ ${esc(label)}</button>`;
+// pictures load as lossless WebP (tools/webp.py); a browser or a picture without one falls back to the PNG
+addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, '.png'); }, true);
 const shotOf = pic => pic && (SHOT_FULL[pic] || (pic.startsWith('shots/') ? pic : null));
 function card([title, where, input, isNew, note, pic, clips], plat) {
   const el = document.createElement('article');
   el.className = 'code-card';
   const how = input.startsWith('ini:') || input.startsWith('pw:') ? chips(input.slice(input.indexOf(':') + 1).split('|'))
     : input.includes(', ') ? chips(input.split(', ')) : chips([input], 'words');
-  el.innerHTML = `${isNew ? '<span class="badge">★ New</span>' : ''}${pic ? `<img class="pic${pic.includes('/') ? ' pic-' + pic.split('/')[0] : ''}${shotOf(pic) ? ' zoomable' : ''}" src="img/${pic.includes('/') ? pic : 'arcade/' + pic}.png" ${shotOf(pic) ? `data-full="img/${shotOf(pic)}.png" tabindex="0" role="button" alt="Enlarge screenshot: ${esc(title)}"` : 'alt=""'} loading="lazy">` : ''}<h3>${esc(title)}</h3>
+  el.innerHTML = `${isNew ? '<span class="badge">★ New</span>' : ''}${pic ? `<img class="pic${pic.includes('/') ? ' pic-' + pic.split('/')[0] : ''}${shotOf(pic) ? ' zoomable' : ''}" src="img/${pic.includes('/') ? pic : 'arcade/' + pic}.webp" ${shotOf(pic) ? `data-full="img/${shotOf(pic)}.webp" data-pic="${esc(pic)}" tabindex="0" role="button" alt="Enlarge screenshot: ${esc(title)}"` : 'alt=""'} loading="lazy">` : ''}<h3>${esc(title)}</h3>
     <p class="where">${esc(where)}</p>${how}${clips ? `<div class="clips">${clips.map(([c, label]) =>
-      `<button type="button" class="play" data-src="audio/${c.includes('_') ? c : 'genesis_' + c.toLowerCase()}.mp3">▶ ${esc(label)}</button>`).join('')}</div>` : ''}${note || plat === 'te' && pic && !pic.startsWith('shots/') ? `<p class="note">${esc([note, plat === 'te' && pic && !pic.startsWith('shots/') ? 'Plays with the stats of the player it replaces.' : ''].filter(Boolean).join(' '))}</p>` : ''}`;
+      clipBtn(c, label)).join('')}</div>` : ''}${note || plat === 'te' && pic && !pic.startsWith('shots/') ? `<p class="note">${esc([note, plat === 'te' && pic && !pic.startsWith('shots/') ? 'Plays with the stats of the player it replaces.' : ''].filter(Boolean).join(' '))}</p>` : ''}`;
   el.dataset.text = (title + ' ' + input).toLowerCase();
   return el;
 }
@@ -1014,20 +1060,80 @@ $('plat').addEventListener('change', () => {
   const bar = document.querySelector('.bar'), top = $('sum').getBoundingClientRect().top + scrollY - bar.offsetHeight - 8;
   if (getComputedStyle(bar).position === 'sticky' && scrollY > top) scrollTo({ top });
 });
-let clip;
-$('codes').addEventListener('click', e => {
-  const b = e.target.closest('.play');
-  if (!b) return;
+// one clip at a time; Play all in the Sound room plays the queue through
+let clip, queue = [];
+const playAll = $('play-all');
+function stopAll() { queue = []; playAll.textContent = '▶ Play all'; }
+function play(b) {
   clip?.pause();
   document.querySelectorAll('.play.on').forEach(x => x.classList.remove('on'));
-  clip = new Audio(b.dataset.src);
+  const a = clip = new Audio(b.dataset.src);
   b.classList.add('on');
-  clip.onended = () => b.classList.remove('on');
-  clip.play().catch(() => b.classList.remove('on'));
+  const next = () => { if (clip !== a) return; b.classList.remove('on'); if (queue.length) play(queue.shift()); else stopAll(); };
+  a.onended = next;
+  a.play().catch(next);
+}
+document.addEventListener('click', e => { const b = e.target.closest('.play'); if (b) { stopAll(); play(b); } });
+playAll.addEventListener('click', () => {
+  if (queue.length || playAll.textContent.startsWith('■')) { stopAll(); clip?.pause(); document.querySelectorAll('.play.on').forEach(x => x.classList.remove('on')); return; }
+  const all = [...new Map([...$('sounds-list').querySelectorAll('.play')].map(b => [b.dataset.src, b])).values()];
+  playAll.textContent = '■ Stop';
+  queue = all.slice(1);
+  play(all[0]);
 });
-function openShot(img) {
+const VER = Object.fromEntries([...document.querySelectorAll('#plat input')].map(x => [x.value, x.getAttribute('aria-label')]));
+{ let n = 0;
+  $('sounds-list').innerHTML = Object.keys(VER).map(plat => {
+    const seen = new Set(), rows = GROUPS[plat].flatMap(([, , list]) => list)
+      .filter(c => Array.isArray(c) && c[6]?.length && !seen.has(c[0] + JSON.stringify(c[6])) && seen.add(c[0] + JSON.stringify(c[6])));
+    n += rows.reduce((k, c) => k + c[6].length, 0);
+    return rows.length ? `<h3>${esc(VER[plat])}</h3>` + rows.map(c => `<div class="srow"><span>${esc(c[0])}</span>${c[6].map(([f, l]) => clipBtn(f, l)).join('')}</div>`).join('') : '';
+  }).join('');
+  $('sounds-n').className = 'hint'; $('sounds-n').textContent = `${n} clips`; }
+$('to-sounds').addEventListener('click', e => { e.preventDefault(); $('sounds').open = true; $('sounds').scrollIntoView(); });
+
+// the viewer steps through the pictures shown, and can lay the same card's picture from another version of the game over it
+const curPlat = () => document.querySelector('#plat input:checked').value;
+let shots = [], at = 0;
+function cmpList(title) {
+  const fam = document.querySelector('#plat input:checked').closest('.game');
+  return [...fam.querySelectorAll('input')].map(x => x.value).filter(p => p !== curPlat()).flatMap(p => {
+    const c = GROUPS[p].flatMap(([, , list]) => list).find(c => Array.isArray(c) && c[0] === title && shotOf(c[5]));
+    return c ? [[p, `img/${shotOf(c[5])}.webp`]] : [];
+  });
+}
+function setSplit(x) {
+  $('shot-cmp').style.clipPath = `inset(0 0 0 ${x}%)`;
+  $('split').style.left = x + '%';
+}
+function compare() {
+  const v = $('shot-vs').value, on = !!v;
+  ['shot-cmp', 'split', 'side-l', 'side-r'].forEach(id => { $(id).hidden = !on; });
+  $('stage').classList.toggle('cmp', on);
+  if (!on) return;
+  $('shot-cmp').src = v;
+  $('side-l').textContent = VER[curPlat()].split(', ').pop();
+  $('side-r').textContent = $('shot-vs').selectedOptions[0].textContent.split(', ').pop();
+  setSplit(50);
+}
+function showShot(i) {
+  at = i;
+  const img = shots[i], title = img.closest('.code-card').querySelector('h3').textContent, keep = $('shot-vs').selectedOptions[0]?.textContent;
   $('shot-img').src = img.dataset.full;
-  $('shot-cap').textContent = img.closest('.code-card').querySelector('h3').textContent;
+  $('shot-cap').innerHTML = `${esc(title)} <small>· ${esc(VER[curPlat()])}</small>`;
+  $('shot-n').textContent = `${i + 1} of ${shots.length}`;
+  $('shot-prev').disabled = i === 0; $('shot-next').disabled = i === shots.length - 1;
+  const list = cmpList(title);
+  $('shot-vs').hidden = !list.length;
+  $('shot-vs').innerHTML = '<option value="">Compare with…</option>' + list.map(([p, src]) => `<option value="${esc(src)}">${esc(VER[p])}</option>`).join('');
+  const o = [...$('shot-vs').options].find(o => o.value && o.textContent === keep);
+  if (o) o.selected = true;
+  compare();
+}
+function openShot(img) {
+  shots = [...$('codes').querySelectorAll('.zoomable')];
+  $('shot-vs').value = '';
+  showShot(shots.indexOf(img));
   $('shot').showModal();
 }
 $('codes').addEventListener('click', e => { const z = e.target.closest('.zoomable'); if (z) openShot(z); });
@@ -1035,12 +1141,37 @@ $('codes').addEventListener('keydown', e => {
   const z = e.target.closest('.zoomable');
   if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openShot(z); }
 });
-$('shot').addEventListener('click', () => $('shot').close());
+$('shot-prev').addEventListener('click', () => showShot(at - 1));
+$('shot-next').addEventListener('click', () => showShot(at + 1));
+$('shot-vs').addEventListener('change', compare);
+$('shot').addEventListener('keydown', e => {
+  if (e.target.matches('select')) return;
+  if (e.key === 'ArrowLeft' && at > 0) showShot(at - 1);
+  if (e.key === 'ArrowRight' && at < shots.length - 1) showShot(at + 1);
+});
+// a click on the backdrop or a plain picture closes; on a comparison, a drag moves the split
+$('shot').addEventListener('click', e => { if (e.target === $('shot') || e.target.closest('.stage:not(.cmp)')) $('shot').close(); });
+$('shot').querySelector('.shot-close').addEventListener('click', () => $('shot').close());
+$('stage').addEventListener('pointerdown', e => {
+  if (!$('stage').classList.contains('cmp')) return;
+  const move = ev => { const r = $('stage').getBoundingClientRect(); setSplit(Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100))); };
+  move(e); $('stage').setPointerCapture(e.pointerId);
+  $('stage').onpointermove = move;
+  $('stage').onpointerup = () => { $('stage').onpointermove = null; };
+});
 // small screens open at a whole multiple of their size, as large as fits
 $('shot-img').addEventListener('load', e => {
-  const img = e.target, k = Math.max(1, Math.floor(Math.min((innerWidth * .96 - 26) / img.naturalWidth, (innerHeight * .94 - 70) / img.naturalHeight)));
+  const img = e.target, k = Math.max(1, Math.floor(Math.min((innerWidth * .96 - 26) / img.naturalWidth, (innerHeight * .94 - 120) / img.naturalHeight)));
   img.style.width = img.naturalWidth * k + 'px';
 });
+const SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>', MOON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+// the corner button picks light or dark and keeps it in the browser
+{ const b = $('theme'), root = document.documentElement, mq = matchMedia('(prefers-color-scheme: light)');
+  const dark = () => (root.dataset.theme || (mq.matches ? 'light' : 'dark')) === 'dark';
+  const sync = () => { const d = dark(); b.innerHTML = d ? SUN : MOON; b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); };
+  b.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} sync(); });
+  mq.addEventListener('change', sync);
+  sync(); }
 $('q').addEventListener('input', show);
 // / jumps to the search box, unless something that takes typing has focus
 document.addEventListener('keydown', e => {

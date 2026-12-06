@@ -2,6 +2,16 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.8.0 (2026-12-05)
+- **Codes page:** a picture viewer: Prev and Next (or the arrow keys) step through the pictures on show, and
+  "Compare with" lays the same card's picture from another version of the game over it, with a split to drag.
+- **Codes page:** a Sound room with every announcer clip by version, and Play all.
+- **Codes page and Checker:** a light mode, following the system's setting until the corner button picks one, which
+  the browser remembers.
+- **Codes page:** pictures load as lossless WebP, about a quarter smaller, and fall back to the PNG.
+- **Site:** a wrong address leads to the codes page, or to the checker if it names the checker.
+- **README:** a check, run on every push, that every picture and sound the codes page points to is there.
+
 ## 1.7.4 (2026-11-10)
 - **Codes page:** grand champion endings for the N64, PlayStation and Genesis Hangtime, with pictures. N64 and
   PlayStation share a trophy screen and Tournament Edition's "play on" text, and play it only in tournament mode.

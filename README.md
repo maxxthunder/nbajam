@@ -1,6 +1,6 @@
 # NBA Jam and NBA Hangtime: Secret Codes and Password Checker
 
-**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp;[![v1.7.4](https://img.shields.io/badge/version-1.7.4-e8742c)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp;[![v1.8.0](https://img.shields.io/badge/version-1.8.0-e8742c)](CHANGELOG.md)
 
 <p align="center">
   <img src="tools/img/logo_nbajam.png" alt="NBA Jam" height="96">
@@ -193,11 +193,13 @@ python tools/nbajam_te_password.py RAT BZZ6DZ37KY
 |------|----------|
 | `tools/nbajam_codes.html` | The secret codes page |
 | `tools/img/`, `tools/audio/` | Portraits, logos and announcer clips for the codes page |
+| `tools/webp.py` | Makes the WebP copy the codes page loads beside each PNG in `tools/img/` (rerun after adding a picture) |
 | `tools/nbajam_password_checker.html` | The checker web page |
 | `tools/nbajam_password.py` | NBA Jam password decoder and encoder |
 | `tools/nbajam_te_password.py` | Tournament Edition (Game Boy, Game Gear) password decoder and encoder |
 | `tools/check_checker.py` | Checks that the page's JavaScript agrees with both Python tools (needs Node.js) |
 | `tools/check_codes.py` | Decodes every password on the codes page and in the README and checks it against the record it's listed with |
+| `tools/check_assets.mjs` | Checks that every picture and sound the codes page points to is in `tools/img/` and `tools/audio/`, as WebP and PNG |
 | `tools/nbajam_romcheck.py` | Checks `nbajam_password.py` against the game's own code in Mesen 2 (needs the ROM) |
 | `tools/disasm.py`, `tools/reasm.py` | SNES disassembler and reassembler |
 | `tools/arcade_gfx.py` | Arcade image decoder for NBA Jam, Tournament Edition and NBA Hangtime: every image in the graphics chips, and which ones nothing points to |

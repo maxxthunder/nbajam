@@ -27,6 +27,8 @@ jobs:
           for f in tools/nbajam_codes.html tools/nbajam_password_checker.html; do
             node -e "const s=require('fs').readFileSync('$f','utf8'); new Function([...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n'))" || { echo "$f script doesn't parse"; exit 1; }
           done
+      - name: Every picture and sound on the codes page is there
+        run: node tools/check_assets.mjs
       - name: Every password on the codes page and in the README decodes to its record
         run: python tools/check_codes.py
       - name: Page footer and README badge match the CHANGELOG version
@@ -52,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect the page
-        run: mkdir site && cp tools/nbajam_password_checker.html site/index.html && cp tools/nbajam_codes.html site/codes.html && cp tools/sitemap.xml site/sitemap.xml && cp -r tools/img site/img && cp -r tools/audio site/audio
+        run: mkdir site && cp tools/nbajam_password_checker.html site/index.html && cp tools/nbajam_codes.html site/codes.html && cp tools/sitemap.xml site/sitemap.xml && cp tools/404.html site/404.html && cp -r tools/img site/img && cp -r tools/audio site/audio
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
