@@ -2,6 +2,11 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.10.0 (2026-12-06)
+- **Codes page:** a Print button, beside the search box, prints a cheat sheet of the version on show: black on white,
+  one line per code with where and what to press, and the codes the search and filter leave if either is set. The
+  browser's own Print gives the same sheet.
+
 ## 1.9.0 (2026-12-06)
 - **Codes page:** links: the address names the version on show (`codes.html#htn64`), and a button beside each card's
   title copies a link that opens the page at that card.
