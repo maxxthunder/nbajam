@@ -1,0 +1,14 @@
+{
+  "name": "NBA Jam & Hangtime Secret Codes",
+  "short_name": "NBA Jam Codes",
+  "description": "Every secret character and hidden code for NBA Jam, Tournament Edition and NBA Hangtime, and an NBA Jam password checker.",
+  "start_url": "codes.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14110f",
+  "theme_color": "#14110f",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

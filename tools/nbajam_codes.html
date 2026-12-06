@@ -20,6 +20,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maxxthunder.github.io/nbajam/codes.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14110f">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
@@ -88,6 +91,11 @@ h2 { font: 400 22px var(--display); letter-spacing: .04em; text-transform: upper
 .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
 .code-card { position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 7px; align-content: start; }
 .code-card h3 { font: 700 17px var(--body); margin: 0; }
+.clink { margin-left: 4px; padding: 2px 3px; vertical-align: -2px; background: none; border: 0; border-radius: 4px; color: var(--muted); cursor: pointer; }
+.clink:hover, .clink.done { color: var(--orange); }
+.clink:focus-visible { outline: 2px solid var(--orange); }
+.code-card.hit { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+.group h2 a { font: 600 15px var(--body); letter-spacing: 0; text-transform: none; color: var(--orange); margin-left: 8px; }
 .code-card .where { color: var(--muted); font-size: 14px; margin: 0; }
 .code-card .note { color: var(--muted); font-size: 14px; margin: 0; }
 /* "★ New" hangs from the card's top edge like a tab; the title keeps clear of it */
@@ -242,7 +250,7 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
       <a href="https://github.com/maxxthunder/nbajam/tree/main/docs">research notes</a>.</p>
   </details>
 
-  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.8.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.9.0</a></footer>
 </main>
 <script>
 // Card: [title, where, input, new?, note]. Input: "ini:MJT|Mar 22" = initials (and birthday);
@@ -1005,18 +1013,30 @@ const clipBtn = (c, label) => `<button type="button" class="play" data-src="audi
 // pictures load as lossless WebP (tools/webp.py); a browser or a picture without one falls back to the PNG
 addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, '.png'); }, true);
 const shotOf = pic => pic && (SHOT_FULL[pic] || (pic.startsWith('shots/') ? pic : null));
-function card([title, where, input, isNew, note, pic, clips], plat) {
+// every card's link name: its title, with -2, -3 for a title that comes again in the same version
+const SLUG = new Map();
+for (const [plat, groups] of Object.entries(GROUPS)) { const used = {};
+  for (const [, , list] of groups) for (const c of list) if (Array.isArray(c)) {
+    const b = c[0].toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    used[b] = (used[b] || 0) + 1;
+    SLUG.set(c, used[b] > 1 ? `${b}-${used[b]}` : b);
+  } }
+const LINK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+function card(c, plat) {
+  const [title, where, input, isNew, note, pic, clips] = c;
   const el = document.createElement('article');
   el.className = 'code-card';
+  el.dataset.plat = plat; el.dataset.slug = SLUG.get(c);
   const how = input.startsWith('ini:') || input.startsWith('pw:') ? chips(input.slice(input.indexOf(':') + 1).split('|'))
     : input.includes(', ') ? chips(input.split(', ')) : chips([input], 'words');
-  el.innerHTML = `${isNew ? '<span class="badge">★ New</span>' : ''}${pic ? `<img class="pic${pic.includes('/') ? ' pic-' + pic.split('/')[0] : ''}${shotOf(pic) ? ' zoomable' : ''}" src="img/${pic.includes('/') ? pic : 'arcade/' + pic}.webp" ${shotOf(pic) ? `data-full="img/${shotOf(pic)}.webp" data-pic="${esc(pic)}" tabindex="0" role="button" alt="Enlarge screenshot: ${esc(title)}"` : 'alt=""'} loading="lazy">` : ''}<h3>${esc(title)}</h3>
+  el.innerHTML = `${isNew ? '<span class="badge">★ New</span>' : ''}${pic ? `<img class="pic${pic.includes('/') ? ' pic-' + pic.split('/')[0] : ''}${shotOf(pic) ? ' zoomable' : ''}" src="img/${pic.includes('/') ? pic : 'arcade/' + pic}.webp" ${shotOf(pic) ? `data-full="img/${shotOf(pic)}.webp" data-pic="${esc(pic)}" tabindex="0" role="button" alt="Enlarge screenshot: ${esc(title)}"` : 'alt=""'} loading="lazy">` : ''}<h3>${esc(title)}<button type="button" class="clink" aria-label="Copy a link to this card" title="Copy a link to this card">${LINK}</button></h3>
     <p class="where">${esc(where)}</p>${how}${clips ? `<div class="clips">${clips.map(([c, label]) =>
       clipBtn(c, label)).join('')}</div>` : ''}${note || plat === 'te' && pic && !pic.startsWith('shots/') ? `<p class="note">${esc([note, plat === 'te' && pic && !pic.startsWith('shots/') ? 'Plays with the stats of the player it replaces.' : ''].filter(Boolean).join(' '))}</p>` : ''}`;
-  el.dataset.text = (title + ' ' + input).toLowerCase();
+  el.dataset.text = textOf(c);
   return el;
 }
 // codes that are in the game but do nothing, or content with no code at all
+const textOf = c => (c[0] + ' ' + c[2]).toLowerCase();
 const CUT = /^Unused code|never (applies|reads)|never true|can't be entered|unreachable/i;
 const CUT_GROUPS = ['Cut characters', 'Cut from the 32X', 'Unused players', 'Unused portraits', 'Unused courtside ads', 'Unused graphics', 'Unused heads'];
 const $ = id => document.getElementById(id);
@@ -1027,8 +1047,7 @@ function show() {
     const g = document.createElement('section');
     g.className = 'group';
     g.innerHTML = `<h2>${esc(name)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}`;
-    const cards = list.filter(c => !only || (only === 'new' ? c[3] : CUT_GROUPS.includes(name) || CUT.test(c[0] + ' ' + c[4])))
-      .map(c => card(c, plat)).filter(el => !q || el.dataset.text.includes(q));
+    const cards = list.filter(c => keep(c, name, only) && (!q || textOf(c).includes(q))).map(c => card(c, plat));
     total += list.length; fresh += list.filter(c => c[3]).length; shown += cards.length;
     const box = document.createElement('div');
     box.className = 'code-list';
@@ -1036,8 +1055,25 @@ function show() {
     if (cards.length) g.append(box); else g.hidden = true;
     return g;
   }));
-  $('sum').textContent = q || only ? `${shown} of ${total} codes match.` : `${total} codes, ${fresh ? fresh + ' of them new' : 'all already published'}.`;
+  // a search of two letters or more also looks in every other version, below this one's matches
+  let more = 0;
+  if (q.length > 1) for (const p of Object.keys(VER)) if (p !== plat) {
+    const hits = GROUPS[p].flatMap(([name, , list]) => list.filter(c => Array.isArray(c) && keep(c, name, only) && textOf(c).includes(q)));
+    if (!hits.length) continue;
+    more += hits.length;
+    const g = document.createElement('section'), box = document.createElement('div');
+    g.className = 'group other';
+    g.innerHTML = `<h2>${esc(VER[p])}<a href="#${p}">Open</a></h2>`;
+    box.className = 'code-list';
+    box.replaceChildren(...hits.map(c => card(c, p)));
+    g.append(box);
+    $('codes').append(g);
+  }
+  $('sum').textContent = q || only ? `${shown} of ${total} codes match${more ? `, and ${more} in other versions below` : ''}.` : `${total} codes, ${fresh ? fresh + ' of them new' : 'all already published'}.`;
 }
+const keep = (c, name, only) => !only || (only === 'new' ? c[3] : CUT_GROUPS.includes(name) || CUT.test(c[0] + ' ' + c[4]));
+const VER = Object.fromEntries([...document.querySelectorAll('#plat input')].map(x => [x.value, x.getAttribute('aria-label')]));
+const curPlat = () => document.querySelector('#plat input:checked').value;
 const GAMES = [...document.querySelectorAll('#plat .game')], CARDS = [...document.querySelectorAll('.gcard')], lastPick = [];
 function showGame(g) {
   CARDS.forEach((c, i) => c.setAttribute('aria-pressed', i === g));
@@ -1055,6 +1091,7 @@ document.querySelector('.gcards').addEventListener('click', e => {
   pick.dispatchEvent(new Event('change', { bubbles: true }));
 });
 $('plat').addEventListener('change', () => {
+  history.replaceState(null, '', '#' + curPlat());
   show();
   // with the bar stuck to the top, start the new list from its top
   const bar = document.querySelector('.bar'), top = $('sum').getBoundingClientRect().top + scrollY - bar.offsetHeight - 8;
@@ -1081,7 +1118,6 @@ playAll.addEventListener('click', () => {
   queue = all.slice(1);
   play(all[0]);
 });
-const VER = Object.fromEntries([...document.querySelectorAll('#plat input')].map(x => [x.value, x.getAttribute('aria-label')]));
 { let n = 0;
   $('sounds-list').innerHTML = Object.keys(VER).map(plat => {
     const seen = new Set(), rows = GROUPS[plat].flatMap(([, , list]) => list)
@@ -1093,11 +1129,11 @@ const VER = Object.fromEntries([...document.querySelectorAll('#plat input')].map
 $('to-sounds').addEventListener('click', e => { e.preventDefault(); $('sounds').open = true; $('sounds').scrollIntoView(); });
 
 // the viewer steps through the pictures shown, and can lay the same card's picture from another version of the game over it
-const curPlat = () => document.querySelector('#plat input:checked').value;
 let shots = [], at = 0;
+let shotPlat;
 function cmpList(title) {
-  const fam = document.querySelector('#plat input:checked').closest('.game');
-  return [...fam.querySelectorAll('input')].map(x => x.value).filter(p => p !== curPlat()).flatMap(p => {
+  const fam = document.querySelector(`#plat input[value=${shotPlat}]`).closest('.game');
+  return [...fam.querySelectorAll('input')].map(x => x.value).filter(p => p !== shotPlat).flatMap(p => {
     const c = GROUPS[p].flatMap(([, , list]) => list).find(c => Array.isArray(c) && c[0] === title && shotOf(c[5]));
     return c ? [[p, `img/${shotOf(c[5])}.webp`]] : [];
   });
@@ -1112,15 +1148,16 @@ function compare() {
   $('stage').classList.toggle('cmp', on);
   if (!on) return;
   $('shot-cmp').src = v;
-  $('side-l').textContent = VER[curPlat()].split(', ').pop();
+  $('side-l').textContent = VER[shotPlat].split(', ').pop();
   $('side-r').textContent = $('shot-vs').selectedOptions[0].textContent.split(', ').pop();
   setSplit(50);
 }
 function showShot(i) {
   at = i;
   const img = shots[i], title = img.closest('.code-card').querySelector('h3').textContent, keep = $('shot-vs').selectedOptions[0]?.textContent;
+  shotPlat = img.closest('.code-card').dataset.plat;
   $('shot-img').src = img.dataset.full;
-  $('shot-cap').innerHTML = `${esc(title)} <small>· ${esc(VER[curPlat()])}</small>`;
+  $('shot-cap').innerHTML = `${esc(title)} <small>· ${esc(VER[shotPlat])}</small>`;
   $('shot-n').textContent = `${i + 1} of ${shots.length}`;
   $('shot-prev').disabled = i === 0; $('shot-next').disabled = i === shots.length - 1;
   const list = cmpList(title);
@@ -1180,7 +1217,35 @@ document.addEventListener('keydown', e => {
   $('q').focus();
 });
 $('only').addEventListener('change', show);
-show();
+// links: #<version> opens a version, #<version>/<card> opens it at that card; the card's button copies its link
+function route() {
+  const [p, slug] = decodeURIComponent(location.hash.slice(1)).split('/'), r = p && document.querySelector(`#plat input[value="${CSS.escape(p)}"]`);
+  if (!r) return false;
+  showGame(GAMES.indexOf(r.closest('.game')));
+  r.checked = true;
+  if (slug) { $('q').value = ''; $('only').value = ''; }
+  show();
+  const hit = slug && [...$('codes').querySelectorAll('.code-card')].find(el => el.dataset.slug === slug);
+  if (hit) {   // the card's top, clear of the bar that sticks to the top on wide screens
+    hit.classList.add('hit');
+    const bar = document.querySelector('.bar'), stuck = getComputedStyle(bar).position === 'sticky';
+    scrollTo({ top: hit.getBoundingClientRect().top + scrollY - (stuck ? bar.offsetHeight : 0) - 12 });
+  }
+  return true;
+}
+addEventListener('hashchange', route);
+$('codes').addEventListener('click', e => {
+  const b = e.target.closest('.clink');
+  if (!b) return;
+  const el = b.closest('.code-card'), url = `${location.origin}${location.pathname}#${el.dataset.plat}/${el.dataset.slug}`;
+  navigator.clipboard?.writeText(url).then(() => {
+    b.classList.add('done'); b.title = 'Link copied';
+    setTimeout(() => { b.classList.remove('done'); b.title = b.getAttribute('aria-label'); }, 2000);
+  }, () => {});
+});
+if (!route()) show();
+// an offline copy, and the site installs as an app
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

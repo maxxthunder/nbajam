@@ -2,6 +2,14 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.9.0 (2026-12-06)
+- **Codes page:** links: the address names the version on show (`codes.html#htn64`), and a button beside each card's
+  title copies a link that opens the page at that card.
+- **Codes page:** a search of two letters or more also shows the matches in every other version, below the open
+  version's, each with a link to open that version.
+- **Codes page and Checker:** they work offline once opened, and install as an app (Add to Home Screen). Pictures are
+  kept once seen; the sound clips still need a connection.
+
 ## 1.8.0 (2026-12-05)
 - **Codes page:** a picture viewer: Prev and Next (or the arrow keys) step through the pictures on show, and
   "Compare with" lays the same card's picture from another version of the game over it, with a split to drag.
