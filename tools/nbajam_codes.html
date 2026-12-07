@@ -90,9 +90,10 @@ h1 span { color: var(--orange); }
 #sheet h1 { font: 700 20px var(--body); text-transform: none; letter-spacing: 0; margin: 0 0 2px; }
 #sheet > p { margin: 0 0 6px; color: #444; }
 #sheet h2 { font: 700 14px var(--body); letter-spacing: 0; text-transform: none; margin: 12px 0 2px; padding-bottom: 2px; border-bottom: 1px solid #999; break-after: avoid; }
-#sheet .h { margin: 0 0 4px; color: #444; font-style: italic; }
+#sheet th { padding: 0; text-align: left; font-weight: inherit; }
+#sheet td.h { color: #444; font-style: italic; border: 0; padding: 0 0 4px; }
 #sheet table { border-collapse: collapse; width: 100%; }
-#sheet tr { break-inside: avoid; }
+#sheet tr, #sheet .lead { break-inside: avoid; }   /* the group's note stays with its first code */
 #sheet td { padding: 3px 10px 3px 0; vertical-align: top; border-bottom: 1px solid #ddd; }
 #sheet td:first-child { width: 42%; }
 #sheet small { color: #444; }
@@ -139,6 +140,14 @@ h2 { font: 400 22px var(--display); letter-spacing: .04em; text-transform: upper
 .code-card:has(.pic-genesis, .pic-segacd, .pic-32x, .pic-jaguar, .pic-saturn, .pic-playstation, .pic-pc, .pic-hangtime) { grid-template-columns: 128px minmax(0, 1fr); }
 .pic-hangtime { width: 112px; height: 112px; }
 .pic-shots { image-rendering: auto; }
+/* the players gallery: portrait, name and code, a tile per secret player; a tile opens the player's card */
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.face { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 6px 8px; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; color: var(--ink); font: inherit; cursor: pointer; }
+.face:hover { border-color: var(--orange); }
+.face:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.face img { width: 84px; height: 84px; object-fit: contain; image-rendering: pixelated; }
+.face b { font: 700 14px/1.2 var(--body); }
+.face code { font: 700 13px var(--mono); color: var(--gold); overflow-wrap: anywhere; }
 .zoomable { cursor: zoom-in; border-radius: 4px; }
 .zoomable:hover { outline: 2px solid var(--muted); outline-offset: 2px; }
 .zoomable:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
@@ -243,6 +252,7 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
       <select id="only" aria-label="Show">
         <option value="">All codes</option>
         <option value="new">★ New only</option>
+        <option value="faces">Players gallery</option>
         <option value="cut">Cut or unused</option>
       </select>
       <button type="button" class="print" id="print" title="Print a cheat sheet of this version" aria-label="Print a cheat sheet of this version"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg><span>Print</span></button>
@@ -272,7 +282,7 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
       <a href="https://github.com/maxxthunder/nbajam/tree/main/docs">research notes</a>.</p>
   </details>
 
-  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.10.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.11.0</a></footer>
 </main>
 <div id="sheet"></div>
 <script>
@@ -1059,21 +1069,35 @@ function card(c, plat) {
   return el;
 }
 // codes that are in the game but do nothing, or content with no code at all
+const inputText = input => input === 'none' ? '' : input.startsWith('ini:') || input.startsWith('pw:') ? input.slice(input.indexOf(':') + 1).split('|').join(' · ') : input;
+// a secret player with a portrait (not a screenshot), for the players gallery
+const PLAYERS = /^(Secret (players|characters)|NBA players|Midway staff|Removed after|New finds|Added in Maximum|Cut characters|Unused portraits|Extra step)/;
+const isFace = (c, name) => PLAYERS.test(name) && c[5] && !c[5].startsWith('shots/');
+function tile(c, plat) {
+  const el = document.createElement('button'), [title, , input, , , pic] = c;
+  el.type = 'button'; el.className = 'face'; el.dataset.plat = plat; el.dataset.slug = SLUG.get(c);
+  el.innerHTML = `<img src="img/${pic.includes('/') ? pic : 'arcade/' + pic}.webp" alt="" loading="lazy"><b>${esc(title)}</b>${/^(ini|pw):/.test(input) ? `<code>${esc(inputText(input))}</code>` : ''}`;
+  return el;
+}
 const textOf = c => (c[0] + ' ' + c[2]).toLowerCase();
 const CUT = /^Unused code|never (applies|reads)|never true|can't be entered|unreachable/i;
 const CUT_GROUPS = ['Cut characters', 'Cut from the 32X', 'Unused players', 'Unused portraits', 'Unused courtside ads', 'Unused graphics', 'Unused heads'];
 const $ = id => document.getElementById(id);
 function show() {
   const plat = document.querySelector('#plat input:checked').value, q = $('q').value.trim().toLowerCase(), only = $('only').value;
+  const faces = $('only').querySelector('[value=faces]');
+  faces.hidden = faces.disabled = !GROUPS[plat].some(([name, , list]) => list.some(c => Array.isArray(c) && isFace(c, name)));
+  if (faces.disabled && only === 'faces') { $('only').value = ''; return show(); }
+  const make = only === 'faces' ? tile : card;
   let total = 0, fresh = 0, shown = 0;
   $('codes').replaceChildren(...GROUPS[plat].map(([name, hint, list]) => {
     const g = document.createElement('section');
     g.className = 'group';
     g.innerHTML = `<h2>${esc(name)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}`;
-    const cards = list.filter(c => keep(c, name, only) && (!q || textOf(c).includes(q))).map(c => card(c, plat));
+    const cards = list.filter(c => keep(c, name, only) && (!q || textOf(c).includes(q))).map(c => make(c, plat));
     total += list.length; fresh += list.filter(c => c[3]).length; shown += cards.length;
     const box = document.createElement('div');
-    box.className = 'code-list';
+    box.className = only === 'faces' ? 'faces' : 'code-list';
     box.replaceChildren(...cards);
     if (cards.length) g.append(box); else g.hidden = true;
     return g;
@@ -1087,14 +1111,14 @@ function show() {
     const g = document.createElement('section'), box = document.createElement('div');
     g.className = 'group other';
     g.innerHTML = `<h2>${esc(VER[p])}<a href="#${p}">Open</a></h2>`;
-    box.className = 'code-list';
-    box.replaceChildren(...hits.map(c => card(c, p)));
+    box.className = only === 'faces' ? 'faces' : 'code-list';
+    box.replaceChildren(...hits.map(c => make(c, p)));
     g.append(box);
     $('codes').append(g);
   }
-  $('sum').textContent = q || only ? `${shown} of ${total} codes match${more ? `, and ${more} in other versions below` : ''}.` : `${total} codes, ${fresh ? fresh + ' of them new' : 'all already published'}.`;
+  $('sum').textContent = only === 'faces' ? `${shown} secret ${shown === 1 ? 'player' : 'players'}${more ? `, and ${more} in other versions below` : ''}. Pick one for its card.` : q || only ? `${shown} of ${total} codes match${more ? `, and ${more} in other versions below` : ''}.` : `${total} codes, ${fresh ? fresh + ' of them new' : 'all already published'}.`;
 }
-const keep = (c, name, only) => !only || (only === 'new' ? c[3] : CUT_GROUPS.includes(name) || CUT.test(c[0] + ' ' + c[4]));
+const keep = (c, name, only) => !only || (only === 'faces' ? isFace(c, name) : only === 'new' ? c[3] : CUT_GROUPS.includes(name) || CUT.test(c[0] + ' ' + c[4]));
 const VER = Object.fromEntries([...document.querySelectorAll('#plat input')].map(x => [x.value, x.getAttribute('aria-label')]));
 const curPlat = () => document.querySelector('#plat input:checked').value;
 const GAMES = [...document.querySelectorAll('#plat .game')], CARDS = [...document.querySelectorAll('.gcard')], lastPick = [];
@@ -1257,6 +1281,12 @@ function route() {
   return true;
 }
 addEventListener('hashchange', route);
+$('codes').addEventListener('click', e => {   // a gallery tile opens its player's card
+  const f = e.target.closest('.face');
+  if (!f) return;
+  const h = `#${f.dataset.plat}/${f.dataset.slug}`;
+  if (location.hash === h) route(); else location.hash = h;
+});
 $('codes').addEventListener('click', e => {
   const b = e.target.closest('.clink');
   if (!b) return;
@@ -1269,7 +1299,6 @@ $('codes').addEventListener('click', e => {
 if (!route()) show();
 // the cheat sheet: the codes on show (all of the version, or what the search and filter leave), one line each with
 // where and what to press; built for the Print button and for the browser's own Print alike
-const inputText = input => input === 'none' ? '' : input.startsWith('ini:') || input.startsWith('pw:') ? input.slice(input.indexOf(':') + 1).split('|').join(' · ') : input;
 const firstSentence = t => t && (t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t);
 function buildSheet() {
   const plat = curPlat(), q = $('q').value.trim().toLowerCase(), only = $('only').value;
@@ -1278,8 +1307,9 @@ function buildSheet() {
   $('sheet').innerHTML = `<h1>${esc(game)} · ${esc(ver)}</h1><p>${esc(location.origin + location.pathname)}#${plat}${q || only ? ` · only the codes matching ${esc([q && `“${q}”`, only && $('only').selectedOptions[0].textContent].filter(Boolean).join(' and '))}` : ''}</p>` +
     groups.map(([name, hint, list]) => {   // a "where" that every card in the group shares is said once, under the heading
       const one = list.length > 1 && list.every(c => c[1] === list[0][1]) ? list[0][1] : '';
-      return `<h2>${esc(name)}</h2>${hint || one ? `<p class="h">${esc([hint, one].filter(Boolean).join(' '))}</p>` : ''}<table>${list.map(([title, where, input, isNew, note]) =>
-        `<tr><td><b>${esc(title)}</b>${isNew ? ' ★' : ''}${note ? `<br><small>${esc(firstSentence(note))}</small>` : ''}</td><td>${one ? '' : esc(where)}${inputText(input) ? `${one ? '' : '<br>'}<code>${esc(inputText(input))}</code>` : ''}</td></tr>`).join('')}</table>`;
+      // the heading sits in the table's head, so a group that runs onto another page gets it again there
+      return `<table><thead><tr><th colspan="2"><h2>${esc(name)}</h2></th></tr></thead><tbody class="lead">${hint || one ? `<tr><td colspan="2" class="h">${esc([hint, one].filter(Boolean).join(' '))}</td></tr>` : ''}${list.map(([title, where, input, isNew, note], i) => (i === 1 ? '</tbody><tbody>' : '') +
+        `<tr><td><b>${esc(title)}</b>${isNew ? ' ★' : ''}${note ? `<br><small>${esc(firstSentence(note))}</small>` : ''}</td><td>${one ? '' : esc(where)}${inputText(input) ? `${one ? '' : '<br>'}<code>${esc(inputText(input))}</code>` : ''}</td></tr>`).join('')}</tbody></table>`;
     }).join('');
 }
 addEventListener('beforeprint', () => { buildSheet(); document.body.classList.add('printing'); });
