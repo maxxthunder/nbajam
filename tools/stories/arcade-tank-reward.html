@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>The tank game's secret reward · NBA Jam Secret Codes</title>
+<meta name="description" content="Arcade NBA Jam hides a tank game behind a code. Survive it for a minute and all four players start the game powered up, a reward we couldn't find documented anywhere. Hold more buttons and a hidden, encrypted copyright message appears instead.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/arcade-tank-reward.html">
+<meta property="og:title" content="The tank game's secret reward">
+<meta property="og:description" content="Survive arcade NBA Jam's hidden tank game for a minute and all four players start the game powered up.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/arcade_tank_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/arcade-tank-reward.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · NBA Jam arcade</p>
+  <h1>The tank game's secret reward</h1>
+  <p class="lede">Arcade NBA Jam hides a little tank game behind a code. Lose and it's over in seconds. Survive it, though, and all four players start the game powered up, a reward we couldn't
+    find written down anywhere.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade.md#the-tank-games-reward-rev-3">arcade research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>7</b><small>hits before your tank is done</small></div>
+    <div class="fact"><b>1 min</b><small>to survive</small></div>
+    <div class="fact"><b>4</b><small>players powered up</small></div>
+    <div class="fact"><b>3.01</b><small>the revision that added the reward</small></div>
+  </div>
+
+  <h2>A tank game inside a basketball game</h2>
+  <p>At <q>Tonight's Match-Up</q>, player 1 holds Down while all three buttons are held on both sides, and the match-up
+    gives way to a tank game. It works once per game. Your tank takes seven hits, and player 1's Shoot button fires.</p>
+  <p>Lose and the screen says <q>YOU ARE DEAD!</q>, then the game carries on to the tip-off as if nothing happened.</p>
+
+  <h2>What happens if you live</h2>
+  <p>Last until the tank game ends, about a minute, and it says <q>ALL PLAYERS POWERUP!</q> Then, at the tip-off, every
+    player on the court has a big head, powerup intercept and powerup defense, and the shot percentage display is on,
+    labelled <q>LEARNING MODE 2</q>.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/arcade_tank_reward.webp" type="image/webp"><img src="../img/stories/arcade_tank_reward.png" width="808" height="254" alt="The tank game, and ALL PLAYERS POWERUP! at its end"></picture>
+    <figcaption>Left: the tank game. Right: the message when you survive it.</figcaption>
+  </figure>
+
+  <p>It's a late addition. Revision 1.00 has the same tank game, but it just prints <q>YOU SURVIVED!</q> or <q>YOUR
+    DEAD!</q> and gives you nothing. The reward came in revision 3.01, and we haven't found it in any published list.</p>
+
+  <h2>The message behind the tank</h2>
+  <p>Hold four more inputs as the tank game starts (player 1 Right, and player 2 Right, Shoot and Turbo) and the tank
+    game never comes. Instead the screen shows four lines:</p>
+  <p><q>NBA-JAM · COPYRIGHT-1993 · MIDWAY-MANUFACTURING-COMPANY · ALL-RIGHTS-RESERVED</q></p>
+  <p>The text is stored scrambled, so you can't spot it by reading through the program. It stays up for a few seconds,
+    then the game goes to the tip-off with no reward. A hidden ownership mark like this would let Midway prove a
+    bootleg board was a copy of their game.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/arcade_tank_tipoff_copyright.webp" type="image/webp"><img src="../img/stories/arcade_tank_tipoff_copyright.png" width="808" height="254" alt="Tip-off with big heads, powerup intercept and powerup defense for all four players; and the hidden copyright message"></picture>
+    <figcaption>Left: the tip-off after the reward, every player powered up. Right: the hidden copyright message.</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In MAME on revision 3.01. The tank game starts at <code>FF83D190</code> and checks <code>@10E5260</code> so it runs
+      once per game; the tank's health is at <code>@10F0E60</code>. With no input the tank died and <q>YOU ARE DEAD!</q>
+      came up. With its health held at 7 every frame, the tank game ended after about a minute with the reward: all
+      four power-up levels went to 8, <code>@10F1290</code> (the shot percentage display) to 1, and the big-head flags
+      to <code>EAEA</code>. The copyright text at <code>FF8F51B0</code> has a key subtracted from each byte, starting
+      at 2 and growing by <code>$25</code>.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The <a href="../codes.html#arcade/tank-game">tank game</a>,
+      <a href="../codes.html#arcade/tank-game-reward-all-players-powered-up">tank game reward</a> and
+      <a href="../codes.html#arcade/hidden-copyright-screen">hidden copyright screen</a> cards have the inputs.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

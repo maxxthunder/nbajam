@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>When the backboard stopped breaking · NBA Jam Secret Codes</title>
+<meta name="description" content="Early arcade NBA Jam Tournament Edition machines could shatter the backboard on a late dunk, under rules no published list explains. Then one jump in the program switched it off for good.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-backboard-shatter.html">
+<meta property="og:title" content="When the backboard stopped breaking">
+<meta property="og:description" content="Early arcade Tournament Edition machines could shatter the backboard. Here are the rules, and the revision that switched it off.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/te_backboard_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-backboard-shatter.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition arcade</p>
+  <h1>When the backboard stopped breaking</h1>
+  <p class="lede">On the first Tournament Edition machines, a big enough dunk late in a game could shatter the glass
+    and knock the players down. It didn't happen often, and nobody wrote down when it would. Then a later revision
+    quietly switched it off, without taking any of it out.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade_te.md#backboard-shatter-revs-100-to-21">arcade Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>15</b><small>dunks that can break the glass</small></div>
+    <div class="fact"><b>9+</b><small>rating the dunker needs</small></div>
+    <div class="fact"><b>1</b><small>broken backboard a game, at most</small></div>
+    <div class="fact"><b>3.0</b><small>the revision that turned it off</small></div>
+  </div>
+
+  <h2>The rules nobody published</h2>
+  <p>The game doesn't break the glass at random. It keeps score of its own. Each team has a count that goes up on some
+    of its baskets. Between periods the game checks it: a count of 3 or more turns into a countdown of that many
+    baskets, minus two.</p>
+  <p>Then, in the fourth quarter or overtime, the basket that ends the countdown breaks the backboard, but only if
+    all of these are true:</p>
+  <ul>
+    <li>it's one of 15 particular dunks;</li>
+    <li>the dunker is controlled by a person, not the computer;</li>
+    <li>the dunker has a rating of 9 or more;</li>
+    <li>no backboard has been broken yet this game.</li>
+  </ul>
+  <p>If they all hold, the glass shatters with its own sound, two players are knocked to the floor, and the game
+    remembers which team did it. That's a long list to line up by accident.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/te_backboard_shatter.webp" type="image/webp"><img src="../img/stories/te_backboard_shatter.png" width="806" height="254" alt="Revision 2.1: the backboard breaks on a dunk, glass falls, and two players are on the floor"></picture>
+    <figcaption>Revision 2.1: the glass goes, and two players go down with it.</figcaption>
+  </figure>
+
+  <h2>One jump to switch it off</h2>
+  <p>Revisions 1.00, 2.0 and 2.1 all have it, and so do the December 1993 prototype and the later Nani Edition. Then
+    revision 3.0 of February 26 adds a single jump in the program that goes straight past the check. Every revision
+    after it, both 3.0s and both 4.0s, has the same jump.</p>
+  <p>Nothing else was removed. The countdown, the dunk list, the falling glass and the sound are all still in the
+    later machines. The game just never gets as far as asking.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In revision 2.1 the code runs after each made basket, from <code>FF8A41A0</code> to <code>FF8A4800</code>. The
+      team counts are at <code>@10EAC80</code> and <code>@10EAC90</code>, the checkpoint between periods is at
+      <code>FF890E10</code>, the quarter is <code>@10EAE80</code>, the dunk list is at <code>FF8A4810</code>, and
+      <code>@10EAC20</code> records a broken backboard. Revision 3.0 2/26's jump is at <code>FF8A3FD0</code>. In MAME we
+      forced the quarter, the countdown, the human-player test and the rating, and the next dunk from the list broke
+      the backboard. We didn't see it happen in unforced play.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The <a href="../codes.html#te/backboard-shatter">backboard shatter</a> card on the codes page has the short
+      version.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

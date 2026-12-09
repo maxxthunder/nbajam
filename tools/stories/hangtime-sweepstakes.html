@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>The contest hiding in every Hangtime cabinet · NBA Jam Secret Codes</title>
+<meta name="description" content="In 1996, NBA Hangtime arcade machines ran a trivia sweepstakes: answer enough questions and the cabinet gave you a password to mail in for a prize. Its rules screen shows about once every eight hours.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/hangtime-sweepstakes.html">
+<meta property="og:title" content="The contest hiding in every Hangtime cabinet">
+<meta property="og:description" content="In 1996, NBA Hangtime arcade machines ran a trivia sweepstakes, with a password to mail in for a prize.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/ht_trivia_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/hangtime-sweepstakes.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · NBA Hangtime arcade</p>
+  <h1>The contest hiding in every Hangtime cabinet</h1>
+  <p class="lede">In 1996, NBA Hangtime machines quietly ran a sweepstakes. Answer enough basketball questions and the
+    cabinet gave you a secret password to mail away for a prize. The rules screen only appears about once every eight hours.</p>
+  <p class="meta">4 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/hangtime.md#arcade-the-trivia-contest">Hangtime research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>100</b><small>trivia points to qualify</small></div>
+    <div class="fact"><b>2</b><small>points per right answer</small></div>
+    <div class="fact"><b>8 hrs</b><small>of attract mode before the rules show</small></div>
+    <div class="fact"><b>Sep 13</b><small>1996, when entries closed</small></div>
+  </div>
+
+  <h2>A quiz after the final buzzer</h2>
+  <p>The game has an operator setting called <q>TRIVIA CONTEST</q>, switched on at the factory. After a full four-quarter
+    game played under your name and PIN, the cabinet asks you a multiple-choice question. Each right answer is worth two
+    points, and the questions keep coming after each full game until you reach 100.</p>
+  <p>Play a shorter game and you never see a question: a one-quarter game simply ends.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/ht_trivia.webp" type="image/webp"><img src="../img/stories/ht_trivia.png" width="808" height="254" alt="A trivia question about Otis Thorpe, and the CONGRATUATIONS screen with an 8-letter password"></picture>
+    <figcaption>Left: one of the questions. Right: the screen at 100 points, with the password to mail in. The typo
+      "CONGRATUATIONS" is the game's own.</figcaption>
+  </figure>
+
+  <h2>The password you mailed away</h2>
+  <p>At 100 points the game shows <q>CONTEST DRAWING QUALIFIER</q>, then an 8-letter password to mail, with your
+    name and PIN, to a P.O. box in Phoenix. The prizes were a trip for two to an NBA game, an NBA Hangtime cabinet,
+    25 jerseys and 1,000 T-shirts.</p>
+  <p>We reached that screen in an emulator by setting the score to 98 and answering one question: <q>What is the name of
+    the NBA franchise in Miami?</q> The answer was Heat, and a player named AAAAAA with PIN 0000 got the password
+    <code>EOFTCSJN</code>.</p>
+
+  <h2>Rules nobody waited for</h2>
+  <p>The official rules are in the game too, but attract mode shows them only on every 64th loop, roughly eight hours
+    after the machine is switched on. They say the contest began on April 10, 1996, Midway was the sponsor, and it was
+    closed to residents of Arizona, New York, Vermont and Washington.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/ht_sweepstakes_rules.webp" type="image/webp"><img src="../img/stories/ht_sweepstakes_rules.png" width="808" height="254" alt="The two pages of the NBA HANGTIME SWEEPSTAKES official rules"></picture>
+    <figcaption>The two rules pages, reached by jumping the attract loop counter ahead.</figcaption>
+  </figure>
+
+  <h2>It came back, twice</h2>
+  <p>Maximum Hangtime's credits name a sweepstakes of its own, co-sponsored by the magazines EGM and EGM². And the
+    PlayStation version brought the quiz home without the mail-in prize: its text promises that at 100 points your
+    created player gets 10 extra attribute points.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/mht_sweepstakes.webp" type="image/webp"><img src="../img/stories/mht_sweepstakes.png" width="400" height="254" style="max-width: 400px" alt="The MAXIMUM SWEEPSTAKES credits page"></picture>
+    <figcaption>Maximum Hangtime's sweepstakes credit page.</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>The game-over code at <code>FFA217A0h</code> asks a question only when the quarter count is 4 and the player's
+      points (<code>@11397D0h</code>) are under 100. The rules text is at <code>FFA2E0C0h</code>. In MAME we forced the
+      quarter counter and points to reach the qualifier screen, and set the attract loop counter to 127 to see the rules.
+      On PlayStation, a full game in an emulator showed the quiz after the stats screens.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The <a href="../codes.html#ht/trivia-password">trivia password</a> and
+      <a href="../codes.html#ht/sweepstakes-rules">sweepstakes rules</a> cards on the codes page have the details.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

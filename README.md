@@ -1,6 +1,6 @@
 # NBA Jam and NBA Hangtime: Secret Codes and Password Checker
 
-**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp;[![v1.11.0](https://img.shields.io/badge/version-1.11.0-e8742c)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.12.0](https://img.shields.io/badge/version-1.12.0-e8742c)](CHANGELOG.md)
 
 <p align="center">
   <img src="tools/img/logo_nbajam.png" alt="NBA Jam" height="96">
@@ -14,7 +14,12 @@
   - Tournament Edition: arcade, Super Nintendo, Genesis, 32X, Saturn, PlayStation, PC, Jaguar, Game Boy, Game Gear.
   - NBA Hangtime and Maximum Hangtime: arcade, Super Nintendo, Genesis, PlayStation, N64.
 - **Password checker** (NBA Jam, and Tournament Edition on Game Boy and Game Gear): type your initials and the
-  password, and it tells you whether the game will take them and what record it holds. NBA Hangtime has no passwords.
+  password, and it tells you whether the game will take them and what record it holds. Or type a record and it makes
+  the password the game would show for it. NBA Hangtime has no passwords.
+- **Stories**: what was found in the games and how, as short reads with the screenshots: the trivia sweepstakes
+  hidden in NBA Hangtime's arcade game, how the NBA Jam password holds a season, the arcade tank game's reward, the
+  announcer lines Tournament Edition never plays, the PlayStation's three unpickable players, the Jaguar's oddities,
+  the backboard that stopped breaking, and Iguana's crash screen on the Genesis.
 
 Contents: [What's on the codes page](#whats-on-the-codes-page) · [What's new here](#whats-new-here) ·
 [Password checker](#password-checker) · [Credits](#credits) · [License](#license)
@@ -116,7 +121,8 @@ their cards.
 
 **[Open the checker →](https://maxxthunder.github.io/nbajam/)** Type the initials and password from a game's stats
 screen, and it checks them the way the game does and shows wins, losses, percentage, win streak and which of the 27
-NBA teams are beaten.
+NBA teams are beaten. **Make a password** goes the other way: type initials, wins, losses and streak, tap the teams
+beaten, and it builds the password the game's stats screen would show for that record.
 
 <p align="center"><img src="docs/images/stats_screen.png" alt="The stats screen for LJP / Z443C1WY434S2J: rank 1, 27 W 0 L, streak 27 wins" width="384"></p>
 
@@ -200,7 +206,8 @@ python tools/nbajam_te_password.py RAT BZZ6DZ37KY
 | `tools/nbajam_te_password.py` | Tournament Edition (Game Boy, Game Gear) password decoder and encoder |
 | `tools/check_checker.py` | Checks that the page's JavaScript agrees with both Python tools (needs Node.js) |
 | `tools/check_codes.py` | Decodes every password on the codes page and in the README and checks it against the record it's listed with |
-| `tools/check_assets.mjs` | Checks that every picture and sound the codes page points to is in `tools/img/` and `tools/audio/`, as WebP and PNG |
+| `tools/check_assets.mjs` | Checks that every picture and sound the codes page and the stories point to is in `tools/img/` and `tools/audio/`, as WebP and PNG |
+| `tools/stories/` | The stories: one page each, the list (`index.html`) and their stylesheet; their pictures are in `tools/img/stories/` |
 | `tools/nbajam_romcheck.py` | Checks `nbajam_password.py` against the game's own code in Mesen 2 (needs the ROM) |
 | `tools/disasm.py`, `tools/reasm.py` | SNES disassembler and reassembler |
 | `tools/arcade_gfx.py` | Arcade image decoder for NBA Jam, Tournament Edition and NBA Hangtime: every image in the graphics chips, and which ones nothing points to |

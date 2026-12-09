@@ -2,6 +2,24 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.12.0 (2026-12-09)
+- **Checker:** a password maker. Switch to Make a password, type initials, wins, losses and streak, tap the teams
+  beaten, and it shows the password the game's stats screen would give for that record, for NBA Jam and for Tournament
+  Edition on Game Boy and Game Gear. Copy it (if the browser won't, the password is selected to copy by hand), or
+  Check it to see it read back. `index.html#make` opens it, also from a page already open. Screen readers hear the
+  verdict, the password and the record, not the whole team list on every key.
+- **Stories:** a new section of short reads about what was found in the games, each with a picture for link previews.
+  Eight to start: the 1996 trivia sweepstakes hidden in NBA Hangtime's arcade game; how the NBA Jam password holds a
+  season (and why about one in 17 initials take LJP's 27–0 password); the arcade tank game's undocumented reward; the
+  announcer lines arcade Tournament Edition never plays, with the clips to listen to; the three finished PlayStation
+  players no code picks; the Jaguar's Doom mode, fake CD-ROM screen and BLARG; the rules for arcade Tournament
+  Edition's backboard shatter and the revision that switched it off; and Iguana's crash screen on the Genesis. Linked from the codes page header, both pages'
+  footers and the 404 page, and a search on the codes page finds them too. **Codes page:** a "From the stories" row
+  under the header, newest first, scrolling sideways.
+- **Checks:** the checker test now also makes 10,000 passwords in the page and in the Python tools and compares them.
+  The asset check covers the stories' pictures, checks that every card a story links to exists, and that every story
+  is in the codes page's search list.
+
 ## 1.11.0 (2026-12-07)
 - **Codes page:** a players gallery, under Show: every secret player of the version as a tile with portrait, name and
   initials or name and PIN. A tile opens the player's card, and a search shows the same player in the other versions.

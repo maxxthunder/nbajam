@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Doom mode, a fake CD-ROM and a player called BLARG · NBA Jam Secret Codes</title>
+<meta name="description" content="Tournament Edition on the Atari Jaguar went its own way: a code that fakes a CD-ROM loading screen, a Doom mode, its own team of secret players, and a name in the roster, BLARG, that the game can't show.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-jaguar-oddities.html">
+<meta property="og:title" content="Doom mode, a fake CD-ROM and a player called BLARG">
+<meta property="og:description" content="Tournament Edition on the Atari Jaguar: a fake CD-ROM loading screen, a Doom mode, and a name in the roster the game can't show.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/jag_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-jaguar-oddities.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition, Atari Jaguar</p>
+  <h1>Doom mode, a fake CD-ROM and a player called BLARG</h1>
+  <p class="lede">Tournament Edition on the Atari Jaguar was made by a different studio, High Voltage, and it shows. It
+    has its own codes, its own secret players, and a few jokes and loose ends you won't find in any other version.</p>
+  <p class="meta">4 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/te_consoles.md#jaguar">Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>24</b><small>match-up codes of its own</small></div>
+    <div class="fact"><b>20 s</b><small>of fake loading screen</small></div>
+    <div class="fact"><b>40</b><small>secret players, all working</small></div>
+    <div class="fact"><b>16</b><small>of them people no other version has</small></div>
+  </div>
+
+  <h2>Codes with odd names</h2>
+  <p>The Jaguar doesn't use the other versions' match-up codes. It has 24 of its own, typed as button sequences while
+    <q>Tonight's Match-Up</q> is up, and the published lists already have all of them. Most do what their names say:
+    big heads, baby mode, turbo. Two of the names say very little.</p>
+
+  <h2>CD-ROM mode</h2>
+  <p>Enter it and, before the game starts, the screen says <q>LOADING, PLEASE WAIT</q> and <q>CD-ROM MODE
+    EMULATION</q>, and holds there for 1,200 frames, about 20 seconds. Nothing is loading. The game is on a cartridge.
+    The code's only job is to make you wait, like a game on a CD would.</p>
+
+  <h2>Doom mode</h2>
+  <p>This one gives every player on the court the same head. That's all it does.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/jag_cdrom_doom.webp" type="image/webp"><img src="../img/stories/jag_cdrom_doom.png" width="660" height="240" alt="The fake LOADING PLEASE WAIT, CD-ROM MODE EMULATION screen; and a tip-off in Doom mode with all four players wearing the same head"></picture>
+    <figcaption>Left: the fake loading screen. Right: Doom mode, one head for everybody.</figcaption>
+  </figure>
+
+  <h2>A secret team of its own</h2>
+  <p>The Jaguar keeps its own list of 40 secret players, picked by typing initials while holding buttons. All 40 work,
+    with no extra step at power-on. But 16 of the slots hold different people from the other versions: six High
+    Voltage staff take the places of Midway's, and other names fill the rest. The published Jaguar list matches
+    the game, except for one player, Mike D, whose code needs a held button the list leaves out.</p>
+
+  <h2>The player called BLARG</h2>
+  <p>The Jaguar's table of player names has one entry nothing else explains: <q>BLARG</q>, sitting among the extra NBA
+    players, between Strickland and Dumas. No code picks it.</p>
+  <p>So we forced it. The ROOKIES team lets you step through pairs of players with a button. We swapped BLARG in for
+    Dumas, and the emulator froze on the press that would have shown it. The same press on the untouched game shows
+    Dumas and plays on.</p>
+  <p>BLARG does have some data of its own, a couple of thousand bytes no other player shares, but it isn't a
+    portrait or a head. Most likely it's a placeholder for a player who was never finished.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In BizHawk's Jaguar core (Virtual Jaguar), with screenshots from BigPEmu, which draws the court ads properly.
+      The match-up codes are a pointer table at <code>$81C36C</code>; CD-ROM mode sets <code>$6914</code>, and the
+      screen comes from <code>$809776</code>, held for <code>$4B0</code> frames. Doom mode sets <code>$691E</code>,
+      and <code>$804F5A</code> gives every player the head at <code>$BB8430</code>. The 40 secret players are a table
+      at <code>$860CE0</code>. BLARG is ID <code>$8D</code> in the name table from <code>0x1D06E</code>; the swap was
+      made in cartridge memory, because a patched ROM file fails the Jaguar's boot check.</p>
+  </details>
+
+  <div class="try">
+    <h3>Try them</h3>
+    <p>The <a href="../codes.html#tejag/cd-rom-mode">CD-ROM mode</a> and <a href="../codes.html#tejag/doom-mode">Doom
+      mode</a> cards have the button sequences, and the Jaguar's secret players start with
+      <a href="../codes.html#tejag/bob-ganofsky-high-voltage">Bob Ganofsky</a>.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

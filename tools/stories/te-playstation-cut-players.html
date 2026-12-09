@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Three players nobody could pick · NBA Jam Secret Codes</title>
+<meta name="description" content="NBA Jam Tournament Edition on PlayStation has three finished secret characters, Wright, Kita and Sprite Boy, with names, stats and portraits, but no code that picks them. Here is how we got them on the court.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-playstation-cut-players.html">
+<meta property="og:title" content="Three players nobody could pick">
+<meta property="og:description" content="Tournament Edition on PlayStation has three finished secret characters that no code picks.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/ps_cut_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-playstation-cut-players.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition, PlayStation</p>
+  <h1>Three players nobody could pick</h1>
+  <p class="lede">The PlayStation version of Tournament Edition is full of secret characters, each unlocked with a set
+    of initials and a birthday. Three of them are finished, with names, stats and faces, but no code in the game picks
+    them. Wright, Kita and Sprite Boy were left on the disc with no way in.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/te_consoles.md#playstation-three-cut-characters">Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>56</b><small>secret characters on the disc</small></div>
+    <div class="fact"><b>53</b><small>with a code to pick them</small></div>
+    <div class="fact"><b>3</b><small>finished, with no code</small></div>
+    <div class="fact"><b>0</b><small>of them in the Saturn version</small></div>
+  </div>
+
+  <h2>56 players, 53 codes</h2>
+  <p>The game keeps every secret character in one roster: a name, a set of stats and a portrait. The list of codes,
+    the initials and birthdays you type in, points into that roster. There are 56 secret characters, but the codes
+    only point to 53 of them.</p>
+  <p>The other three sit in the roster among everyone else: <q>WRIGHT</q> between Catling and Hutchinson, <q>KITA</q>
+    between Kabuki and Max, and <q>SPRITE BOY</q> between Sequoia and Boo-Boo. Their portraits are in the same file as
+    all the others. Nothing about them looks unfinished. They just have no way in.</p>
+
+  <h2>Putting them on the court</h2>
+  <p>To see them, we borrowed someone else's code. In an emulator we changed where one code points, the one for
+    initials CAT and birthday January 2, so it led to each cut character in turn. The game said <q>SECRET PLAYER</q>,
+    and team select showed the character with their name, stats and portrait. All three played a whole game without a
+    problem.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/ps_cut_characters.webp" type="image/webp"><img src="../img/stories/ps_cut_characters.png" width="540" height="130" style="max-width: 540px" alt="Team select with Wright, then Kita, then Sprite Boy, each beside Johnson of the Phoenix Suns"></picture>
+    <figcaption>Wright, Kita and Sprite Boy at team select, each paired with Phoenix's Johnson.</figcaption>
+  </figure>
+
+  <p>Who were they meant to be? The game doesn't say, and a name and a face aren't enough to go on, so we'll leave it
+    there.</p>
+
+  <h2>The other versions</h2>
+  <p>We ran the same check on the other home versions. The Saturn version has none of the three; its roster also drops
+    two other PlayStation characters, JAX and GRAY, and adds two of its own, KITZROW and FOX. On Saturn and PC every
+    secret character has a code. On Super Nintendo, Genesis and 32X the only name without one is Steven Tyler.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>The roster is in <code>OVERLAY.BIN</code>: records of <code>0x34</code> bytes from <code>0x2BE04</code>, with the
+      name at <code>+0x1B</code>. The portraits are in <code>HIDDEN.BIN</code>, 56 packed blocks in roster order, each a
+      palette and a 64 × 56 picture. In BizHawk, a script (<code>tools/tests/ps_cut_characters.lua</code>) changed the
+      CAT entry's pointer at <code>$801EE324</code> to each cut record (<code>$801EAE6C</code>, <code>$801EB248</code>,
+      <code>$801EB318</code>) and played a game as each.</p>
+  </details>
+
+  <div class="try">
+    <h3>See them</h3>
+    <p>The <a href="../codes.html#teps/wright">Wright</a>, <a href="../codes.html#teps/kita">Kita</a> and
+      <a href="../codes.html#teps/sprite-boy">Sprite Boy</a> cards show their portraits.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

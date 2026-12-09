@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>"Please report all the below info to Iguana" · NBA Jam Secret Codes</title>
+<meta name="description" content="NBA Jam on Genesis still carries its developers' crash screen, asking you to report the error to Iguana Entertainment. Here it is, with the other screens the game hopes you never see.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/genesis-crash-screen.html">
+<meta property="og:title" content="&quot;Please report all the below info to Iguana&quot;">
+<meta property="og:description" content="NBA Jam on Genesis still carries its developers' crash screen, and a few other screens the game hopes you never see.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/genesis_crash_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/genesis-crash-screen.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · NBA Jam, Genesis</p>
+  <h1>"Please report all the below info to Iguana"</h1>
+  <p class="lede">Iguana Entertainment made NBA Jam for the Genesis, and they left their own crash screen in the
+    finished cartridge. It only comes up if the console's processor hits an error, so almost nobody has seen it. We
+    made it appear, along with a few other screens the game hopes you never meet.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/secrets.md#genesis-iguanas-crash-screen">research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>2</b><small>Genesis revisions that keep it</small></div>
+    <div class="fact"><b>16</b><small>registers on screen, plus PC and SR</small></div>
+    <div class="fact"><b>0</b><small>ways to reach it in normal play</small></div>
+    <div class="fact"><b>4</b><small>hidden screens in this story</small></div>
+  </div>
+
+  <h2>A note to the testers</h2>
+  <p>When the Genesis's processor hits something it can't do, like reading from an address it isn't allowed to, it
+    jumps to a handler the game provides. Both Genesis revisions of NBA Jam point those handlers at one screen. It
+    names the error and prints every register, and at the top it says: <q>Iguana debug has found an error. Please
+    report all the below info to Iguana Entertainment Inc.</q></p>
+  <p>That's a message for testers, who would write the numbers down so the programmers could find the bug. It was
+    never meant for players, and in a working game it never shows. We forced it in an emulator by giving the processor
+    a return address it can't use.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/genesis_crash_screens.webp" type="image/webp"><img src="../img/stories/genesis_crash_screens.png" width="648" height="224" alt="The IGUANA DEBUG HAS FOUND AN ERROR screen with ADDRESS ERROR and every register; and the 32X version's SH2 SLAVE PROCESSOR EXCEPTION screen"></picture>
+    <figcaption>Left: Iguana's crash screen after an address error. Right: the 32X Tournament Edition's own crash screen.</figcaption>
+  </figure>
+
+  <h2>Tournament Edition's version</h2>
+  <p>Tournament Edition on Genesis dropped the screen: every error goes to one plain handler. But the 32X version has
+    a crash screen for its two processors, <q>SH2 MASTER/SLAVE PROCESSOR EXCEPTION</q>, with the error and every
+    register. One emulator reached it by itself during the attract-mode game, about a minute after switching on, but
+    that's most likely a fault in the emulator rather than the game.</p>
+
+  <h2>Two more screens you shouldn't see</h2>
+  <p>The Genesis has a warning for a faulty four-player adapter: <q>An error has occured with a device connected to
+    the control pad connectors</q> (the spelling is the game's), asking you not to plug things in while <q>the
+    computer</q> is switched on. It only appears if a real adapter misbehaves, so we sent the game straight to it.</p>
+  <p>And the second Genesis revision added Sega's usual region check. On a Japanese console it stops at a screen
+    saying the game was developed only for NTSC Genesis and PAL and French SECAM Mega Drive systems. The first revision
+    has no check and runs anywhere.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/genesis_error_screens.webp" type="image/webp"><img src="../img/stories/genesis_error_screens.png" width="648" height="224" alt="PROBLEM: an error has occured with a device connected to the control pad connectors; and DEVELOPED FOR USE ONLY WITH NTSC GENESIS and PAL and French SECAM Mega Drive systems"></picture>
+    <figcaption>Left: the controller-adapter warning. Right: the second revision's region screen.</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>All in BizHawk. The error handlers are at <code>$141262</code>-<code>$14137E</code> on the first revision; an
+      odd return address on the stack caused the address error. The adapter warning comes from the Team Player reader
+      at <code>$1D9E28</code>, after the adapter's header reads wrong 36 times in a row; we jumped to the screen's
+      routine at <code>$1D9F24</code>. The region check is at <code>$2FA</code>; we made its table treat a US console
+      as unknown and pressed reset. The 32X text is at <code>0x309DC3</code>.</p>
+  </details>
+
+  <div class="try">
+    <h3>More from the Genesis</h3>
+    <p>The <a href="../codes.html#genesis">Genesis codes</a> on the codes page have its secret characters and match-up
+      power-ups.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

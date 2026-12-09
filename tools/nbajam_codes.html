@@ -57,6 +57,16 @@ h1 span { color: var(--orange); }
 @media (max-width: 520px) { .brand img { height: 64px; } }
 .sub { color: var(--muted); margin: 6px 0 0; max-width: 64ch; }
 .sub a, .hint a { color: var(--orange); }
+/* the stories, a row of links under the header that scrolls sideways */
+.reads { min-width: 0; }
+.reads h2 { display: flex; justify-content: space-between; gap: 10px; font: 700 13px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.reads h2 a { color: var(--orange); letter-spacing: 0; text-transform: none; font-size: 14px; text-decoration: none; }
+.reads div { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.reads div a { flex: 0 0 min(230px, 72%); scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; color: var(--ink); text-decoration: none; font: 700 15px/1.3 var(--body); }
+.reads div a:hover { border-color: var(--orange); }
+.reads div a:focus-visible, .reads h2 a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.reads small { display: block; color: var(--orange); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 /* pick a game with its card, then a version from one row of chips */
 .gcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -117,6 +127,8 @@ h2 { font: 400 22px var(--display); letter-spacing: .04em; text-transform: upper
 .clink:hover, .clink.done { color: var(--orange); }
 .clink:focus-visible { outline: 2px solid var(--orange); }
 .code-card.hit { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+.code-card.story { color: var(--ink); text-decoration: none; }
+.code-card.story:hover { border-color: var(--orange); }
 .group h2 a { font: 600 15px var(--body); letter-spacing: 0; text-transform: none; color: var(--orange); margin-left: 8px; }
 .code-card .where { color: var(--muted); font-size: 14px; margin: 0; }
 .code-card .note { color: var(--muted); font-size: 14px; margin: 0; }
@@ -204,8 +216,9 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
     <div class="brand"><img id="brand-logo" src="img/logo_nbajam.webp" width="209" height="190" alt=""><h1>NBA Jam &amp; Hangtime <span>Secret Codes</span></h1></div>
     <p class="sub">Every secret character and hidden code for NBA Jam, Tournament Edition and NBA Hangtime, read from the
       games' own code and tested in emulators. <b>★ New</b> marks codes that no published list had.
-      Got an NBA Jam password? <a href="./">Check it here</a>. Hear every announcer clip in the <a href="#sounds" id="to-sounds">Sound room</a>.</p>
+      Got an NBA Jam password? <a href="./">Check it here</a>, or <a href="./#make">make one</a>. Hear every announcer clip in the <a href="#sounds" id="to-sounds">Sound room</a>, and read the <a href="stories/">stories</a> behind the finds.</p>
   </header>
+  <nav class="reads" id="reads" aria-label="From the stories"></nav>
 
   <div class="gcards" role="group" aria-label="Game">
     <button type="button" class="gcard" data-game="0" aria-pressed="true"><img src="img/logo_nbajam.webp" width="209" height="190" alt="">NBA Jam<small>6 versions</small></button>
@@ -282,7 +295,7 @@ footer a { color: var(--orange); text-decoration: none; display: inline-flex; al
       <a href="https://github.com/maxxthunder/nbajam/tree/main/docs">research notes</a>.</p>
   </details>
 
-  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.11.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/nbajam"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/nbajam</a><a href="stories/">Stories</a><a href="https://github.com/maxxthunder/nbajam/blob/main/CHANGELOG.md">v1.12.0</a></footer>
 </main>
 <div id="sheet"></div>
 <script>
@@ -1054,6 +1067,18 @@ for (const [plat, groups] of Object.entries(GROUPS)) { const used = {};
     used[b] = (used[b] || 0) + 1;
     SLUG.set(c, used[b] > 1 ? `${b}-${used[b]}` : b);
   } }
+// the stories, newest first, for the strip under the header and for search: page, title, a line about it, words people
+// might search for, and the game
+const STORIES = [
+  ["te-backboard-shatter.html", "When the backboard stopped breaking", "Early Tournament Edition machines could shatter the glass on a late dunk, under rules nobody published. Then one jump switched it off.", "backboard shatter glass break dunk removed revision", "Tournament Edition arcade"],
+  ["genesis-crash-screen.html", "\"Please report all the below info to Iguana\"", "The developers' crash screen left in the Genesis cartridge, and other screens the game hopes you never see.", "genesis mega drive iguana crash debug error screen region team player 32x", "NBA Jam, Genesis"],
+  ["arcade-tank-reward.html", "The tank game's secret reward", "Survive the hidden tank game for a minute and every player starts the game powered up. Plus a copyright message hidden behind it.", "arcade tank game reward powerup power-up big heads copyright bootleg midway", "NBA Jam arcade"],
+  ["te-unused-commentary.html", "The lines the arcade never said", "The \"Get that (beep) outta here\" the NBA turned down, the names of removed players, and calls nobody heard. Listen to them.", "announcer commentary speech sound audio get that outta here beep uncensored nani sub-zero raiden scorpion mortal kombat", "Tournament Edition arcade"],
+  ["te-playstation-cut-players.html", "Three players nobody could pick", "Wright, Kita and Sprite Boy are finished secret characters with no code. Here they are at team select.", "playstation psx ps1 cut characters secret players wright kita sprite boy unused", "Tournament Edition, PlayStation"],
+  ["te-jaguar-oddities.html", "Doom mode, a fake CD-ROM and a player called BLARG", "The Jaguar version's own codes, its own secret players, and a name in the roster the game can't show.", "jaguar atari doom mode cd-rom cdrom high voltage blarg secret players", "Tournament Edition, Atari Jaguar"],
+  ["nbajam-password.html", "Your initials are the key: inside the NBA Jam password", "How 14 characters hold a whole season, and the published password with a record nobody could earn.", "super nintendo snes password passwords initials key checksum streak teams juice rat ljp", "NBA Jam, Super Nintendo"],
+  ["hangtime-sweepstakes.html", "The contest hiding in every Hangtime cabinet", "A 1996 trivia sweepstakes built into the arcade game, with a password to mail in for a prize.", "nba hangtime arcade trivia contest sweepstakes prize rules password maximum", "NBA Hangtime arcade"],
+];
 const LINK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
 function card(c, plat) {
   const [title, where, input, isNew, note, pic, clips] = c;
@@ -1083,6 +1108,8 @@ const textOf = c => (c[0] + ' ' + c[2]).toLowerCase();
 const CUT = /^Unused code|never (applies|reads)|never true|can't be entered|unreachable/i;
 const CUT_GROUPS = ['Cut characters', 'Cut from the 32X', 'Unused players', 'Unused portraits', 'Unused courtside ads', 'Unused graphics', 'Unused heads'];
 const $ = id => document.getElementById(id);
+$('reads').innerHTML = `<h2>From the stories <a href="stories/">All ${STORIES.length} →</a></h2><div>` +
+  STORIES.map(([f, title, , , game]) => `<a href="stories/${f}"><small>${esc(game)}</small>${esc(title)}</a>`).join('') + '</div>';
 function show() {
   const plat = document.querySelector('#plat input:checked').value, q = $('q').value.trim().toLowerCase(), only = $('only').value;
   const faces = $('only').querySelector('[value=faces]');
@@ -1115,6 +1142,15 @@ function show() {
     box.replaceChildren(...hits.map(c => make(c, p)));
     g.append(box);
     $('codes').append(g);
+  }
+  const reads = q.length > 1 && only !== 'faces' ? STORIES.filter(st => st.join(' ').toLowerCase().includes(q)) : [];
+  if (reads.length) {
+    const g = document.createElement('section'), box = document.createElement('div');
+    g.className = 'group'; g.innerHTML = '<h2>Stories</h2>';
+    box.className = 'code-list';
+    box.innerHTML = reads.map(([f, title, line]) => `<a class="code-card story" href="stories/${f}"><h3>${esc(title)}</h3><p class="note">${esc(line)}</p></a>`).join('');
+    g.append(box);
+    $('codes').prepend(g);
   }
   $('sum').textContent = only === 'faces' ? `${shown} secret ${shown === 1 ? 'player' : 'players'}${more ? `, and ${more} in other versions below` : ''}. Pick one for its card.` : q || only ? `${shown} of ${total} codes match${more ? `, and ${more} in other versions below` : ''}.` : `${total} codes, ${fresh ? fresh + ' of them new' : 'all already published'}.`;
 }
