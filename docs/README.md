@@ -35,7 +35,8 @@ proof.
   [match-up codes](arcade_te.md#match-up-codes),
   [the backboard shatter](arcade_te.md#backboard-shatter-revs-100-to-21),
   [the Secret Midway menu](arcade_te.md#secret-midway-menu),
-  [unused commentary](arcade_te.md#unused-commentary) and
+  [unused commentary](arcade_te.md#unused-commentary),
+  [fatigue and halftime substitutions](arcade_te.md#fatigue-halftime-substitutions-and-injured) and
   [unused graphics](arcade_te.md#unused-graphics).
 - **[te_consoles.md](te_consoles.md)**: every home version.
   [The secret character table](te_consoles.md#whats-in-the-table),

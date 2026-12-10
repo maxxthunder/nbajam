@@ -289,6 +289,41 @@ and 2.1 point to identical images, as do 3.0 3/04 and 4.0 3/03; the Nani Edition
   <img src="images/te_dropped_ads.png" alt="The seven scorer's-table ads dropped in rev 3.0 2/26" width="848">
 </p>
 
+## Fatigue, halftime substitutions and INJURED
+
+An attract-mode tip says "Some players may become fatigued during the second half! Try substituting those players
+with fresh players at halftime." No code for it was found in rev 4.0:
+
+- Every gameplay read of the quarter counter (`@10EAE80`) belongs to something else: the catch-up help (`FF86C970`,
+  `FF870C90`, `FF885D20`), the clutch check (`FF8A4110`, quarter 3 or later with a rating of 9 or more), speech and fire.
+- Ratings in play come from the ROM table at `FF9F2680` (8 words per player), through player-process field `150h`,
+  and nothing writes them. The halftime screen draws them straight from the table (`FF9BBE10`); a player knocked down
+  three times in the first half still showed his table values.
+- Coverage of 1,801 frames of play in each quarter of two games found no game code that runs only after halftime.
+  Player 1's top speed was no lower in quarters 3 and 4.
+- The turbo meter (offset `40h` of each control block from `10E6320`, `130h` apart; full at 47, `FF92F680`) is reset
+  at every quarter start (`FF92E110`-`FF92E230`, beside the clock reset) and drains 1 every 8 frames while held
+  (`FF87C110`). Read from the code, not logged.
+
+A rule that only applies somewhere random play never reached can't be ruled out completely.
+
+**Halftime substitutions** (`FF9D5400`, after the halftime stats page). Each team has a list of pairs at `FF94A690`
+(`A0h` bytes a team); the chosen pair is kept at `@10F0810` (left) and `@10F09D0` (right) and cleared to 0 at game
+start (`FF9B0C90`). Most teams have three players (6 pairs), nine have four (12), two have five (20) and two have two,
+so can't substitute. Turbo steps through the pairs (`FF9C26C0`). Pairs past the sixth, the ones with a fourth or fifth
+player, are only offered (`FF9C28B0`) if the player's record has all 27 teams beaten, or if `@10F0730` holds this team;
+that word is set by an input sequence on team select (`FF9C1390`-`FF9C1810`), not decoded. A side with no human gets
+"CPU SUBSTITUTIONS:" (`FF93B7C0`) and a random pair from the first six (`FF9D5470` on), which can be the same pair and
+never includes a fourth or fifth player. Checked in MAME over three halftimes.
+
+**INJURED** is stat 13 of the 14 per-player stats (`10ED110` + (player × 14 + stat) × 16). `FF8ACE10`, called from
+six fall animations, adds one; every add caught in MAME showed a player on the floor. It is the last row of the
+end-of-quarter stats page, with the leader in red (`FF978660`). A MAME read watch found only the add, the highlight
+and the print (`FF97D420`), so knockdowns change nothing else.
+
+NBA Jam has no substitutions. NBA Hangtime has the same fatigue tip and a substitution screen (text at `FFB77C10`),
+not looked into.
+
 ## Title screen and attract mode
 
 The title screen is the same in all nine revisions in MAME (1.00, 2.0, 2.1, both 3.0s, both 4.0s, the Nani Edition

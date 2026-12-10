@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Up on the roof · NBA Jam Secret Codes</title>
+<meta name="description" content="NBA Hangtime's secret rooftop court: the code, the attract-mode demo that plays there once in a hundred, the boing nothing else uses, and the courts the home versions added.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/hangtime-rooftop.html">
+<meta property="og:title" content="Up on the roof">
+<meta property="og:description" content="Hangtime's secret rooftop court, a demo that plays there once in a hundred, and a boing nothing else uses.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/rooftop_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/hangtime-rooftop.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · NBA Hangtime</p>
+  <h1>Up on the roof</h1>
+  <p class="lede">Every NBA Hangtime game is played in the same arena, except the ones played outside. Three presses on
+    the match-up screen move the game to a city rooftop at night, and the cabinet sometimes goes up there on its own.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/hangtime.md#the-rooftop-court-outside-the-code">Hangtime research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>3</b><small>presses: hold Left, then Turbo twice</small></div>
+    <div class="fact"><b>1 in 100</b><small>attract-mode demos played on the roof</small></div>
+    <div class="fact"><b>1</b><small>sound you can only hear up there</small></div>
+    <div class="fact"><b>3</b><small>outdoor courts on Super Nintendo</small></div>
+  </div>
+
+  <h2>Getting up there</h2>
+  <p>On the Tonight's Match-Up screen, hold Left and press Turbo twice. The game swaps the arena for an asphalt court
+    on a roof, with a skyline, a moon, lamp posts and brick walls. The N64 and PlayStation versions check the same
+    inputs.</p>
+  <p>Some lists print the code as "2-0-0, then Left". That works, but only by accident. Turbo is also the button that
+    counts up the first of the three match-up numbers, so pressing it twice while holding Left gives both the 2 and the
+    rooftop code.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/rooftop_courts.webp" type="image/webp"><img src="../img/stories/rooftop_courts.png" width="1142" height="254" alt="Three outdoor courts: the arcade rooftop at night with a city skyline, the Genesis rooftop, and the Genesis Hawaii court with a stone wall and palm trees"></picture>
+    <figcaption>The arcade rooftop, then the Genesis version's rooftop and Hawaii courts.</figcaption>
+  </figure>
+
+  <h2>The roof without the code</h2>
+  <ul>
+    <li><b>Every 100th demo.</b> The cabinet counts its attract-mode demo games. When the count reaches 100 it starts
+      over, and that one demo is played on the roof with the red, white and blue ABA ball.</li>
+    <li><b>A boing.</b> At the start of a rooftop game, the game checks whether anyone is holding exactly Up and Right.
+      If so, it plays a cartoon "boing" at the tip-off. Nothing else in the game uses that sound, and nothing else
+      changes.</li>
+  </ul>
+
+  <h2>Maximum Hangtime moves the roof onto the menu</h2>
+  <p>The update dropped the code and the hundredth demo. Its match-up screen shows "COURT: STADIUM / OUTDOOR" instead:
+    Right picks the outdoor court and Left goes back. Lists that say "press Left" leave it on the stadium. Instead of
+    waiting for the hundredth demo, the update goes outside in five of every seven. The boing is still there.</p>
+
+  <h2>At home</h2>
+  <ul>
+    <li><b>Super Nintendo.</b> Three outdoor courts: the rooftop (hold Left, Y, Y), a city court and a jungle court,
+      each with its own code.</li>
+    <li><b>Genesis.</b> The rooftop (hold Left, B, B) and a Hawaii court. The program lists just those two. The
+      rooftop code published for it, hold Left and press A three times, isn't in the game.</li>
+  </ul>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In MAME, on NBA Hangtime L1.3. The demo counter is at <code>@1138D00h</code> and the routine that sets the
+      rooftop and ABA-ball flags is at <code>FFA0A830h</code>; with the count set to 99, the next demo was on the roof.
+      The Up and Right check is at <code>FF8C0BE0h</code>, and the boing is sound command <code>$0BA2</code>, sent to
+      the sound board only when Up and Right were held. Maximum Hangtime steps its demos through a seven-entry table at
+      <code>FFA0E8F0h</code>. The home codes were entered in Mesen 2 and BizHawk and checked by their flags.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The codes page has the <a href="../codes.html#ht/rooftop-court">rooftop court</a>,
+      <a href="../codes.html#ht/rooftop-attract-demo">the hundredth demo</a> and
+      <a href="../codes.html#ht/up-right-at-a-rooftop-tip-off">the boing</a> (with a recording), Maximum Hangtime's
+      <a href="../codes.html#mht/outdoor-court">outdoor court</a>, the Super Nintendo
+      <a href="../codes.html#htsnes/city-court">city</a> and <a href="../codes.html#htsnes/jungle-court">jungle</a>
+      courts, and the Genesis <a href="../codes.html#htgen/hawaii-court">Hawaii court</a>.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

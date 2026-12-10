@@ -1,6 +1,6 @@
 # NBA Jam and NBA Hangtime: Secret Codes and Password Checker
 
-**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.13.0](https://img.shields.io/badge/version-1.13.0-e8742c)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.14.0](https://img.shields.io/badge/version-1.14.0-e8742c)](CHANGELOG.md)
 
 <p align="center">
   <img src="tools/img/logo_nbajam.png" alt="NBA Jam" height="96">
@@ -20,7 +20,8 @@
   in NBA Hangtime's arcade game, how the NBA Jam password holds a season, the arcade tank game's reward, the announcer
   lines Tournament Edition never plays, the PlayStation's three unpickable players, the Jaguar's oddities, the
   backboard that stopped breaking, Iguana's crash screen on the Genesis, how catching fire works, the arcade's
-  catch-up help, the Game Boy and Game Gear versions, and how big heads are drawn.
+  catch-up help, the Game Boy and Game Gear versions, how big heads are drawn, Hangtime's rooftop court, the
+  operator menu, the records the cabinet keeps, and Tournament Edition's tired players who never tire.
 
 Contents: [What's on the codes page](#whats-on-the-codes-page) · [What's new here](#whats-new-here) ·
 [Password checker](#password-checker) · [Credits](#credits) · [License](#license)

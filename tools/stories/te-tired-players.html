@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>The players who never get tired · NBA Jam Secret Codes</title>
+<meta name="description" content="Arcade Tournament Edition tells you players tire in the second half and to sub them at halftime. We found no code that tires anyone. What halftime subs and the INJURED stat really do.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-tired-players.html">
+<meta property="og:title" content="The players who never get tired">
+<meta property="og:description" content="Tournament Edition says to sub tired players at halftime. Nobody in the game ever gets tired.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/te_subs_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-tired-players.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition arcade</p>
+  <h1>The players who never get tired</h1>
+  <p class="lede">Between demo games, arcade Tournament Edition gives tips. One says "Some players may become fatigued
+    during the second half! Try substituting those players with fresh players at halftime." We searched the program for
+    the fatigue and found none. Nobody gets tired, and the INJURED count changes nothing.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade_te.md#fatigue-halftime-substitutions-and-injured">Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>0</b><small>code we found that tires a player</small></div>
+    <div class="fact"><b>3</b><small>players on most teams' rosters</small></div>
+    <div class="fact"><b>27</b><small>teams to beat before a human can pick the 4th or 5th</small></div>
+    <div class="fact"><b>0</b><small>effect of being knocked down, beyond a number on the stats page</small></div>
+  </div>
+
+  <h2>What we looked for</h2>
+  <p>If players wore down, something would have to change as a game goes on: a number that falls, ratings that drop,
+    or code that only runs in the second half. We checked each:</p>
+  <ul>
+    <li>Every routine that reads the quarter belongs to something else: the computer's catch-up help, the clutch rating
+      (which only counts from the fourth quarter), the announcer and on fire.</li>
+    <li>Players' ratings come straight from a table in the program, and nothing writes to them. The halftime screen
+      shows a player's ratings unchanged even after he has been knocked down three times.</li>
+    <li>Recording which code runs in each quarter of two games turned up no game code that only runs after halftime.</li>
+    <li>A player's top speed was no lower in the third and fourth quarters than in the first two.</li>
+  </ul>
+  <p>The one thing that does run down is the turbo meter, and it refills at the start of every quarter.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/te_subs.webp" type="image/webp"><img src="../img/stories/te_subs.png" width="808" height="254" alt="The halftime SUBSTITUTIONS screen, PRESS TURBO TO SWAP, PRESS SHOOT TO SELECT, with CPU SUBSTITUTIONS over the computer's team; and a player knocked to the floor during play"></picture>
+    <figcaption>The halftime substitution screen, and the knockdown that adds one to INJURED.</figcaption>
+  </figure>
+
+  <h2>What halftime subs really do</h2>
+  <p>Each team has a list of pairs it can field. At halftime, Turbo steps through them and Shoot picks one. So a sub
+    is a change of match-up, which is how the game's own feature list puts it: "This allows players to solve matchup
+    problems."</p>
+  <ul>
+    <li><b>Roster size.</b> Most teams have three players. Nine have four, two have five, and two have only two, so
+      they can't sub at all.</li>
+    <li><b>The 4th and 5th.</b> Turbo only reaches pairs with a fourth or fifth player if the player's saved record
+      shows all 27 teams beaten. Otherwise it goes back to the first pair. (A setting made on the team select screen
+      also opens them; we didn't find which buttons set it.)</li>
+    <li><b>The computer's subs.</b> A team with no human player gets "CPU SUBSTITUTIONS:", a random pair from the first
+      six. It can pick the pair already playing, and it never brings in a fourth or fifth player.</li>
+  </ul>
+
+  <h2>INJURED</h2>
+  <p>The stats page at the end of each quarter has an INJURED row, and the tips explain it: "The injured category
+    represents how many times you were knocked down!" Six of the fall animations add one to it. The leader is shown in
+    red. Nothing else reads it: not play, the substitution screen, nor the computer's choice of subs.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In MAME on rev 4.0, with random play. The quarter is at <code>@10EAE80</code>. The player rating table is at
+      <code>FF9F2680</code>, eight words per player. The turbo meter (full at 47) is reset at <code>FF92E110</code>,
+      next to the clock reset. The halftime screen starts at <code>FF9D5400</code>. The pair lists are at
+      <code>FF94A690</code>, and the check for the fourth and fifth players is at <code>FF9C28B0</code>. The computer's
+      pick is at <code>FF9D5470</code> on, and it was seen in three halftimes. INJURED is added at <code>FF8ACE10</code>;
+      a read watch found only the add, the red highlight and the print. A rule that only kicks in somewhere random play
+      never went can't be ruled out completely. NBA Jam has no subs at all. NBA Hangtime has the same fatigue tip and a
+      substitution screen, which we haven't looked into.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>Play past the second quarter in Tournament Edition and the substitution screen comes up. Want a real edge for
+      the second half? <a href="arcade-on-fire.html">Catching fire</a> and
+      <a href="arcade-comeback.html">the computer's catch-up help</a> both change how shots fall.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

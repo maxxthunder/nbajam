@@ -2,6 +2,16 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.14.0 (2026-12-10)
+- **Stories:** four more. NBA Hangtime's rooftop court: the code, the attract-mode demo that goes there once in a
+  hundred, the boing nothing else uses, Maximum Hangtime's court selector and the home versions' extra courts. The
+  arcade operator menu: what an owner could set, what the audits count, and settings the menu never shows. The records
+  the arcade cabinet keeps: initials and birthday, the five leaderboards, the 23 records a new cabinet starts with,
+  and Hangtime's 410. And Tournament Edition's fatigue tip: no code tires anyone, halftime subs change the pair you
+  field, and INJURED only counts knockdowns.
+- **Notes:** fatigue, halftime substitutions and INJURED in arcade Tournament Edition
+  ([arcade_te.md](docs/arcade_te.md)).
+
 ## 1.13.0 (2026-12-09)
 - **Stories:** four more. How the arcade games' on fire works: what counts, what puts it out, a second-fire rule
   Tournament Edition never switched on, and Hangtime's team fire from alley-oops. The arcade games' catch-up help:
