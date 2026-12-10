@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Hot spots and power-up icons · NBA Jam Secret Codes</title>
+<meta name="description" content="The home versions of Tournament Edition can put numbers and icons on the floor. A basket from a hot spot is worth 4 to 9 points; six of the seven icons hand out a match-up power-up for 20 seconds, and the seventh knocks everyone else over.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-hot-spots.html">
+<meta property="og:title" content="Hot spots and power-up icons">
+<meta property="og:description" content="Tournament Edition at home: a basket from a hot spot scores 4 to 9, and the icons hand out power-ups for 20 seconds.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/hotspots_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-hot-spots.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition at home</p>
+  <h1>Hot spots and power-up icons</h1>
+  <p class="lede">The arcade Tournament Edition has neither. The home versions added two switches to their Special
+    Features menu, and the game's feature list promises "hot spots and icon play put a whole new spin on the game."
+    We took the Genesis version apart to see what they do.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/te_consoles.md#genesis-hot-spots-and-power-up-icons">home Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>4 to 9</b><small>points for a basket from a hot spot</small></div>
+    <div class="fact"><b>5½ s</b><small>a hot spot stays on the floor</small></div>
+    <div class="fact"><b>7</b><small>kinds of icon</small></div>
+    <div class="fact"><b>20 s</b><small>an icon's power-up lasts</small></div>
+  </div>
+
+  <h2>Turning them on</h2>
+  <p>Both are off to start with. They're under Options, then Special Features: HOT SPOTS and POWERUP ICONS, next to
+    Tournament Mode, the shot clock, overtime and juice mode. The Super Nintendo, 32X, Jaguar, Game Boy and Game Gear
+    versions have the same two settings; the arcade game's program has no text for either.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/hotspots.webp" type="image/webp"><img src="../img/stories/hotspots.png" width="976" height="224" alt="Three Genesis frames: a star with an 8 on the floor near the free-throw lane; a red icon with a D at the bottom left of the court; and two players lying on the floor after the seventh icon was taken"></picture>
+    <figcaption>An 8-point hot spot, a dunks icon (the red D, bottom left), and what the seventh icon does.</figcaption>
+  </figure>
+
+  <h2>Hot spots</h2>
+  <p>A star with a number appears somewhere on the floor. The number is random, from 4 to 9. Shoot while standing on
+    the star, and if the shot goes in, the basket is worth that number instead of 2 or 3. So a lucky spot pays three
+    times a three-pointer.</p>
+  <ul>
+    <li>A spot stays 330 frames, about five and a half seconds, and blinks before it goes.</li>
+    <li>The next one comes 4 to 9 seconds later, in a new place with a new number.</li>
+    <li>Shooting from the spot uses it up, whether the shot goes in or not.</li>
+  </ul>
+  <p>We checked the scoring by moving the spot under whoever had the ball. All eight baskets made from it scored
+    exactly its number: 4, 9, 9, 9, 7, 5, 7 and 6. The two made while it wasn't under the shooter scored 2.</p>
+
+  <h2>Icons</h2>
+  <p>One icon at a time sits on the floor for six seconds. The first player to run over it, on either team, takes it.
+    There are seven kinds, all equally likely. Six give the same power-ups as the
+    <a href="../codes.html">Tonight's Match-Up codes</a>, but only for 20 seconds:</p>
+  <ul>
+    <li><b>Turbo</b>, <b>dunks</b>, <b>three-pointers</b>, <b>on fire</b>, <b>push</b> and <b>super speed</b>.</li>
+    <li>A player holds one icon power-up at a time. Taking a second one ends the first.</li>
+    <li>A player who already has that power-up from a match-up code gets nothing from the icon.</li>
+  </ul>
+  <p>The seventh gives nothing to the player who takes it. Instead the other three players are knocked down, and if
+    one of them has the ball, it flies loose. In both pickups we watched, everyone else was on the floor half a second
+    later.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>On the Genesis cartridge in BizHawk. The two settings are words at <code>$FF2154</code> and
+      <code>$FF2156</code>. Hot spots run at <code>$267202</code>: the value is 4 plus a random number below 6, and the
+      scoring code (<code>$28F7AC</code>) adds it in place of the shot's 2 or 3. Icons run at <code>$2932F0</code>; the
+      six power-ups set the same player fields as the match-up codes, for 1,200 frames, and a push icon we logged was
+      gone 1,208 frames after it was taken. The on-fire icon never came up in our games, so what it gives is read from the code. The other cartridges'
+      settings were found by their menu text; we didn't
+      look inside them, or at the PlayStation, Saturn or PC versions.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>Turn both on and play a game. For power-ups that last all game, use the match-up codes on the
+      <a href="../codes.html">codes page</a>; <a href="arcade-on-fire.html">Catching fire</a> covers on fire in
+      the arcade game.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

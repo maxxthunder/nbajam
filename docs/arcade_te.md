@@ -289,6 +289,29 @@ and 2.1 point to identical images, as do 3.0 3/04 and 4.0 3/03; the Nani Edition
   <img src="images/te_dropped_ads.png" alt="The seven scorer's-table ads dropped in rev 3.0 2/26" width="848">
 </p>
 
+## Shoving and Power
+
+The shove routine is `FF8B1870`, NBA Jam's with three changes:
+
+- **Moves that resist.** A target in move `14h` or `15h` (jumps: logged 60-90 units above the floor) or `39h` or `3Ah`
+  (on the floor with the ball) is shoved on a 15% roll (`FF8486F0`, `96h`); with bit 15 of `180h` set, 30% (`12Ch`).
+  That bit was never seen set.
+- **Power.** The shover's Power (player record `150h`, or 9 for a player with Max Power, `@10EB1D0` bit = player, set
+  by the match-up code) is subtracted from the target's. If the target is 6 or more stronger, the throw is a quarter
+  as fast, and `FF953ED0` is called with `FF89A520` (probably a sound; not checked). If 7 or more stronger, a 65% roll (`28Ah`) keeps the fall; otherwise the
+  target only stumbles (`FFFED000` up, `430h` = `10h`).
+- **Max Power on the target.** The target only stumbles, always: a quarter of the throw, the same short hop, and the
+  same call.
+
+The player record (`FF8C4800`, `170h` bytes each) holds Pass, Power and Clutch at `140h`, `150h` and `160h`, the same
+values as slots 3, 4 and 7 of the ratings table at `FF9F2680` (checked against the halftime screen for Porter,
+Robinson, Manning and Willis). Power runs from 0 to 9.
+
+Checked in MAME with random play: of 93 shoves that passed the roll, 74 ended in the fall (move `2Fh`); most of the
+rest stumbled (`31h`, `32h`). With every player's Max Power bit set (`@10EB1D0` = `0Fh`), 0 of 89 shoves knocked
+anyone down, and the target was back in 13-19 frames instead of 32-40. With the Power gap forced to 8 at
+`FF8B22D0`, 60 of 93 fell (65%). Entering Max Power (hold Down and all three buttons at the match-up) set bit 0.
+
 ## Fatigue, halftime substitutions and INJURED
 
 An attract-mode tip says "Some players may become fatigued during the second half! Try substituting those players

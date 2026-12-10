@@ -137,6 +137,43 @@ starts (Genesis `$266762`, 32X `$12D82`; SNES packs them into a mask at `$07EE`,
   show the same way a few seconds into play: "MAX POWER", "PWRUP FIRE", "PWRUP TRBO", "PWRUP OFF", "PWRUP 3PTS" and
   "PWRUP DUNK". All 17 32X codes were confirmed set in player 1's struct.
 
+## Genesis: hot spots and power-up icons
+
+Both are switched on under Options → Special Features ("HOT SPOTS:", "POWERUP ICONS:"); the flags are words at
+`$FF2154` and `$FF2156`. The Super Nintendo, 32X, Jaguar, Game Boy and Game Gear cartridges have the same two
+settings (the text is in each); only the Genesis one was looked into.
+
+**Hot spots** (`$267202`, run every frame). When the timer `$FF28EE` runs out, `$267524` picks a place
+(`$FF28F2` = 16-311, `$FF28F4` = 224-320) and a value, `$FF28F6` = 4 + random(6), so 4 to 9, and sets the timer
+to `$14A` (330 frames). The spot blinks for its last 32 frames, then the next one comes 240-539 frames later
+(`$267242`). At each shot (`$267674`) the shooter's position is tested against the spot; if he's on it, `$FF28F8`
+takes the value and `$FF28FA` is set, and the scoring code (`$28F7AC`, `$28F8CE`) adds that value instead of the
+shot's 2 or 3 (`$FF27E2`). Shooting from the spot also makes it blink out (`$2715EA`), and a basket from it starts a
+240-frame wait for the next. Checked in BizHawk: with the spot moved under the ball carrier every frame, 8 baskets
+scored exactly the spot's value (4, 9, 9, 9, 7, 5, 7 and 6), and 2 made while the spot wasn't following scored 2.
+
+**Icons** (`$2932F0`). One at a time: the type is random(7) (`$FF2902`), the place random (`$FF28FE`,
+`$FF2900`), and it stays `$168` (360) frames, then the next comes 120-179 frames later. Any player who touches it
+(`$2933FC`, from 20 frames after it appears) takes it, and the next comes 180-359 frames later. Types 0-5 set one of
+the player's power-up fields, the same ones the match-up codes set, for `$4B0` (1200) frames (`+$124`), unless the
+player already has that one:
+
+| Type | Field | Power-up |
+|---|---|---|
+| 0 | `+$148` | turbo |
+| 1 | `+$144` | dunks |
+| 2 | `+$132` | three pointers |
+| 3 | `+$146` | on fire |
+| 4 | `+$136` | push |
+| 5 | `+$138` | super speed |
+| 6 | | the other three players are knocked down |
+
+A player holds one icon power-up at a time: taking another clears the first (`$293246`). The field order comes from
+the match-up copy loop (`$266762`) and the code table (`$2AD01E`). Type 6 (`$2935D0`) plays a sound, writes `$28` to
+`+$118` of the other three players, and, unless the player who took it has the ball, throws the ball
+loose. Seen in BizHawk: in the two pickups we looked at, the other players were on the floor 30 frames later. Checked in BizHawk: a push icon set `+$136` with 1200 in `+$124`, cleared 1208 frames
+later; over one game, icons of types 0, 1, 2, 4, 5 and 6 appeared.
+
 ## Jaguar
 
 The Jaguar version (by High Voltage) has its own 40-entry table at `$860CE0` (file offset `0x60CE0`; the count, 40,

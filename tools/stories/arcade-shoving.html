@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>What a shove really does · NBA Jam Secret Codes</title>
+<meta name="description" content="In the arcade games a shove that reaches someone nearly always puts him on the floor. NBA Jam never checks a rating; Tournament Edition's Power only counts at big gaps, and Max Power makes a player impossible to knock down.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/arcade-shoving.html">
+<meta property="og:title" content="What a shove really does">
+<meta property="og:description" content="The arcade games' shove, read from the code: who it reaches, who stays up, and why Max Power makes you unshovable.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/shove_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/arcade-shoving.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Arcade</p>
+  <h1>What a shove really does</h1>
+  <p class="lede">Turbo and Steal together shove whoever is in front of you.
+    Tournament Edition's tips say that the greater a player's Power, "the harder it is to knock him down." In the original game nothing
+    checks a rating at all. In Tournament Edition Power only counts when the gap is huge, and one secret code makes a
+    player impossible to knock over.</p>
+  <p class="meta">4 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade.md#shoving-rev-301">NBA Jam</a> and <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade_te.md#shoving-and-power">Tournament Edition</a> research notes</p>
+
+  <div class="facts">
+    <div class="fact"><b>9 in 10</b><small>shoves that reached someone in NBA Jam put him on the floor</small></div>
+    <div class="fact"><b>0</b><small>ratings NBA Jam checks when you shove</small></div>
+    <div class="fact"><b>7</b><small>points more Power before a Tournament Edition player can stay up</small></div>
+    <div class="fact"><b>0 of 89</b><small>shoves that knocked down a player with Max Power</small></div>
+  </div>
+
+  <h2>How a shove lands</h2>
+  <p>A shove costs turbo: you need at least 10 in the meter, it takes 8 to start, and 7 more if it reaches someone.
+    Partway through the move the game looks for the nearest opponent who is close and in front of you. If there is
+    one, he's thrown back the way you're facing and up into the air. If he had the ball, it comes loose and you're
+    credited with a steal. The game's own tip says as much: "the steals category includes slap aways and knock downs of
+    ball carriers."</p>
+  <p>Only a few things save him:</p>
+  <ul>
+    <li><b>Four protected moves.</b> A player in either of two jumping moves, or in two moves made with the ball on
+      the floor, goes down only on a lucky roll: 20% of the time in NBA Jam, 15% in Tournament Edition.</li>
+    <li><b>Being higher.</b> If he's well above you, up in the air, the shove misses.</li>
+  </ul>
+  <p>Nothing else counts in NBA Jam: not size, not speed, not any rating. In random games of player 1 against the
+    computer, with both sides shoving, 66 of the 73 shoves that got past the roll ended with someone on the floor. The other 7
+    stumbled or kept going.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/shove_seq.webp" type="image/webp"><img src="../img/stories/shove_seq.png" width="1216" height="254" alt="Three frames of a Tournament Edition shove: the shove, then the player thrown through the air"></picture>
+    <figcaption>A shove in Tournament Edition: 4, 12 and 24 frames after it reaches him.</figcaption>
+  </figure>
+
+  <h2>What Power changes in Tournament Edition</h2>
+  <p>Tournament Edition shows eight ratings for each player, Power among them, from 0 to 9. The shove now compares the two players'
+    Power:</p>
+  <ul>
+    <li><b>Up to 5 points stronger than the shover:</b> nothing changes. He goes flying, as in NBA Jam.</li>
+    <li><b>6 points stronger:</b> he's thrown a quarter as hard. He still goes down.</li>
+    <li><b>7 or more points stronger:</b> the same, and 35% of the time he only stumbles.</li>
+  </ul>
+  <p>A gap that big only comes when one of the weakest players shoves one of the strongest. So the tip is right, but
+    only at the edges. Our random games had no shove with a gap of 6 or more, so we forced a gap of 8 into each shove:
+    60 of 93 fell (65%, just what the code allows), against 79 of 88 in normal play.</p>
+
+  <h2>Max Power</h2>
+  <p>Max Power, entered at Tonight's Match-Up by holding Down and all three buttons, counts as a Power of 9 when you
+    shove. It does more on defense: a player with Max Power is never knocked down. Shoves still reach him, but he only
+    stumbles. With Max Power on all four players, 0 of 89 shoves
+    knocked anyone over. Without it, 79 of 88 did.</p>
+
+  <h2>When the computer shoves</h2>
+  <p>The computer decides whether to shove each time it gets the chance: an opponent close by and in front. How
+    likely it is depends on the score and the difficulty: from a 1% chance when it's well ahead to 50% when it's well
+    behind. So the further behind it falls, the more often it shoves.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In MAME, on NBA Jam rev 3.01 and Tournament Edition rev 4.0, with random play against the computer and the
+      shove routine logged (NBA Jam <code>FF88E430</code>, Tournament Edition <code>FF8B1870</code>). The roll for the
+      protected moves is 200 out of 1,000 in NBA Jam and 150 in Tournament Edition. The four moves were checked in
+      Tournament Edition (two logged well above the floor, two on the floor with the ball); NBA Jam's four have the same
+      settings. A screenshot 40 frames after a shove in NBA Jam showed the player lying on the floor. Power is word <code>150h</code> of the player record, matched against the halftime screen
+      for four players. The Max Power code set its flag when we entered it. The computer's chances are a table at
+      <code>FF84C790</code> in NBA Jam, read from the code and not measured. In Tournament Edition a player can also stumble instead of
+      falling because of the move he's in; we counted those with the misses. What a quick tap of turbo with the ball
+      does (the tips call it "throw his elbows") we didn't look into.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>In Tournament Edition, enter Max Power at Tonight's Match-Up and let the computer shove you. The
+      <a href="../codes.html">codes page</a> has the inputs, and <a href="te-tired-players.html">the players who never
+      get tired</a> covers the INJURED count every knockdown adds to.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

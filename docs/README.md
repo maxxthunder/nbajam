@@ -14,7 +14,7 @@ proof.
   [the hidden copyright message](arcade.md#hidden-copyright-message),
   [the hidden stats menu](arcade.md#hidden-stats-menu-rev-301),
   [unused graphics](arcade.md#unused-graphics), and for all three arcade games [on fire](arcade.md#on-fire),
-  [computer assistance](arcade.md#computer-assistance-catch-up), [how big heads are drawn](arcade.md#how-big-heads-are-drawn),
+  [computer assistance](arcade.md#computer-assistance-catch-up), [shoving](arcade.md#shoving-rev-301), [how big heads are drawn](arcade.md#how-big-heads-are-drawn),
   [operator-menu leftovers](arcade.md#operator-menu-leftovers),
   [the sound board](arcade.md#sound-board) and
   [code and image coverage](arcade.md#code-and-image-coverage).
@@ -36,11 +36,13 @@ proof.
   [the backboard shatter](arcade_te.md#backboard-shatter-revs-100-to-21),
   [the Secret Midway menu](arcade_te.md#secret-midway-menu),
   [unused commentary](arcade_te.md#unused-commentary),
+  [shoving and Power](arcade_te.md#shoving-and-power),
   [fatigue and halftime substitutions](arcade_te.md#fatigue-halftime-substitutions-and-injured) and
   [unused graphics](arcade_te.md#unused-graphics).
 - **[te_consoles.md](te_consoles.md)**: every home version.
   [The secret character table](te_consoles.md#whats-in-the-table),
   [match-up codes](te_consoles.md#match-up-codes),
+  [Genesis hot spots and power-up icons](te_consoles.md#genesis-hot-spots-and-power-up-icons),
   [Jaguar](te_consoles.md#jaguar), [Saturn](te_consoles.md#saturn),
   [PlayStation](te_consoles.md#playstation), [PC](te_consoles.md#pc-ms-dos), and the
   [checks against published lists](te_consoles.md#checked-against-published-lists): unused heads on Super Nintendo,

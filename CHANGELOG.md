@@ -2,6 +2,17 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.15.0 (2026-12-10)
+- **Stories:** three more. What a shove really does in the arcade games: who it reaches, the moves that protect a
+  player, NBA Jam checking no rating at all, Tournament Edition's Power counting only at big gaps, and Max Power making
+  a player impossible to knock down. The home Tournament Edition's hot spots and power-up icons, from the Genesis
+  version: a basket from a hot spot scores 4 to 9, six icons hand out match-up power-ups for 20 seconds, and the
+  seventh knocks everyone else down. And the same on-fire code on seven home versions, and where each one says so.
+- **Codes page:** the row of stories under the header is gone, and the intro text uses the full width. Stories are
+  still found by search and linked from the header and footer.
+- **Notes:** shoving in NBA Jam ([arcade.md](docs/arcade.md)) and Tournament Edition ([arcade_te.md](docs/arcade_te.md)),
+  and the Genesis hot spots and power-up icons ([te_consoles.md](docs/te_consoles.md)).
+
 ## 1.14.0 (2026-12-10)
 - **Stories:** four more. NBA Hangtime's rooftop court: the code, the attract-mode demo that goes there once in a
   hundred, the boing nothing else uses, Maximum Hangtime's court selector and the home versions' extra courts. The

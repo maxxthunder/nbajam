@@ -370,6 +370,31 @@ checked, 77 of 77 shots); the roll for a team that is tied or ahead is 5.5% and 
 (65% on the roll); the steal bonus tops out at 19; the human-test mistake is fixed (`FF8EDF50`); the computer skill
 updates every game minute, and an all-computer team is capped at its floor + 8.
 
+## Shoving (rev 3.01)
+
+A shove is Turbo + Pass / Steal without the ball. The input handler (`FF860D10`) needs bit 13 of the input word and
+at least 10 in the turbo meter (`*A13(130h)` → `40h`), takes 8 off it, and starts move `29h`. Its animation calls
+`FF88E430`:
+
+- **Reach.** The nearest opponent within 50 units (`310h`/`330h`) and within a quarter turn of the shover's facing
+  (`300h`/`320h` against `3D0h`, 128 units to the turn). With `@10E5340` set for the shover, a teammate in front
+  can be shoved too.
+- **Moves that resist.** A target in move `13h`, `14h`, `31h` or `32h`, or with bit 15 of `180h` set, is only shoved
+  on a 20% roll (`FF82DEF0`, 200 out of 1,000). The rest are always shoved.
+- **Height.** No shove if the target is more than `54h` higher than the shover (`B0h` of the object is smaller the
+  higher a player is).
+- **No ratings.** Nothing in the routine reads a player rating.
+- **Effect.** The target is thrown along the shover's facing and up (`FFFD1C00`, or `FFFDFA00` one time in eight),
+  with `400h` = 1. If he had the ball it comes loose and the shover gets a steal (stat 9, `FF97A6E0`). A second 7 of
+  turbo is spent (or the rest, under 10).
+
+Checked in MAME with random play against the computer: of 73 shoves that passed the 20% roll, 66 put the target in
+the fall (move `2Ch`; a screenshot 40 frames on showed him on the floor) within 70 frames; the other 7 stumbled (`2Dh`, `2Eh`) or kept going.
+
+The computer decides to shove in `FF84BCF0`: when an opponent is within 50 units and in front, it compares a random number (`FF850A60`
+with `63h`, not read) against a table (`FF84C790`) indexed by deficit + skill (clamped to ±15). The table runs from 1 (ahead
+by 15) to 50 (behind by 15): taking the random number as 0-98, a 1% to 50% chance each time.
+
 ## How big heads are drawn
 
 None of the three arcade games has separate big-head art. Each player has one head photo, and the blitter scales
