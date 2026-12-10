@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>The comeback the computer gives you · NBA Jam Secret Codes</title>
+<meta name="description" content="NBA Jam really does help the team that's behind: every point you trail adds 2% to your jump shot. Here is how the catch-up works, and who it helps.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/arcade-comeback.html">
+<meta property="og:title" content="The comeback the computer gives you">
+<meta property="og:description" content="Every point you trail adds 2% to your jump shot. The arcade's catch-up, read from the code.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/comeback_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/arcade-comeback.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Arcade</p>
+  <h1>The comeback the computer gives you</h1>
+  <p class="lede">Anyone who has blown a big lead in NBA Jam has suspected it: the game helps whoever is behind. It
+    does, and the code is plain about it. The operator menu even says why: the computer keeps the game close, and
+    "from our tests, higher earnings".</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade.md#computer-assistance-catch-up">arcade research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>2%</b><small>added to a jump shot for each point behind</small></div>
+    <div class="fact"><b>80%</b><small>at least, for a shot that would tie at the end</small></div>
+    <div class="fact"><b>5%</b><small>for any shot when it's tied at the end</small></div>
+    <div class="fact"><b>1.4%</b><small>a point in Hangtime</small></div>
+  </div>
+
+  <h2>Two points a point</h2>
+  <p>After every basket the game works out how far each team is behind. When a player takes a jump shot, every point
+    their team trails adds 2 percentage points to the chance of it going in, and every point they lead takes 2 away.
+    There is no cap, only a floor of 5%. Trail by 15 and a hopeless heave becomes a 35% shot.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/comeback_shotpct.webp" type="image/webp"><img src="../img/stories/comeback_shotpct.png" width="808" height="254" alt="The same long shot twice with the shot percentage shown: 35% with Phoenix behind 10 to 25, 05% with Phoenix ahead 25 to 10"></picture>
+    <figcaption>The same kind of long shot: 35% when behind by 15, 5% when ahead by 15.</figcaption>
+  </figure>
+
+  <h2>The last four seconds</h2>
+  <p>In the last four seconds of the fourth quarter or overtime, the game stops adding and starts setting. A shot
+    that would tie the game goes in at least 80% of the time. If the score is already tied, every shot drops to
+    5%. A team behind by four or more gets at least 30%.</p>
+  <p>Dunks mostly ignore all this. The help is in jump shots, plus some smaller nudges: a trailing defender gets a
+    better chance to knock the ball loose, and gets away with more goaltending.</p>
+
+  <h2>Who gets it</h2>
+  <p>The help goes to the team that's behind, person or computer. The computer players also play harder or easier
+    from quarter to quarter depending on the score. You can't turn it off alone: the switch, in the operator menu or
+    the secret code, only works on people, and only when there's a person on each team.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/comeback_assist_off.webp" type="image/webp"><img src="../img/stories/comeback_assist_off.png" width="400" height="254" alt="NBA Jam tip-off with the message ALL COMPUTER ASSISTANCE TURNED OFF!"></picture>
+    <figcaption>The code that turns it off, with a person on each team.</figcaption>
+  </figure>
+
+  <p>Turning it off has a strange side effect. The game then counts the people's teams as level, so in the last four
+    seconds every shot they take is set to 5%, whatever the real score.</p>
+  <p>Tournament Edition kept the same numbers but changed its tune. Its operator menu says experienced players prefer
+    games of pure skill, and it ships with the help off. Hangtime turned it back on, at 1.4% a point.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In NBA Jam rev 3.01 the gap is written at <code>FF8876D0</code> and the shot chance worked out at
+      <code>FF867510</code>, with the last-seconds rules from <code>FF867670</code>. In MAME we wrote the score gap,
+      quarter and clock into memory and logged the chance on 189 shots: every one matched. Tournament Edition matched
+      on 83 shots at 2% a point, Hangtime on 77 at 1.4%. The defending and goaltending nudges, and Tournament
+      Edition's factory setting, were read from the code but not tested.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>Turn on the <a href="../codes.html#arcade/shot-percentage-display">shot percentage display</a> and watch it
+      climb as you fall behind. To switch the help off, there's
+      <a href="../codes.html#arcade/all-computer-assistance-off">all computer assistance off</a> for NBA Jam and
+      <a href="../codes.html#ht/no-cpu-assistance">no CPU assistance</a> for Hangtime.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

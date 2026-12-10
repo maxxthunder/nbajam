@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Big heads are the real heads · NBA Jam Secret Codes</title>
+<meta name="description" content="The arcade games have no big-head art. Every head is a photo shrunk to about half size, and the big-head code just shrinks it less. Here is how each version does it, and which have none.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/big-heads.html">
+<meta property="og:title" content="Big heads are the real heads">
+<meta property="og:description" content="The arcade big-head code draws no new art. It just stops shrinking the photo so much.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/bigheads_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/big-heads.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Every version</p>
+  <h1>Big heads are the real heads</h1>
+  <p class="lede">The big-head code is the best-known trick in the series, and you might expect each giant head to be
+    drawn separately. In the arcade games nobody drew them at all. Every head on the court is a photo shrunk to about
+    half its size, and the code just shrinks it less.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade.md#how-big-heads-are-drawn">arcade research notes</a> and the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/te_consoles.md#head-sizes">home-version notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>0.45×</b><small>how small arcade NBA Jam draws a normal head</small></div>
+    <div class="fact"><b>2.45×</b><small>how much wider Tournament Edition's huge heads are</small></div>
+    <div class="fact"><b>4×</b><small>PlayStation mammoth heads, at most</small></div>
+    <div class="fact"><b>0</b><small>head codes on Super Nintendo, Genesis or the handhelds</small></div>
+  </div>
+
+  <h2>One photo, three sizes</h2>
+  <p>Each arcade player has a single digitized head. The machine's graphics chip can draw an image at any size, so the
+    game keeps tables of how much to shrink it, one entry for each step of distance from the camera. In normal play
+    NBA Jam draws Charles Barkley's head at under half size. With big heads it picks a second table and draws the same
+    image almost twice as wide.</p>
+  <p>Tournament Edition has three tables: normal, big and huge. Huge is about two and a half times as wide as normal,
+    which is a little wider than the photo itself. Hangtime has three too, and its huge heads come out at about the
+    photo's own size.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/te_bigheads_court.webp" type="image/webp"><img src="../img/stories/te_bigheads_court.png" width="1216" height="185" alt="Tournament Edition tip-off three times: normal heads, BIG HEAD #1, and HUGE HEAD on player 1"></picture>
+    <figcaption>Tournament Edition, the same tip-off three ways: normal, big and huge.</figcaption>
+  </figure>
+
+  <p>That is why big heads look sharper. A normal head throws away more than half its pixels to fit; a big head
+    keeps most of them. The cheat code is the closest you can get to the photo that was taken.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/te_bigheads_zoom.webp" type="image/webp"><img src="../img/stories/te_bigheads_zoom.png" width="960" height="320" alt="Close-up of player 1's head in the three modes, enlarged eight times: the bigger heads show more detail"></picture>
+    <figcaption>Eight times closer: the bigger the head, the more of the photo you see.</figcaption>
+  </figure>
+
+  <h2>How the others do it</h2>
+  <ul>
+    <li><b>Arcade, per player.</b> In all three arcade games big heads are kept for each player, so one player can
+      have them and the rest not. An operator can set big heads for everyone, and the code then turns
+      them back to normal. The first prototypes had a head size setting from 1 to 5, but only 4 and 5 did anything.</li>
+    <li><b>PlayStation.</b> Each head is a small square picture, and big and mammoth heads add a fixed amount to its
+      scale. Mammoth heads end up three and a half to four times normal, more for players further back, and draw the
+      picture at twice its size, which is why they look blocky.</li>
+    <li><b>Jaguar.</b> One number sets every player's head size: 210 normally, 315 for big heads, 105 for small
+      heads.</li>
+    <li><b>PC.</b> Normal heads are drawn smaller than the picture, big heads at its own size, and huge heads larger.</li>
+    <li><b>None at all.</b> The Super Nintendo, Genesis, Sega CD, 32X, Game Boy and Game Gear versions have no head
+      code in any of their tables.</li>
+  </ul>
+
+  <figure>
+    <picture><source srcset="../img/stories/teps_bigheads.webp" type="image/webp"><img src="../img/stories/teps_bigheads.png" width="1066" height="175" alt="PlayStation Tournament Edition tip-off three times: normal heads, big heads and mammoth heads on all four players"></picture>
+    <figcaption>PlayStation: normal, big and mammoth, all four players at once.</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In MAME we logged every graphics command for one tip-off frame in each mode. The head image's address and size
+      stayed the same; only the scale changed. NBA Jam picks its tables at <code>FF85A370</code>, Tournament Edition
+      at <code>FF8773E0</code> and Hangtime at <code>FF8DC180</code>. The prototype head-size setting is read at
+      <code>FF84FC70</code>. On PlayStation the head scale is set at <code>80021A24</code>, and on Jaguar at
+      <code>$802CF0</code>; both were checked in BizHawk. The scale depends on where each player stands, so the ratios
+      are for one moment at tip-off.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The codes page has <a href="../codes.html#te/big-heads">big heads</a> and
+      <a href="../codes.html#te/huge-heads">huge heads</a> for Tournament Edition,
+      <a href="../codes.html#arcade/big-heads">big heads</a> for NBA Jam,
+      <a href="../codes.html#ht/huge-heads">huge heads</a> for Hangtime,
+      <a href="../codes.html#teps/mammoth-heads">mammoth heads</a> on PlayStation and
+      <a href="../codes.html#tejag/small-heads">small heads</a> on Jaguar.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

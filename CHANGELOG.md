@@ -2,6 +2,17 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.13.0 (2026-12-09)
+- **Stories:** four more. How the arcade games' on fire works: what counts, what puts it out, a second-fire rule
+  Tournament Edition never switched on, and Hangtime's team fire from alley-oops. The arcade games' catch-up help:
+  every point a team trails adds 2% to its jump shots, the last four seconds have rules of their own, and it helps the
+  computer too. NBA Jam and Tournament Edition on Game Boy and Game Gear, and what they kept, lost and added. And big
+  heads: in the arcade games they are the normal head photo shrunk less, with how each home version does it and which
+  have none.
+- **Notes:** on fire, computer assistance and how big heads are drawn ([arcade.md](docs/arcade.md)), head sizes on
+  PlayStation and Jaguar ([te_consoles.md](docs/te_consoles.md)), and what the handhelds keep
+  ([secrets.md](docs/secrets.md)).
+
 ## 1.12.0 (2026-12-09)
 - **Checker:** a password maker. Switch to Make a password, type initials, wins, losses and streak, tap the teams
   beaten, and it shows the password the game's stats screen would give for that record, for NBA Jam and for Tournament

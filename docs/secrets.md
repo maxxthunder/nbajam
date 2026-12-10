@@ -209,6 +209,37 @@ counts. Cheat Happens also lists fire as 7 presses then Down + Left, which does 
 on the handhelds has no such list: its juice mode is an option on the options screen.
 
 
+## Game Boy and Game Gear: what the handhelds keep
+
+**NBA Jam.** Both handhelds (Game Boy by Beam Software, Game Gear by Iguana) keep the arcade's 27 teams, two
+players a team and 2-on-2 play, on a 160 × 144 screen. Team names are lowercase ASCII (Game Boy `0x3895B`, Game Gear
+`0x54971`, 27 entries). Team select (with the same four ratings), Tonight's Match-Up, tip-off, the shot clock ("SHOT
+VIOLATION") and a halftime stats screen (FG, 3PTS, points, dunks, assists, steals, blocks, rebounds) have the arcade's
+layout. The score sits in an "NBA JAM" bar at the bottom. Phoenix's pair at team select is Majerle and Johnson, where
+the arcade has Barkley and Majerle. Between quarters both show a full-screen COACHING TIPS card: 16 tips on the Game
+Boy (`0x38AC6`-`0x392B2`); on the Game Gear a pointer table at `0x3F040` lists 17 title and body pairs (titles at
+`0x3F084`), with "burst of speed" twice, and an alley-oop tip at `0x3F70C` has no pointer that was found. Both tips
+for juice mode give the code (14 presses, then hold both buttons); on the Game Gear, following the tip works. The
+options (timer speed, drone difficulty, tag mode, CPU assistance, controller setup) are the same on both. Checked in
+BizHawk.
+
+On the Game Boy, write taps on the sound registers (`$FF10`-`$FF3F`) from boot to about 40 seconds of play peaked at
+31 writes a frame, with 16 wave-RAM writes in all, so nothing played digitized samples in that stretch: no announcer.
+The Game Gear wasn't determined.
+
+**Tournament Edition.** Torus (Game Boy) and Iguana (Game Gear) both list the 27 teams plus ROOKIES and show eight
+ratings a player. In a fresh game each team offers three players at team select, in six orderings (Game Boy Phoenix;
+Game Gear Clippers and Lakers). The name tables: Game Boy `0x291B0` (22-byte entries, 122 names), Game Gear `0x1F315`
+(20-byte entries, 120, with Tom Gugliotta twice in a row). Allowing for spelling, 117 names are shared. Only the Game
+Boy has Aaron McKie, Bill Curley, Eric Mobley, Khalid Reeves and Yinka Dare; only the Game Gear has James Worthy and
+John Williams. Worthy wasn't offered at the Lakers' team select. The Game Boy table has no Barkley.
+
+Both have a practice mode and a features menu (tournament mode, shot clock, overtime, hot spots, power-up icons, juice
+mode); only the Game Boy's adds GAME MUSIC (Game Boy `0x7417`, Game Gear `0x73B3C`). The Game Boy's scorer's table
+reads TORUS and MIDWAY. A coaching tip (Game Boy `0x5157`, Game Gear `0x7D97C`) says secret power-ups are entered at
+the match-up screen, but neither has match-up codes. The attract text (Game Boy `0x1A422`) promises "super star and
+special teams" for beating all 27 (not checked).
+
 ## Super Nintendo, Genesis and Sega CD: match-up power-ups
 
 The three home consoles have the same seven power-ups as the handhelds. The cartridges count presses; the Sega CD

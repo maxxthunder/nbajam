@@ -1,6 +1,6 @@
 # NBA Jam and NBA Hangtime: Secret Codes and Password Checker
 
-**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.12.0](https://img.shields.io/badge/version-1.12.0-e8742c)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.13.0](https://img.shields.io/badge/version-1.13.0-e8742c)](CHANGELOG.md)
 
 <p align="center">
   <img src="tools/img/logo_nbajam.png" alt="NBA Jam" height="96">
@@ -16,10 +16,11 @@
 - **Password checker** (NBA Jam, and Tournament Edition on Game Boy and Game Gear): type your initials and the
   password, and it tells you whether the game will take them and what record it holds. Or type a record and it makes
   the password the game would show for it. NBA Hangtime has no passwords.
-- **Stories**: what was found in the games and how, as short reads with the screenshots: the trivia sweepstakes
-  hidden in NBA Hangtime's arcade game, how the NBA Jam password holds a season, the arcade tank game's reward, the
-  announcer lines Tournament Edition never plays, the PlayStation's three unpickable players, the Jaguar's oddities,
-  the backboard that stopped breaking, and Iguana's crash screen on the Genesis.
+- **Stories**: what was found in the games and how, as short reads with the screenshots: the trivia sweepstakes hidden
+  in NBA Hangtime's arcade game, how the NBA Jam password holds a season, the arcade tank game's reward, the announcer
+  lines Tournament Edition never plays, the PlayStation's three unpickable players, the Jaguar's oddities, the
+  backboard that stopped breaking, Iguana's crash screen on the Genesis, how catching fire works, the arcade's
+  catch-up help, the Game Boy and Game Gear versions, and how big heads are drawn.
 
 Contents: [What's on the codes page](#whats-on-the-codes-page) · [What's new here](#whats-new-here) ·
 [Password checker](#password-checker) · [Credits](#credits) · [License](#license)

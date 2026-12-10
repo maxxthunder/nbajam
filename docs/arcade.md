@@ -277,6 +277,124 @@ and adds 48. Most are redrawn player heads and the numerals 21-31 in a new colou
 MONTH, BIRTH DATE, INITIALS and STATS title bars and a small NBA JAM logo. 3.01 drops 15 and adds 21: more redrawn
 player heads and new player 1 and 2 arrows.
 
+## On fire
+
+All three arcade games keep one streak for the whole court: the last scorer and a count. The same player scoring
+again adds one; anyone else resets it to 1, except that while a player is on fire a teammate's basket leaves the
+count alone (it only becomes the new last scorer). At 3 the player catches fire on the next frame. A basket by the
+other team puts it out, and so does a new game, but not a new quarter. Dunks and three-pointers count the same as any
+basket, and points from a goaltending call don't run the streak code (read from the code).
+
+- **NBA Jam rev 3.01.** Streak update `FF881DA0`-`FF882010`, ignition `FF87A010`-`FF87A720`; fire player
+  `@10E9A30`, last scorer `@10E9AA0`, count `@10E9AB0`. The count keeps climbing while on fire, and the 10th basket
+  in a row (the 7th on fire) puts it out. Prototype 1.01 has no cap, which is what the attract-mode tip in every
+  revision says ("He remains hot until the other team scores"); the cap first appears in prototype 2.00 (read from
+  the code).
+- **Tournament Edition (all revisions).** Ignition sets the count to 4 (`FF89B540`) and the cap is 8, so fire lasts
+  4 baskets; the attract tip becomes "for several shots, or until the other team scores". The code is also written
+  so that a player's second fire needs 4 baskets (a per-player mask at `@10EAD70`, tested at `FF8A3710` and
+  `FF89ADE0`), but the ignition code ORs the player's bit into a register and never stores it (`FF89B500`-`B530`).
+  The only write to the mask is the clear at game start (`FF856A00`), so every fire takes 3. Prototype 2.00 has the
+  mask at `@10EAD60` and the Nani Edition at `@10F22B0`, with the same missing store.
+- **NBA Hangtime L1.3.** Fire is a bitmask (`@1136D60`), count 4 at ignition, cap 8, and a teammate's basket never
+  adds to the count (`FF90FF50`). Team fire counts only alley-oops and double dunks (team count `@1136E10`, the plays
+  in audits `63h` and `64h`, `FF90FA10`-`FF90FB80`): three by one team before the other team scores set both
+  players' bits and show TEAM FIRE! with a counter from 25. The counter steps down every 3 × 22, 20, 17, 15 or 12
+  frames (table `FF9D4BB0`, by GAME TIMER SPEED), only while the team on fire has the ball (`@1136F00`,
+  process `FF9E2330`-`FF9E2820`), and team fire ends when the other team scores or, from the code, when the counter
+  runs out (`FF9E27D0`). This differs from the Super Nintendo version (see [hangtime.md](hangtime.md)), where any
+  three baskets in a row bring "The team is on fire". Every Hangtime and Maximum Hangtime set has the cap of 8.
+
+Read from the code, not checked: fire stops the turbo meter draining (`FF85E1F0`, `FF860DD0`, `FF88F400`), exempts
+the player from goaltending calls (`FF884340`), uses the dunk-range table of the best dunkers (`FF894420`), and swaps
+the ball for the flaming one (`FF87A850`, seen in MAME).
+
+Checked in MAME (random play, sometimes nudging a count of 1 to 2 so that a natural third basket lit it): ignition at
+3 and the other team's basket ending it in all three games; the teammate rule; the caps (with 9, 7 and 7 forced, the
+fire player's next basket put it out); 30 Tournament Edition ignitions with nothing but 0 ever written to `@10EAD70`,
+and a second fire for the same player after 3; Hangtime team fire with every basket forced to count as an alley-oop,
+the counter stepping every 51 frames (GAME TIMER SPEED 3) only while the team on fire had the ball. The counter
+running out was not seen.
+
+## Computer assistance (catch-up)
+
+All three arcade games help the team that is behind, mostly through the shot roll. After every basket `FF8876D0`
+(rev 3.01) writes each player's deficit, the points the player's team is behind (negative when ahead), to the player
+object (`+440h`; list at `@10E5910`, scores `@10F10C0`/`@10F10D0`). A human's value is cleared only when both teams
+have a human and either the match-up code (`@10F12A0`, "ALL COMPUTER ASSISTANCE TURNED OFF!") or the COMPUTER
+ASSISTANCE adjustment (`1Bh`) is set (`FF887880`). Computer players always keep it, and a lone human against the
+computer always gets help. The adjustment, new in 3.01, is factory ENABLED, with the help text "COMPUTER KEEPS GAME
+CLOSE. THIS RESULTS IN MORE EXCITEMENT AND FROM OUR TESTS, HIGHER EARNINGS!" (`FFB7F6E0`). Checked in MAME: one human
+against the computer, all four carry the deficit; two humans with the code, `0, d, 0, -d`; two humans without it,
+all four.
+
+**Shots.** The jump-shot chance (out of 1,000, against a 0-999 roll) gets 20 added per point of deficit, with a floor
+of 50 and no cap (`FF867510`): trailing by 10 adds 20 percentage points, leading by 10 takes 20 away. For a team that
+is tied or ahead, an 8% roll then sets the chance to 50 (`FF8675C0`). With 4.0 or less on the game clock
+(`FF867670`-`FF867B90`):
+
+| Quarter | Score (shooter's team) | Chance |
+|---------|------------------------|--------|
+| 4th / OT | tied | set to 5% |
+| 4th / OT | behind 1-3, shot would tie | at least 80% |
+| 4th / OT | behind 1-3, otherwise | at least 38% (human), 10% (computer) |
+| 4th / OT | behind 4+ | at least 30% |
+| 4th / OT | ahead 5+ | at least 30%; 12% from 2.0 on the clock |
+| 1st-3rd | behind | at least 10-12% |
+
+The human test reads player 1's bit by mistake (`CLR A14` at `FF867A90`), so a computer shooter also gets 38% when
+player 1 is human. With assistance off, a human's deficit reads 0, so in the last 4 seconds of the 4th every human
+shot is set to 5% whatever the score. Dunks (`FF868670`, 89%) and some layups (60%, `FF8688C0`) ignore the deficit,
+except that a team that is tied or ahead has a 10% roll that drops a dunk to 25%. Checked in MAME with the deficit,
+quarter and clock written to RAM: 189 of 189 shots matched, and the shot % display shows the result (35% from long
+range trailing by 15, 05% leading by 15).
+
+Read from the code, not checked: a trailing defender gets up to 30 extra points on a 0-99 ball-contact roll (table
+`FF886A80`: 0 4 7 10 12 15 19 20 20 20 20 20 22 25 27 30), and a defender whose team trails by 5 or more is called for
+goaltending only on a faster ball (`FF8843B0`, `38000h` against `28000h`).
+
+**Computer players.** Their AI tables are indexed by deficit plus a skill value (`+460h`), clamped to ±15: shove
+chance 1-50% (`FF84C790`), wait between decisions 90 to 1 frames (`FF84F750`). At the end of each quarter
+(`FF84FE00`) the skill moves by -5 (ahead 8+) to +7 (behind 15+) (table `FF850400`), down to a floor set by quarter
+and DRONE DIFFICULTY (`0Dh`). Checked in MAME: the skill changed only at 0:00. Difficulty 4-5 also switches to a
+second AI copy (`FF852xxx`-`FF857xxx`) that updates the skill every game minute (read from the code).
+
+**Tournament Edition (4.0 3/23).** The same code and constants (`FF8AA4xx`, shots `FF885BC0`), except that the roll
+for a team that is tied or ahead is 5.5% and sets the chance to 15%, and dunks are 87% (45% on the roll). Goaltending
+thresholds `30000h`/`20000h`. The help text becomes "WHEN ENABLED, COMPUTER KEEPS GAME CLOSE. HOWEVER, EXPERIENCED
+ARCADE PLAYERS PREFER GAMES OF PURE SKILL. LOCATIONS MAY VARY.", the factory setting is DISABLED (read from the
+ROM), and Tournament Mode turns assistance off. The shot bonus was checked in MAME (20 a point, 83 of 83 shots).
+
+**NBA Hangtime (L1.3).** `FF917410`, flag `@1136BE0`, adjustment `1Ch` (factory ENABLED). 14 a point (`FF8EDA90`;
+checked, 77 of 77 shots); the roll for a team that is tied or ahead is 5.5% and sets the chance to 35%; dunks 85%
+(65% on the roll); the steal bonus tops out at 19; the human-test mistake is fixed (`FF8EDF50`); the computer skill
+updates every game minute, and an all-computer team is capped at its floor + 8.
+
+## How big heads are drawn
+
+None of the three arcade games has separate big-head art. Each player has one head photo, and the blitter scales
+it. A log of every blitter command for one tip-off frame (MAME, a write tap on `01A80000`-`01A8011F`) shows the same
+head image in each mode, with only the scale registers (`01A800A0`/`B0`) changed. A normal head is the photo at
+about half size, which is why big heads show more detail.
+
+- **NBA Jam rev 3.01.** Barkley's 25 × 30 head (`04728AAD`) is drawn at step `239h` (0.45×), and with big heads at
+  `123h` × `147h`: about 1.96× the width and 1.74× the height, a little squashed. The scale table comes from the
+  player's data at `FF85A370` (base + `1400h` normal, + `A00h` big). The big-head bits are per player
+  (`@10E59C0`); the code flips the player's bit, and adjustment `19h` above 1 turns them on for all four at tip-off
+  (`FF858FC0`).
+- **Prototypes 1.01 and 2.00.** The head size setting (1-5, adjustment `19h`) is read once (`FF84FC70`): 4 and 5
+  give everyone big heads, and 1-3 all give normal heads (read from the code).
+- **Tournament Edition rev 4.0.** Three tables (`FF8773E0`): + `1A00h` normal, + `B80h` big, + `F80h` huge. At
+  tip-off Barkley is at `20Ah` (0.49×); big (`143h` × `16Ah`) is 1.62 × 1.44 normal, and huge (`D5h` × `F0h`) is
+  2.45 × 2.18, a little wider than the source image. Huge is the big bit plus a press count of exactly 6
+  (`@10EB160` + 16 × player, test at `FF877470`). Checked in MAME, with the count forced for huge.
+- **NBA Hangtime L1.3.** Three tables picked by pointer (`FF8DC180`-`FF8DC400`): normal `FF80AE60` (Rodman at
+  step `1E2h`), big `FF80B7E0` (`14Dh`, 1.45×) and huge `FF80C160` (`FEh`, 1.90×, about the photo's own size), in
+  proportion. Huge wins over big. Checked in MAME. The head setup also picks the big table from two bits of a created
+  player's record (field `240h`, via `FF9F1EA0`), not tested.
+
+The scale steps depend on where the player stands, so the ratios are for one moment at tip-off.
+
 ## Title screen and attract mode
 
 The title screen is the same in all five revisions (the two prototypes, 1.00, 2.00 and 3.01; MAME, a frame every

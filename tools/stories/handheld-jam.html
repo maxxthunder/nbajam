@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Shrinking the arcade game · NBA Jam Secret Codes</title>
+<meta name="description" content="NBA Jam on Game Boy and Game Gear keeps all 27 teams and 2-on-2 on a screen with under a quarter of the pixels. What the handhelds kept, what they lost, and what they added.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/handheld-jam.html">
+<meta property="og:title" content="Shrinking the arcade game">
+<meta property="og:description" content="All 27 teams on a 160 × 144 screen: what NBA Jam's handheld versions kept, lost and added.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/handheld_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/handheld-jam.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Game Boy and Game Gear</p>
+  <h1>Shrinking the arcade game</h1>
+  <p class="lede">The arcade screen is 400 pixels wide. The Game Boy's and Game Gear's are 160 by 144, under a
+    quarter of the pixels. Two different studios squeezed NBA Jam onto them anyway, and kept more of it than you'd
+    think.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/secrets.md#game-boy-and-game-gear-what-the-handhelds-keep">handheld research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>160×144</b><small>pixels on the handheld screens</small></div>
+    <div class="fact"><b>27</b><small>teams, every one kept</small></div>
+    <div class="fact"><b>16</b><small>coaching tips between quarters on Game Boy</small></div>
+    <div class="fact"><b>122</b><small>player names in Tournament Edition on Game Boy</small></div>
+  </div>
+
+  <h2>Same game, smaller</h2>
+  <p>Beam Software made the Game Boy version and Iguana the Game Gear one. Both keep all 27 teams, two players a team
+    and two-on-two play. Team select has the arcade's layout and the same four ratings: speed, three-pointers, dunks
+    and defense. Tonight's Match-Up, the tip-off and the shot clock are all there, and so are the secret characters,
+    twelve of them.</p>
+  <p>Some things moved. The score leaves the scorer's table for a bar along the bottom, and the camera pans around a
+    court you only ever see a slice of. One player is missing: Phoenix's pair is Majerle and Johnson, where the arcade
+    has Barkley and Majerle.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/handheld_teamselect.webp" type="image/webp"><img src="../img/stories/handheld_teamselect.png" width="1110" height="288" alt="Team select in the arcade, on Game Boy and on Game Gear: the same layout, with Barkley and Majerle in the arcade and Majerle and Johnson on the handhelds"></picture>
+    <figcaption>Team select: arcade, Game Boy, Game Gear.</figcaption>
+  </figure>
+
+  <h2>What they lost, and what they added</h2>
+  <p>The announcer is the big loss. We watched the Game Boy's sound chip from the moment it switched on to well into a
+    game, and nothing played a recorded voice. Your record comes back with a 14-character password
+    instead of being kept in the machine.</p>
+  <p>In return the handhelds teach. Between quarters a full screen of coaching tips appears, 16 of them on the Game
+    Boy. One gives away a secret: how to switch juice mode on at the match-up screen. On the Game Gear, doing exactly
+    what the tip says works. The Game Gear also has an alley-oop tip that nothing in the game seems to point to.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/handheld_play.webp" type="image/webp"><img src="../img/stories/handheld_play.png" width="1110" height="288" alt="In play in the arcade, on Game Boy and on Game Gear, the handhelds with an NBA JAM score bar at the bottom"></picture>
+    <figcaption>In play: the score moves to a bar at the bottom.</figcaption>
+  </figure>
+
+  <h2>Tournament Edition adds things</h2>
+  <p>The handheld Tournament Editions, by Torus on Game Boy and Iguana again on Game Gear, keep the bigger rosters:
+    three players a team at the start. There's a Rookies team where the arcade has a secret square, a practice mode,
+    and a menu of features to switch on and off. The Game Boy holds 122 player names, the Game Gear 120. They mostly agree, but not
+    quite: only the Game Gear has James Worthy, and he didn't turn up at the Lakers' team select.</p>
+  <p>One tip in both promises secret power-ups at the match-up screen. Neither version has any.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>Every screen was played in BizHawk, with the arcade in MAME. On the Game Boy we logged every write to the sound
+      registers from switch-on to about 40 seconds of play: at most 31 a frame, and only 16 to the sample memory in
+      all, too few for speech. The tips are at <code>0x38AC6</code> on Game Boy and listed from <code>0x3F040</code>
+      on Game Gear; the unpointed alley-oop tip is at <code>0x3F70C</code>. The Tournament Edition name tables are at
+      <code>0x291B0</code> (Game Boy) and <code>0x1F315</code> (Game Gear).</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The codes page has <a href="../codes.html#gg/juice-mode">juice mode</a> for Game Gear and
+      <a href="../codes.html#gb/juice-mode">for Game Boy</a>, the Game Boy's
+      <a href="../codes.html#gb/brutah">Brutah</a>, and Tournament Edition's
+      <a href="../codes.html#tegb/rp-rodent-torus-games-mascot">RP Rodent</a> on Game Boy and
+      <a href="../codes.html#tegg/hugo-hornets-mascot">Hugo</a> on Game Gear.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

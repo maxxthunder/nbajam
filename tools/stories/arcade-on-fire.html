@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>How to catch fire · NBA Jam Secret Codes</title>
+<meta name="description" content="Three baskets in a row, and you're on fire. What the arcade games actually count, what puts the fire out, a rule Tournament Edition forgot to switch on, and Hangtime's team fire.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/arcade-on-fire.html">
+<meta property="og:title" content="How to catch fire">
+<meta property="og:description" content="What the arcade games count, what puts the fire out, and a rule Tournament Edition never switched on.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/fire_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/arcade-on-fire.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Arcade</p>
+  <h1>How to catch fire</h1>
+  <p class="lede">Score three in a row and the ball bursts into flames. Everyone knows that much. The rest (what
+    counts, what puts it out, and how long it lasts) changed with each game, and Tournament Edition has a rule it
+    never switched on.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade.md#on-fire">arcade research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>3</b><small>baskets in a row to catch fire, in every game</small></div>
+    <div class="fact"><b>7</b><small>baskets on fire before NBA Jam puts it out</small></div>
+    <div class="fact"><b>4</b><small>in Tournament Edition and Hangtime</small></div>
+    <div class="fact"><b>25</b><small>steps on Hangtime's team fire counter</small></div>
+  </div>
+
+  <h2>What counts</h2>
+  <p>The game keeps one streak for the whole court: who scored last, and how many in a row. Score again and it goes
+    up; if anyone else scores, it starts over. At three, you're on fire. Dunks and three-pointers count the same as
+    any other basket.</p>
+  <p>Once you're on fire your teammate can score without breaking it. A basket by the other team puts it out, and
+    so does a new game. A new quarter doesn't.</p>
+  <p>On fire, your turbo doesn't run down, you can't be called for goaltending, you dunk from as far out as the best
+    dunkers, and the ball leaves a trail of flames.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/fire_three.webp" type="image/webp"><img src="../img/stories/fire_three.png" width="1216" height="254" alt="A player on fire in NBA Jam, Tournament Edition and NBA Hangtime, each with the flaming ball's trail"></picture>
+    <figcaption>On fire in NBA Jam, Tournament Edition and Hangtime.</figcaption>
+  </figure>
+
+  <h2>Not quite "until the other team scores"</h2>
+  <p>NBA Jam's own tip says a player on fire "remains hot until the other team scores". That was true of the first
+    prototype. From the second prototype on there's a limit: the tenth basket in a row, your seventh on fire, puts it
+    out.</p>
+  <p>Tournament Edition cut that to four baskets on fire, and changed the tip to "for several shots, or until the
+    other team scores".</p>
+
+  <h2>The rule nobody got</h2>
+  <p>Tournament Edition was also meant to make your second fire harder. The code keeps a note of every player who has
+    been on fire, and asks for four in a row instead of three once you're on it. But when a player catches fire, the
+    game marks them in a scratch copy and never writes it back. The note stays empty all game, so every fire takes
+    three. Every Tournament Edition revision has the same slip.</p>
+
+  <h2>Hangtime's team fire</h2>
+  <p>Hangtime keeps single fire, and stops a teammate's baskets from adding to it. It also adds team fire, and it's
+    not what you might guess: ordinary baskets don't count. Only alley-oops and double dunks do. Three of those
+    before the other team scores, and both players are on fire.</p>
+  <p>A counter starting at 25 appears in the corner. It only runs down while your team has the ball, so a long
+    defensive stand doesn't cost you anything. In practice the other team usually scores and ends it first.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/ht_team_fire.webp" type="image/webp"><img src="../img/stories/ht_team_fire.png" width="400" height="254" alt="NBA Hangtime: TEAM FIRE! across the court, with a 25 counter at the top right"></picture>
+    <figcaption>Team fire in Hangtime, with its counter at the top right.</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In MAME we let the computer play and logged the streak, nudging it now and then so a real third basket would
+      light it. In NBA Jam rev 3.01 the streak is at <code>@10E9AB0</code>, in Tournament Edition rev 4.0 at
+      <code>@10EAB60</code>, in Hangtime at <code>@1136DF0</code>. We forced the count near each limit, and the fire
+      player's next basket put it out. In 30 Tournament Edition fires nothing but 0 was written to the
+      second-fire note at <code>@10EAD70</code>, and one player caught fire twice after three each time. Hangtime's
+      team fire was lit by making every basket count as an alley-oop. The turbo, goaltending and dunk effects were
+      read from the code, not tested, and we never saw the team fire counter run out.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>Home versions have codes that start you on fire, such as <a href="../codes.html#snes/power-up-fire">NBA Jam
+      on Super Nintendo</a> and <a href="../codes.html#teps/power-up-on-fire">Tournament Edition on PlayStation</a>.
+      In the arcade you have to earn it.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

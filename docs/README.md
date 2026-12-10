@@ -13,7 +13,8 @@ proof.
   [match-up codes](arcade.md#match-up-codes-rev-301),
   [the hidden copyright message](arcade.md#hidden-copyright-message),
   [the hidden stats menu](arcade.md#hidden-stats-menu-rev-301),
-  [unused graphics](arcade.md#unused-graphics), and for all three arcade games
+  [unused graphics](arcade.md#unused-graphics), and for all three arcade games [on fire](arcade.md#on-fire),
+  [computer assistance](arcade.md#computer-assistance-catch-up), [how big heads are drawn](arcade.md#how-big-heads-are-drawn),
   [operator-menu leftovers](arcade.md#operator-menu-leftovers),
   [the sound board](arcade.md#sound-board) and
   [code and image coverage](arcade.md#code-and-image-coverage).

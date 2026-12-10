@@ -415,6 +415,21 @@ The Game Gear version (Iguana) works like the Game Boy one. The initials are pla
 `$10` = button 1, `$20` = button 2, `$40` = Start. All 14 checked in BizHawk, and they match the published list
 ([SMS Power](https://www.smspower.org/Cheats/NBAJamTE-GG)).
 
+## Head sizes
+
+- **PlayStation.** Each head is a 32 × 32 texture drawn with a scale (`80021820`). Big heads add `600h` to it and
+  mammoth heads `1800h` (`80021A24`-`80021A68`, 4.12 fixed point). At tip-off the four heads ran `7ECh`-`97Ch`
+  normal, `DECh`-`F7Ch` big and `1FECh`-`217Ch` mammoth: big about 1.6-1.8×, mammoth about 3.5-4×, more for players
+  further back. Mammoth draws the texture at twice its size, which is why it looks blocky. The flags are for all four
+  (`$8007CF02` big, `$8007CF03` mammoth), and with both on, mammoth wins (`801D6040`). Checked in BizHawk by
+  toggling the flags in play and reading the four scales (`801FF074` + `24h` steps).
+- **Jaguar.** `$802CF0` sets every player's head scale (`+19Ah`): 210 normal, 315 big (1.5×), 105 small (0.5×).
+  Body scales differ per player (193-217); head scales don't. Small wins over big, and the small-players code turns
+  on small heads too (`$80A1DC`). Checked in BizHawk.
+- **PC.** See [PC (MS-DOS)](#pc-ms-dos): normal heads at 0.625×, big unscaled, huge 1.375×.
+- **None.** The Super Nintendo, Genesis, 32X, Game Boy and Game Gear versions have no head code in their match-up
+  tables (see [Match-up codes](#match-up-codes)).
+
 ## Checked against published lists
 
 Claims from published lists that could be tested here, and what came of them:
