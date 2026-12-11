@@ -9,13 +9,13 @@ driving the inputs.
 Published lists compared against: GameFAQs, the arcadecontrols.com code thread and the Johnny Joystick Retrogaming list
 (both list the same 61 codes for the final revision, plus the 8 removed after revision 2).
 
-Contents: [Secret characters](#secret-characters) · [Match-up codes](#match-up-codes) · [Backboard shatter (revs 1.00 to 2.1)](#backboard-shatter-revs-100-to-21) · [Secret Midway menu](#secret-midway-menu) · [Hidden copyright text](#hidden-copyright-text) · [Unused commentary](#unused-commentary) · [Unused graphics](#unused-graphics) · [Title screen and attract mode](#title-screen-and-attract-mode)
+Contents: [Secret characters](#secret-characters) · [Match-up codes](#match-up-codes) · [Tournament Mode](#tournament-mode) · [Backboard shatter (revs 1.00 to 2.1)](#backboard-shatter-revs-100-to-21) · [Secret Midway menu](#secret-midway-menu) · [Hidden copyright text](#hidden-copyright-text) · [Unused commentary](#unused-commentary) · [Unused graphics](#unused-graphics) · [Title screen and attract mode](#title-screen-and-attract-mode)
 
 ## Secret characters
 
 The table at `FF9DF760` (rev 4.0 3/23/94) has 5-word entries: three letters (A = 0, `_` = 26), month and
-day. The check at `FF9DF380` runs only when the "hidden characters" adjustment (`#$1C`) is on, stops at the
-first match, and puts the entry's number in the player's character slot.
+day. The check at `FF9DF380` stops at the first match and puts the entry's number in the player's character slot,
+but only while the TOURNAMENT MODE adjustment (`1Ch`) is DISABLED (`FF9DF600`; see [Tournament Mode](#tournament-mode)).
 
 | Set (MAME name) | Revision | Table | Entries checked | Differences from the published codes |
 |-----------------|----------|-------|-----------------|--------------------------------------|
@@ -84,7 +84,7 @@ the results (`FF939390`). All checked in MAME on rev 4.0 3/23.
 | Powerup G.T. | exactly 24 presses | |
 | Shot % display | 15+ presses while turning the stick through all four directions | GameFAQs' "all three buttons 7 times" fails; holding all three with Down or Right triggers Max Power or Tournament Mode instead |
 | Max Power | hold Down + all three buttons | Start isn't checked |
-| Tournament Mode | hold Right + all three buttons | sets `@10EB1C0`, clears secret characters, cancels everything else |
+| Tournament Mode | hold Right + all three buttons | sets `@10EB1C0` and clears the four character slots; what it cancels and what it doesn't is under [Tournament Mode](#tournament-mode) |
 | Big Head / Huge Head | hold Up + Turbo + Pass at tip-off (`FF876220`); Huge with exactly 6 presses | |
 | Quick Hands | 5+ presses, hold Down + Shoot at tip-off | |
 | Baby size | hold Down-Right; Pass, Turbo, Shoot ×3 (table `FF93E180`) | the table holds button bits 4, 1, 2 three times (Turbo = 1, Shoot = 2, Pass = 4, read at `FF9DA700`); published lists give Turbo, Shoot, Pass. Success sets `@10EAAA0`, and tip-off shows "BABY SIZE PLAYERS" |
@@ -105,6 +105,54 @@ of them (`FF9C2460`, the left-hand team's) but not the other (`FF9C51A0`-`FF9C52
 don't say. Checked in MAME: from P3, holding Up and pressing Pass shows "FATALITIES ENABLED!"; from P1 the count
 reaches the check and the jump skips it. The count only starts once the team-select screen is fully up, so
 presses made while it's still appearing don't count.
+
+## Tournament Mode
+
+Rev 4.0 3/23. Tournament Mode has two switches:
+
+- **The match-up code** (hold Right and all three buttons on Tonight's Match-Up, checked at `FF938FB0`) sets
+  `@10EB1C0` and writes FFFF to the four character slots `@10F06F0`-`@10F0720` (`FF939250`).
+- **The operator adjustment TOURNAMENT MODE** (record `FFCD4B50`, adjustment `1Ch`, choices ENABLED = 0 and DISABLED
+  = 1, factory DISABLED). Its help text: "WHEN IN TOURNAMENT MODE, CPU ASSISTANCE IS TURNED OFF AND NO POWERUPS OR
+  SPECIAL GUESTS ARE ALLOWED! NO CHEATING!" It is stored in CMOS at `1404700` (the fourth word, `1404730`, holds the
+  value).
+
+Both go through one check, `FF93A470`: if `@10EB1C0` is set or adjustment `1Ch` reads ENABLED, it zeroes the four
+players' match-up press counts (`@10EB160`-`@10EB190`) and the Quick Hands bits (`@10E6960`; read from the code) and returns with carry
+set. The tip-off message processes call it first and quit when it's set: Powerup G.T. (`FF93BB80`), Max Power
+(`FF93C2D0`), Quick Hands (`FF93D280`) and baby size (`FF93DA80`). The computer-assistance process (`FF93A640`) calls
+it too and then turns assistance off and prints "TOURNAMENT MODE / NO CPU ASSISTANCE, POWERUPS, OR SECRETS ALLOWED!"
+at tip-off. The adjustment alone also stops the secret-character table from giving a character (`FF9DF600`, read from the code) and
+skips the team-select checks at `FF9C0DF0`-`FF9C4910`.
+
+What it misses:
+
+- **Big Head.** Its flag (`@10E6950`, set at tip-off by `FF876420`) isn't cleared, and its message process
+  (`FF93CAC0`) has no check. Checked: with the code entered, "BIG HEAD #1" prints under the Tournament Mode message
+  and player 1 plays with the big head.
+- **Max Power.** Only the message is stopped. Its flag (`@10EB1D0`, one bit per player) stays set, and the shove
+  code reads it in play (`FF8B20D0`, power 9). Checked: the bit stayed 1 through tip-off and into play; the
+  Tournament Mode message printed and "MAX POWER" never did (it does without the code).
+- **Baby size.** `@10EAAA0` isn't cleared. Checked with the flag set by hand during the match-up (the code itself
+  wasn't completed in MAME, above): the players were still babies, and only the Tournament Mode
+  message printed.
+- **Shot % display.** `@10EB1A0` isn't cleared and its message process (`FF93B380`) has no check (read from the
+  code; our input never reached 15 presses inside the window).
+
+Checked in MAME on a real one-player game (the high-score NVRAM from an earlier run; with a fresh NVRAM the script
+fell into the attract demo):
+
+- Powerup G.T. with the code (player 1's count set to 23 by hand, plus the real press that starts the game): the
+  message prints, the count drops from 24 to 0 at tip-off and stays 0 in play, and there's no "POWERUP G.T." line.
+  Without the code the count stays 24 and the line prints. Play reads the count as it goes (`FF8A6920` compares it
+  with 24), so the power-up itself is gone too.
+- The adjustment alone (`1404730` set to 0 before coining up, no code): the same message, and a count of 24 (set by
+  hand) wiped.
+- A secret character forced into player 1's slot (`@10F06F0` = 3) played as DIVITA without the code and as Barkley
+  with it.
+- Computer assistance was already off without either (`@10EB1B0` = 1 at tip-off), since TE's factory setting for
+  COMPUTER ASSISTANCE is DISABLED ([arcade.md](arcade.md)). So at factory settings, the assistance part of
+  Tournament Mode changes nothing.
 
 ## Backboard shatter (revs 1.00 to 2.1)
 
@@ -137,8 +185,10 @@ from the list broke the backboard and players fell. It wasn't seen in unforced p
 **Location-test message.** The December 1993 prototype (proto 2.00 12/17/93) has text the releases don't: "ATTENTION
 CHICAGO: WE HAVE CHOSEN THIS ARCADE FOR OUR FIRST TEST OF THE NEW NBA JAM - TOURNAMENT EDITION!", saying the game will
 be updated every few days through Christmas, records will be saved as it's updated, and asking players for ideas on
-how to improve it. It also has a set of player rating labels (ROOKIE ... SUPERSTAR, ALL STAR, BENCH WARMER, and the
-homophobic slur "FAG BOY", which no release revision has). The big-heads, match-up count and hidden-menu checks are present as in the release (found by their instructions). The
+how to improve it. It also still has the original NBA Jam's unused rating text: "RATING:", the homophobic slur
+"FAG BOY", and a table of four labels (ALL STAR, ROOKIE, SUPERSTAR, BENCH WARMER), at `FF96DB00`-`FF96DD00` after
+the between-games stats strings. No code points to any of it (read from the code; see
+[arcade.md](arcade.md#unused-rating-labels)), and rev 1.00 dropped it. The big-heads, match-up count and hidden-menu checks are present as in the release (found by their instructions). The
 message wasn't brought up in MAME.
 
 ## Secret Midway menu

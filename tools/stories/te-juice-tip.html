@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>The coaching tip you never see · NBA Jam Secret Codes</title>
+<meta name="description" content="Tournament Edition on Super Nintendo, Genesis and 32X still carries the original NBA Jam's juice-mode coaching tip, a code that no longer exists. The tip picker steps over it, and the one branch that could show it can't run.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-juice-tip.html">
+<meta property="og:title" content="The coaching tip you never see">
+<meta property="og:description" content="Tournament Edition at home kept the old juice-code tip, then made sure it never shows.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/juicetip_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-juice-tip.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition at home</p>
+  <h1>The coaching tip you never see</h1>
+  <p class="lede">Between quarters, the home versions show a coaching tip. On Tournament Edition for the Super
+    Nintendo, Genesis and 32X, one of the 28 tips teaches a code that no longer exists. The game never shows it, and
+    the reason starts with the original NBA Jam.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/te_consoles.md#coaching-tips-the-juice-tip">home Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>28</b><small>coaching tips on TE</small></div>
+    <div class="fact"><b>#12</b><small>the one that's skipped</small></div>
+    <div class="fact"><b>3</b><small>cartridges with it</small></div>
+    <div class="fact"><b>0</b><small>ways to see it</small></div>
+  </div>
+
+  <h2>In the original: a tip with a job</h2>
+  <p>NBA Jam on the Super Nintendo and Genesis picks from 16 tips, and number 12 is JUICE MODE: "At Tonight's Matchup tap any
+    button thirteen times then hold B and X until the court appears." The random pick always steps over it. It has
+    its own way in.</p>
+  <p>Typing the match-up code stores juice mode as a 2. Beating all 27 teams turns it on as a reward, stored as
+    a 1. At the next quarter break, a 1 brings up the juice tip, once, and becomes a 2.
+    So a player who was handed juice mode without asking gets told how to switch it off.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/juicetip_seq.webp" type="image/webp"><img src="../img/stories/juicetip_seq.png" width="784" height="224" alt="Three Super Nintendo COACHING TIPS cards. The original NBA Jam's JUICE MODE tip; Tournament Edition's SUBSTITUTIONS tip; and Tournament Edition showing the same JUICE MODE tip"></picture>
+    <figcaption>The original after a 27-team record (left); Tournament Edition's first break (middle); Tournament
+      Edition's own juice tip, forced on screen (right).</figcaption>
+  </figure>
+
+  <h2>In Tournament Edition: a tip with no code</h2>
+  <p>Tournament Edition moved juice mode to the Special Features menu, with four speeds. The match-up screen no
+    longer counts presses at all, so tapping thirteen times and holding B and X does nothing. But the tip is still
+    there, word for word, as number 12 of 28.</p>
+  <p>The picker was widened to 28 tips and still steps over 12. The "show it when the flag is 1" branch is still there
+    too, but it now tests a variable that the line before it sets to zero. It can never be 1. The Super Nintendo,
+    Genesis and 32X cartridges all have this same pair of lines.</p>
+  <p>So someone left the old tip in, then made sure no one would see it. The Genesis and 32X tips say B and C, and
+    "toggle juice mode."</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>Super Nintendo in Mesen 2. The original's picker is at <code>$8A:EFA9</code> (juice flag <code>$1D39</code>).
+      With the 27-team password from the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/secrets.md">notes</a>,
+      the next game's first break showed the juice tip. After the match-up code it showed a different one.
+      Tournament Edition's picker is at <code>$8A:EEB3</code>: it clears <code>$16C9</code>, then compares it with 1.
+      Its first break showed SUBSTITUTIONS. Setting <code>$16C9</code> to 1 right after the clear brought up the juice
+      tip in Tournament Edition's frame. The Genesis (<code>$2A5454</code>) and 32X (<code>$364CE</code>) pickers were
+      read from the code, as was the original Genesis cartridge. Thirteen presses plus B and X on TE's match-up left its code mask at 0.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>On the original Super Nintendo NBA Jam, enter a password with all 27 teams beaten and play to the first
+      quarter break. On Tournament Edition, juice mode is under Options, then Special Features. Other match-up codes
+      are on the <a href="../codes.html">codes page</a>.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

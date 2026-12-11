@@ -271,6 +271,16 @@ next game. That explains the "juice mode password" in a Super Nintendo FAQ, `HRY
 86–0, streak 86, all 27 teams beaten. Checked in Mesen 2: that password and `LJP` / `Z443C1WY434S2J` turn `$1D39` on
 when the page shows; `RAT` / `12345432123454` (18 teams) doesn't. With 14 to 26 teams the page lists the teams left.
 
+**The juice tip.** Between quarters both cartridges show one COACHING TIPS card. The pick (SNES `$8A:EFA9`, Genesis
+`$1D3BA2`) takes a random number from 0 to 15 and steps over 12, which is the JUICE MODE tip ("At Tonight's Matchup
+tap any button thirteen times then hold B and X until the court appears"). That tip only shows when the juice flag is
+exactly 1, and then the flag becomes 2. The match-up code stores juice as 2 (Genesis `$1D9C52`; SNES checked: 2 after
+the code), while the 27-team record ORs in 1 (SNES `$8ACB05`, Genesis `$1D451A`). So a player who never typed the
+code, but got juice mode for beating every team, is shown at the first quarter break how to turn it on and off. Checked
+in Mesen 2 on the Super Nintendo: after the `HRY` password above, the next game's first break showed the juice tip;
+after the match-up code, it showed another one. The Genesis was read from the code. Tournament Edition kept the tip
+and the check but not the flag (see [te_consoles.md](te_consoles.md#coaching-tips-the-juice-tip)).
+
 **Sega CD.** The main CPU's match-up routine (`MAIN.BIN`, loaded at `$FF10A0`; routine at `$FF2B36`) keeps each
 player's place in seven sequences (`$FF2B74` + 4 × sequence + player; `$FF` when done) and copies the result to the
 sub CPU through Word RAM (`$239006`). A wrong press starts that sequence over. The sub CPU then copies the flags into

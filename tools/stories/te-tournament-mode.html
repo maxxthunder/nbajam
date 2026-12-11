@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>What Tournament Mode really switches off · NBA Jam Secret Codes</title>
+<meta name="description" content="Arcade Tournament Edition's Tournament Mode promises no power-ups and no secrets. It wipes most match-up codes and removes secret characters, but big heads, Max Power and baby-size players get through.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-tournament-mode.html">
+<meta property="og:title" content="What Tournament Mode really switches off">
+<meta property="og:description" content="&quot;No powerups or secrets allowed!&quot; Big heads, Max Power and baby-size players get through anyway.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/tourney_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-tournament-mode.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Arcade Tournament Edition</p>
+  <h1>What Tournament Mode really switches off</h1>
+  <p class="lede">At tip-off it says "No CPU assistance, powerups, or secrets allowed!" The attract screen promises it
+    "turns off all powerups and disallows any hidden features." We put the match-up codes up against it. Most are
+    stopped. Three get through.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade_te.md#tournament-mode">arcade Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>2</b><small>ways to turn it on</small></div>
+    <div class="fact"><b>1</b><small>check behind both</small></div>
+    <div class="fact"><b>4</b><small>tip-off messages it stops</small></div>
+    <div class="fact"><b>3</b><small>codes that get through</small></div>
+  </div>
+
+  <h2>Two switches</h2>
+  <p>Players can turn it on themselves: on Tonight's Match-Up, hold the joystick right and press all three buttons.
+    Operators can also turn it on for every game. The operator menu has a TOURNAMENT MODE setting, ENABLED or
+    DISABLED, and it leaves the factory set to DISABLED. Its help text reads: "When in tournament mode, CPU assistance
+    is turned off and no powerups or special guests are allowed! No cheating!"</p>
+  <p>Either way, the same message comes up at tip-off. The game has one check for it, and the code that prints each
+    power-up's name at tip-off asks that check first.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/tourney_seq.webp" type="image/webp"><img src="../img/stories/tourney_seq.png" width="808" height="254" alt="Two arcade tip-offs. Left: the purple Tournament Mode message with no code entered. Right: the same message, with BIG HEAD #1 printed under the jump circle and player 1 playing with a big head"></picture>
+    <figcaption>Left: the operator setting alone, with no code entered. Right: the button code, plus Big Head.</figcaption>
+  </figure>
+
+  <h2>What it stops</h2>
+  <ul>
+    <li><b>Button-count codes.</b> It wipes every player's count of match-up presses. Powerup G.T. needs exactly 24,
+      and the game checks that count during play, so both its name and its effect are gone.</li>
+    <li><b>Quick Hands.</b> Its flag is cleared too (read from the code).</li>
+    <li><b>Secret characters.</b> The button code empties all four character slots. A secret character we forced into
+      player 1's slot played as DIVITA without the code, and as Barkley with it. With the operator setting, the
+      initials-and-birthday table never hands one out in the first place.</li>
+    <li><b>Computer assistance.</b> It's turned off. But Tournament Edition leaves the factory with assistance already
+      off, so at factory settings this part changes nothing.</li>
+  </ul>
+
+  <h2>What gets through</h2>
+  <ul>
+    <li><b>Big Head.</b> Hold Up, Turbo and Pass at tip-off. "BIG HEAD #1" prints right under the Tournament Mode
+      message, and the head stays big. Neither its flag nor its message is checked.</li>
+    <li><b>Max Power.</b> The game stops its "MAX POWER" line, but not the power-up. Its flag stays set, and the shove
+      code still reads it in play.</li>
+    <li><b>Baby size.</b> Same story: no message, but the players are still babies.</li>
+  </ul>
+  <p>The shot % display is in the same position (no check on its flag or its message), but we didn't manage to
+    enter that code in time, so that one is read from the code.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/tourney_secret.webp" type="image/webp"><img src="../img/stories/tourney_secret.png" width="808" height="254" alt="Two arcade frames from the same game. Left: player 1's name at the top reads DIVITA. Right: with the Tournament Mode code it reads BARKLEY"></picture>
+    <figcaption>A secret character in player 1's slot (left) is gone once the code is entered (right).</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>Rev 4.0 3/23 in MAME, in real one-player games driven by a Lua script. The button code sets
+      <code>@10EB1C0</code> and writes FFFF to the character slots at <code>@10F06F0</code>-<code>@10F0720</code>.
+      The operator setting is adjustment <code>1Ch</code> (0 = ENABLED). The check at <code>FF93A470</code> tests both,
+      clears the press counts and Quick Hands' bits, and is called by the Powerup G.T., Max Power, Quick Hands and
+      baby-size messages and by computer assistance. Big Head's flag (<code>@10E6950</code>), Max Power's
+      (<code>@10EB1D0</code>) and baby size's (<code>@10EAAA0</code>) were logged still set after tip-off. Baby size
+      was set by hand during the match-up, because we never completed the code itself in MAME. Powerup G.T.'s count
+      was set to 23 by hand, and the press that starts the game made it 24: with the code it was 0 from tip-off on,
+      without it 24. Quick Hands and the operator setting's hold on the secret table are read from the code. The operator
+      setting was switched on by writing its CMOS value before coining up. The secret character was written straight
+      into the slot rather than entered with initials.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>The codes are on the <a href="../codes.html">codes page</a>. Enter Tournament Mode and Big Head together, and
+      both messages show at the same tip-off. <a href="big-heads.html">Big heads</a> has more on the head codes.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

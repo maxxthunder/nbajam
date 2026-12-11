@@ -2,6 +2,18 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.16.0 (2026-12-10)
+- **Stories:** three more. The arcade games' Secret Midway Menu: the two codes, its five pages and which games
+  have it, and the unused rating text next to the between-games stats, including a homophobic slur that no revision
+  ever prints. What arcade Tournament Edition's Tournament Mode really switches off: the button code and
+  the operator setting, the codes and secret characters it stops, and the three it lets through (Big Head, Max Power
+  and baby size). And the coaching tip the home Tournament Edition never shows: the original NBA Jam's juice-mode tip,
+  kept on Super Nintendo, Genesis and 32X for a code that's gone, and skipped by the tip picker.
+- **Notes:** the unused rating labels are in every revision of the original NBA Jam too, not only Tournament
+  Edition's prototype, and no code points to them ([arcade.md](docs/arcade.md)). Tournament Mode ([arcade_te.md](docs/arcade_te.md)), with the secret-character check corrected: it
+  depends on the TOURNAMENT MODE setting, not a "hidden characters" one. The juice tip in the original
+  ([secrets.md](docs/secrets.md)) and in Tournament Edition ([te_consoles.md](docs/te_consoles.md)).
+
 ## 1.15.0 (2026-12-10)
 - **Stories:** three more. What a shove really does in the arcade games: who it reaches, the moves that protect a
   player, NBA Jam checking no rating at all, Tournament Edition's Power counting only at big gaps, and Max Power making

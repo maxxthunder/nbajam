@@ -7,7 +7,7 @@ What the arcade program (`nbajam`, MAME set) holds for secret characters and mat
 Disassembled with MAME 0.282's debugger. The tank game reward and the copyright message were checked in MAME
 0.282 with a Lua script driving the inputs and reading RAM.
 
-Contents: [Secret characters: nothing new](#secret-characters-nothing-new) · [The tank game's reward (rev 3)](#the-tank-games-reward-rev-3) · [Match-up codes (rev 3.01)](#match-up-codes-rev-301) · [Other input checks](#other-input-checks) · [Hidden copyright message](#hidden-copyright-message) · [Hidden stats menu (rev 3.01)](#hidden-stats-menu-rev-301) · [Unused graphics](#unused-graphics) · [Title screen and attract mode](#title-screen-and-attract-mode) · [Operator-menu leftovers](#operator-menu-leftovers) · [Sound board](#sound-board) · [Code and image coverage](#code-and-image-coverage)
+Contents: [Secret characters: nothing new](#secret-characters-nothing-new) · [The tank game's reward (rev 3)](#the-tank-games-reward-rev-3) · [Match-up codes (rev 3.01)](#match-up-codes-rev-301) · [Other input checks](#other-input-checks) · [Hidden copyright message](#hidden-copyright-message) · [Hidden stats menu (rev 3.01)](#hidden-stats-menu-rev-301) · [Unused rating labels](#unused-rating-labels) · [Unused graphics](#unused-graphics) · [Title screen and attract mode](#title-screen-and-attract-mode) · [Operator-menu leftovers](#operator-menu-leftovers) · [Sound board](#sound-board) · [Code and image coverage](#code-and-image-coverage)
 
 ## Secret characters: nothing new
 
@@ -191,6 +191,17 @@ Checked in MAME: both codes entered as above brought up the menu and all its pag
 <p align="center">
   <img src="images/arcade_jam_info.png" alt="All five pages of the hidden menu in rev 3.01: JAM INFO, audits, score stats, team counts and the records table" width="806">
 </p>
+
+## Unused rating labels
+
+Every revision (p1, p2, r1, r2 and 3.01) has text for a player rating that the game never shows. In rev 3.01 it
+follows the strings for the "New Player Stats" screen between games: "RATING:" at `FF935A60`, the homophobic slur
+"FAG BOY" at `FF935AA0`, then a four-pointer table at `FF935AE0` to ALL STAR, ROOKIE, SUPERSTAR and BENCH WARMER. The
+slur isn't in the table; it's a string of its own. No code in any revision points to the strings or the table (the
+disassembly's one apparent reference, `FF935930`, is string bytes read as an instruction). Tournament Edition's
+prototype still has the same block ([arcade_te.md](arcade_te.md#match-up-codes)); rev 1.00 and later don't, and
+neither does NBA Hangtime. Read from the code only: with nothing pointing to it, there's no way to make the game
+print it.
 
 ## Unused graphics
 

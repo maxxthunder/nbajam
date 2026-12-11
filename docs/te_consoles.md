@@ -81,6 +81,30 @@ sequences, and for preset records:
   (`$13E28`), which waits and restarts at the title; on Game Gear, 1 + 2 + Start pauses and 1 + 2 while paused sets
   state `$0A` (`$29966`).
 
+## Coaching tips: the juice tip
+
+The Super Nintendo, Genesis and 32X cartridges show a COACHING TIPS card between quarters, picked from 28 title and
+body pairs (SNES `$0B:DD87`, Genesis `$25E7B4`, 32X `$88B5B0`; the original NBA Jam picked from 16). Tip 12 is still
+the original's juice code: "AT TONIGHTS MATCHUP TAP ANY BUTTON THIRTEEN TIMES THEN HOLD B AND X UNTIL THE COURT
+APPEARS. THIS WILL ENABLE JUICE MODE" (B and C on the Sega carts, which say "toggle"). Tournament Edition has no such
+code: juice mode moved to the Special Features menu with four speeds, and its match-up screen keeps only a press
+history for the [sequence table](#match-up-codes). Checked in Mesen 2: thirteen B presses and then B + X held through the
+match-up left the code mask (`$07EE`) at 0, as in a run without them.
+
+The tip never shows. The pick is the original's (see [secrets.md](secrets.md)), with a wider random number: 0 to 31,
+minus 28 when it's 28 or more, then 12 becomes 13. The original's "show the juice tip when the juice flag is 1" branch
+is still in front of it, but it now tests a variable that is cleared on the line before:
+
+| Cartridge | Pick | Variable cleared, then compared with 1 |
+|-----------|------|---------------------------------------|
+| Super Nintendo | `$8A:EEB3` | `$16C9` |
+| Genesis | `$2A5454` | `$FF2230` |
+| 32X | `$364CE` | `$FF2232` |
+
+So the 27 other tips come up and tip 12 can't. Checked in Mesen 2 on the Super Nintendo: the first quarter break read
+SUBSTITUTIONS (`$1726` was 59, and 59 & 31 = 27). Setting `$16C9` to 1 just after it
+is cleared brings up the old tip on Tournament Edition's card. The Genesis and 32X were read from the code.
+
 ## Match-up codes
 
 Every version keeps its Tonight's Match-Up codes as a table of button sequences, so the game holds the complete list.
