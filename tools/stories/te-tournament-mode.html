@@ -11,11 +11,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
 <!-- End Google Tag Manager -->
 <title>What Tournament Mode really switches off · NBA Jam Secret Codes</title>
-<meta name="description" content="Arcade Tournament Edition's Tournament Mode promises no power-ups and no secrets. It wipes most match-up codes and removes secret characters, but big heads, Max Power and baby-size players get through.">
+<meta name="description" content="Arcade Tournament Edition's Tournament Mode promises no power-ups and no secrets. It wipes most match-up codes and removes secret characters, but big heads, Max Power, baby-size players and the shot % display get through.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-tournament-mode.html">
 <meta property="og:title" content="What Tournament Mode really switches off">
-<meta property="og:description" content="&quot;No powerups or secrets allowed!&quot; Big heads, Max Power and baby-size players get through anyway.">
+<meta property="og:description" content="&quot;No powerups or secrets allowed!&quot; Big heads, Max Power, baby-size players and the shot % display get through anyway.">
 <meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/tourney_og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-tournament-mode.html">
@@ -34,14 +34,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <h1>What Tournament Mode really switches off</h1>
   <p class="lede">At tip-off it says "No CPU assistance, powerups, or secrets allowed!" The attract screen promises it
     "turns off all powerups and disallows any hidden features." We put the match-up codes up against it. Most are
-    stopped. Three get through.</p>
+    stopped. Four get through.</p>
   <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/arcade_te.md#tournament-mode">arcade Tournament Edition research notes</a></p>
 
   <div class="facts">
     <div class="fact"><b>2</b><small>ways to turn it on</small></div>
     <div class="fact"><b>1</b><small>check behind both</small></div>
     <div class="fact"><b>4</b><small>tip-off messages it stops</small></div>
-    <div class="fact"><b>3</b><small>codes that get through</small></div>
+    <div class="fact"><b>4</b><small>codes that get through</small></div>
   </div>
 
   <h2>Two switches</h2>
@@ -76,9 +76,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <li><b>Max Power.</b> The game stops its "MAX POWER" line, but not the power-up. Its flag stays set, and the shove
       code still reads it in play.</li>
     <li><b>Baby size.</b> Same story: no message, but the players are still babies.</li>
+    <li><b>Shot % display.</b> It isn't checked at all. "SHOT % DISPLAY ACTIVATED" prints right above the Tournament
+      Mode message, and the percentages show up in play.</li>
   </ul>
-  <p>The shot % display is in the same position (no check on its flag or its message), but we didn't manage to
-    enter that code in time, so that one is read from the code.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/tourney_baby.webp" type="image/webp"><img src="../img/stories/tourney_baby.png" width="808" height="254" loading="lazy" alt="Two arcade tip-offs with the Tournament Mode message. Left: the players are baby size, with no other message. Right: SHOT % DISPLAY ACTIVATED prints above the Tournament Mode message"></picture>
+    <figcaption>Tournament Mode with the baby-size code (left) and with the shot % code (right), both entered with the
+      buttons.</figcaption>
+  </figure>
 
   <figure>
     <picture><source srcset="../img/stories/tourney_secret.webp" type="image/webp"><img src="../img/stories/tourney_secret.png" width="808" height="254" alt="Two arcade frames from the same game. Left: player 1's name at the top reads DIVITA. Right: with the Tournament Mode code it reads BARKLEY"></picture>
@@ -92,8 +98,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       The operator setting is adjustment <code>1Ch</code> (0 = ENABLED). The check at <code>FF93A470</code> tests both,
       clears the press counts and Quick Hands' bits, and is called by the Powerup G.T., Max Power, Quick Hands and
       baby-size messages and by computer assistance. Big Head's flag (<code>@10E6950</code>), Max Power's
-      (<code>@10EB1D0</code>) and baby size's (<code>@10EAAA0</code>) were logged still set after tip-off. Baby size
-      was set by hand during the match-up, because we never completed the code itself in MAME. Powerup G.T.'s count
+      (<code>@10EB1D0</code>), baby size's (<code>@10EAAA0</code>) and the shot % display's (<code>@10EB1A0</code>) were
+      logged still set after tip-off. Baby size and shot % were entered with real button presses, together with the
+      Tournament Mode code. Powerup G.T.'s count
       was set to 23 by hand, and the press that starts the game made it 24: with the code it was 0 from tip-off on,
       without it 24. Quick Hands and the operator setting's hold on the secret table are read from the code. The operator
       setting was switched on by writing its CMOS value before coining up. The secret character was written straight

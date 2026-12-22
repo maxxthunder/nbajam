@@ -2,6 +2,20 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.17.0 (2026-12-22)
+- **Codes page:** the arcade Tournament Edition baby-size code is corrected to Turbo, Shoot, Pass three times, the
+  order other lists give; ours had Pass first, which doesn't work. Its screenshot now comes from the code entered
+  with the buttons.
+- **Stories:** a new one on arcade Tournament Edition's roster changes: a trade in rev 2.1 that was called off in real
+  life, the three revisions that have the traded names over the untraded photos, and the two revisions without Charles
+  Barkley. The Tournament Mode story now has four codes that get through, not three: the shot % display does too, and
+  baby size and shot % are both checked with real button presses.
+- **Stories page:** a 3D NBA Jam arcade cabinet at the top, drawn in pixels with the real marquee, side art and control
+  panel. Drag to turn it; eight numbered parts open seven stories and the codes page.
+- **Notes:** the rosters of all nine arcade Tournament Edition sets compared ([arcade_te.md](docs/arcade_te.md#roster-changes-between-revisions)),
+  and a search for encoded text and hidden button checks in the Super Nintendo and 32X versions, which found none
+  ([te_consoles.md](docs/te_consoles.md)).
+
 ## 1.16.0 (2026-12-10)
 - **Stories:** three more. The arcade games' Secret Midway Menu: the two codes, its five pages and which games
   have it, and the unused rating text next to the between-games stats, including a homophobic slur that no revision

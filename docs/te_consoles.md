@@ -604,6 +604,16 @@ Claims from published lists that could be tested here, and what came of them:
   last also holding six short pieces, 4-9), and code loads each block. Songs 0-7 and 9 are played by number through
   `$BBF63F`, `$BBF5F4`, `$BBF5FE` and `$BBF606`. Only 8 has no caller; played from a patched copy in BizHawk, it's a
   sound about a second long, like 4 and 9.
+- **No encoded or packed text on Super Nintendo or 32X.** Twenty common words were searched for with every letter
+  shifted by the same amount, in every byte, every second and every fourth. Every hit that wasn't plain ASCII was
+  looked at, and all were picture data. Tournament
+  Edition's Super Nintendo cart has the original's unpacker (tables at `$80:F06F`), and the 21 packed blocks a
+  scan could open (542,874 bytes unpacked) hold no text, plain or shifted. Nor do the 32X's 326 RNC blocks (2,618,496 bytes),
+  searched for plain text. Text drawn as pictures, or coded letter by letter, would not be found this way. Two labels
+  sit between sprite tables on the retail Super Nintendo carts, but not the beta: "Snakes BBU Area/NBA JAM TE"
+  (`$8F:A9C8`) and "\*Claire R\*" (`$8F:BD7A`).
+- **32X pad checks match the Genesis.** Its 68000 code names the pad variables in 222 places, as many for each as the
+  Genesis, and the button tests found next to them are the same ones. Reads through a moving pointer weren't followed.
 - **No leftover text on Super Nintendo or Genesis.** A 150,000-frame random run in Mesen 2 logged every ROM byte the
   Super Nintendo cart read; the text it never read is the options screen and the ending credits, both described
   here or in [secrets.md](secrets.md#super-nintendo-code-coverage-and-sound-samples). On the Genesis every block of

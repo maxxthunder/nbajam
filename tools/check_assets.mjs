@@ -37,6 +37,12 @@ for (const s of readdirSync(join(here, 'stories')).filter(f => f.endsWith('.html
   for (const [, link] of page.matchAll(/href="\.\.\/codes\.html#([^"]+)"/g)) if (!(link.includes("/") ? slugs.has(link) : link in GROUPS)) badLinks.push(`stories/${s} links to a card that isn't there: #${link}`);
 }
 
+// the 3D cabinet on the stories page: its script parses, and its pictures and the pages it opens are there
+const cabinet = readFileSync(join(here, 'stories', 'cabinet.js'), 'utf8');
+new Function(cabinet);
+for (const [, f] of cabinet.matchAll(/'\.\.\/(img\/[^']+)'/g)) need(f);
+for (const [, f] of cabinet.matchAll(/'([\w-]+\.html)'/g)) if (!pages.includes(f)) badLinks.push(`stories/cabinet.js opens stories/${f}, which isn't there`);
+
 const all = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? all(join(d, e.name)) : [join(d, e.name)]);
 for (const f of all(join(here, 'img'))) {
   const other = f.endsWith('.png') ? f.replace(/\.png$/, '.webp') : f.endsWith('.webp') ? f.replace(/\.webp$/, '.png') : null;

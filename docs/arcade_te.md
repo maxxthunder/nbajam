@@ -87,12 +87,13 @@ the results (`FF939390`). All checked in MAME on rev 4.0 3/23.
 | Tournament Mode | hold Right + all three buttons | sets `@10EB1C0` and clears the four character slots; what it cancels and what it doesn't is under [Tournament Mode](#tournament-mode) |
 | Big Head / Huge Head | hold Up + Turbo + Pass at tip-off (`FF876220`); Huge with exactly 6 presses | |
 | Quick Hands | 5+ presses, hold Down + Shoot at tip-off | |
-| Baby size | hold Down-Right; Pass, Turbo, Shoot ×3 (table `FF93E180`) | the table holds button bits 4, 1, 2 three times (Turbo = 1, Shoot = 2, Pass = 4, read at `FF9DA700`); published lists give Turbo, Shoot, Pass. Success sets `@10EAAA0`, and tip-off shows "BABY SIZE PLAYERS" |
+| Baby size | hold Down-Right; Turbo, Shoot, Pass ×3 (table `FF93E180`) | the table holds button bits 4, 1, 2 three times (Shoot = 1, Pass = 2, Turbo = 4), the order published lists give. Success sets `@10EAAA0`, and tip-off shows "BABY SIZE PLAYERS" |
 | **All computer assistance off** | **exactly 10 presses, with a human on each team** (`FF93A640`) | not on any published TE list |
 
-Baby size wasn't completed in MAME: the check (`FF93DEE0`) matched the first eight presses in order, but the ninth
-never reached the game's input state. The codes page's screenshot was taken with `@10EAAA0` set during Tonight's
-Match-Up, which is what the check sets on success.
+Baby size was entered in MAME with real button presses. Up to version 1.16.0 this page and the codes page had it as
+Pass, Turbo, Shoot, from a wrong reading of the button bits: that order leaves the flag at 0, and Turbo, Shoot, Pass
+sets it (check at `FF93DEE0`). Presses count from when the screen's check starts (it clears `@10EB160`).
+From there the screen lasts 159 ticks, and any later press ends it, so late presses don't count.
 
 Also checked: **Fatalities** (team select, hold Up and press Pass 20 times) works on revs 1.00, 2.0 and 2.1, on
 3.0 2/26 from the right-hand side only (below), and not on 3.0 3/04, 4.0 3/03 or 4.0 3/23. **Team Swap** (halftime substitutions, hold Right + Pass) shows
@@ -133,11 +134,11 @@ What it misses:
 - **Max Power.** Only the message is stopped. Its flag (`@10EB1D0`, one bit per player) stays set, and the shove
   code reads it in play (`FF8B20D0`, power 9). Checked: the bit stayed 1 through tip-off and into play; the
   Tournament Mode message printed and "MAX POWER" never did (it does without the code).
-- **Baby size.** `@10EAAA0` isn't cleared. Checked with the flag set by hand during the match-up (the code itself
-  wasn't completed in MAME, above): the players were still babies, and only the Tournament Mode
-  message printed.
-- **Shot % display.** `@10EB1A0` isn't cleared and its message process (`FF93B380`) has no check (read from the
-  code; our input never reached 15 presses inside the window).
+- **Baby size.** `@10EAAA0` isn't cleared. Checked with both codes entered by button: the flag stayed 1 into play,
+  the players were still babies, and only the Tournament Mode message printed.
+- **Shot % display.** `@10EB1A0` isn't cleared and its message process (`FF93B380`) has no check. Checked with both
+  codes entered by button: the flag stayed 1, "SHOT % DISPLAY ACTIVATED" printed above the Tournament Mode message,
+  and percentages showed under the credit box in play.
 
 Checked in MAME on a real one-player game (the high-score NVRAM from an earlier run; with a fresh NVRAM the script
 fell into the attract demo):
@@ -153,6 +154,47 @@ fell into the attract demo):
 - Computer assistance was already off without either (`@10EB1B0` = 1 at tip-off), since TE's factory setting for
   COMPUTER ASSISTANCE is DISABLED ([arcade.md](arcade.md)). So at factory settings, the assistance part of
   Tournament Mode changes nothing.
+
+## Roster changes between revisions
+
+Read from the program of all nine sets: the team table (27 teams of 20 name-label pairs, `FF94A690` in rev 4.0 3/23),
+the portrait table that matches it (`FF9E9A80`) and the ratings (`FF9F2680`, eight words in the order team select
+shows as Speed, 3 pts, Dunks, Pass, Power, Steal, Block, Clutch). Houston, Detroit and Phoenix were also checked on
+team select in MAME from rev 2.0 on, and in the Nani Edition.
+
+| Revision | Change from the one above |
+|----------|---------------------------|
+| Prototype 2.00 (12/17/93) | |
+| 1.00 (1/17/94) | Harper moves from Dallas to New York, leaving Dallas with two players from here on |
+| 2.0 (1/28/94) | same rosters; 27 players' ratings change |
+| 2.1 (2/06/94) | Elliott (spelled ELLIOT) and Horry swap Detroit and Houston. Horry's ratings go from 4, 4, 5, 5, 4, 1, 6, 4 to 7, 6, 7, 5, 6, 4, 7, 4; Smith (Houston) gains 1 Speed and Anderson (Orlando) 3 Power |
+| 3.0 2/26/94 | Wilkins and Manning swap Atlanta and the Clippers; Hornacek goes to Utah, leaving Philadelphia with two; Rodman's ratings go from 8, 0, 6, 3, 9, 5, 9, 1 to 8, 2, 7, 5, 9, 7, 9, 4 |
+| 3.0 3/04/94 | Elliott and Horry are back on their old teams; Barkley is out, leaving Phoenix with Majerle and Johnson, and the text "Charles Barkley" is gone |
+| 4.0 3/03/94 | Elliott and Horry swapped again; Barkley still out |
+| 4.0 3/23/94 | Barkley back; Elliott and Horry still swapped |
+| Nani Edition (8/11/95) | Elliott and Horry on their old teams; Barkley in |
+
+The table is in revision order. By the dates in the games, 4.0 3/03 is a day older than 3.0 3/04, so the builds may
+not have been made one after another.
+
+**The photos didn't follow the names.** In 2.1 the team-select portraits moved with Elliott and Horry. In the other
+three revisions with the swap (3.0 2/26, 4.0 3/03 and 4.0 3/23) the names and ratings are swapped, but each slot shows
+the same portrait as in rev 2.0 (compared pixel by pixel in MAME): the picture over ELLIOT in Houston is the one over
+HORRY in 2.0, and the other way round in Detroit. All 90 other name labels keep one portrait in every set. Only team
+select was checked.
+
+The real trade was agreed on February 4, 1994 and called off a few days later, when Elliott failed his physical
+([Deseret News](https://www.deseret.com/1994/2/7/19090713/elliott-fails-physical-trade-to-rockets-voided)); that the
+game has it is [already known](https://nba-live.com/ww-cancelled-trade-nba-jam-te/). We found nothing that says why
+Barkley comes and goes.
+
+The attract text "Updated team rosters with at least 3 players from each team" isn't true in any release: Dallas has
+two from 1.00 on, Philadelphia from 3.0 2/26, and Phoenix in the two revisions without Barkley. Only the prototype has
+three or more on every team.
+
+<p align="center">
+  <img src="images/te_roster_trade.png" alt="Houston and Detroit on team select in revs 2.0, 2.1 and 4.0 3/23" width="800">
+</p>
 
 ## Backboard shatter (revs 1.00 to 2.1)
 

@@ -24,6 +24,7 @@ Every picture in these notes, grouped by the page it appears on, with a link to 
 |---|---|---|
 | <img src="images/te_codes.png" alt="" width="160"> | [arcade_te.md: Not on the published lists](arcade_te.md#not-on-the-published-lists) | Rodman (ROD, rev 4.0 3/03), the Grim Reaper (BIG, rev 2.1) and Payton (GEE, Nani Edition) |
 | <img src="images/te_backboard_shatter.png" alt="" width="160"> | [arcade_te.md: Backboard shatter (revs 1.00 to 2.1)](arcade_te.md#backboard-shatter-revs-100-to-21) | Rev 2.1: the backboard breaks on a dunk and the glass falls |
+| <img src="images/te_roster_trade.png" alt="" width="160"> | [arcade_te.md: Roster changes between revisions](arcade_te.md#roster-changes-between-revisions) | Houston and Detroit on team select in revs 2.0, 2.1 and 4.0 3/23 |
 | <img src="images/te_assist_off.png" alt="" width="160"> | [arcade_te.md: Backboard shatter (revs 1.00 to 2.1)](arcade_te.md#backboard-shatter-revs-100-to-21) | ALL COMPUTER ASSISTANCE TURNED OFF! at tip-off |
 | <img src="images/te_secret_menu.png" alt="" width="160"> | [arcade_te.md: Secret Midway menu](arcade_te.md#secret-midway-menu) | All five pages of the Secret Midway Menu in rev 4.0: JAM INFO, audits, score stats, team counts and the records table |
 | <img src="../tools/img/shots/te_cut_names.png" alt="" width="160"> | [arcade_te.md: Unused graphics](arcade_te.md#unused-graphics) | The O'NEAL and McKEY name labels |

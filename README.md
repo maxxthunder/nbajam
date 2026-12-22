@@ -1,6 +1,6 @@
 # NBA Jam and NBA Hangtime: Secret Codes and Password Checker
 
-**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.16.0](https://img.shields.io/badge/version-1.16.0-e8742c)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.17.0](https://img.shields.io/badge/version-1.17.0-e8742c)](CHANGELOG.md)
 
 <p align="center">
   <img src="tools/img/logo_nbajam.png" alt="NBA Jam" height="96">
@@ -23,7 +23,9 @@
   catch-up help, the Game Boy and Game Gear versions, how big heads are drawn, Hangtime's rooftop court, the
   operator menu, the records the cabinet keeps, Tournament Edition's tired players who never tire, what a shove
   really does, the home versions' hot spots and power-up icons, seven home versions' ways of saying "on fire", what
-  Tournament Mode really switches off, the Secret Midway Menu and the rating labels next to it, and the coaching tip the home Tournament Edition never shows.
+  Tournament Mode really switches off, the Secret Midway Menu and the rating labels next to it, the coaching tip the home Tournament Edition never shows,
+  and the cancelled trade in arcade Tournament Edition. A 3D arcade cabinet at the top of the list opens seven of them
+  and the codes page, one from each part.
 
 Contents: [What's on the codes page](#whats-on-the-codes-page) · [What's new here](#whats-new-here) ·
 [Password checker](#password-checker) · [Credits](#credits) · [License](#license)
@@ -211,7 +213,7 @@ python tools/nbajam_te_password.py RAT BZZ6DZ37KY
 | `tools/check_checker.py` | Checks that the page's JavaScript agrees with both Python tools (needs Node.js) |
 | `tools/check_codes.py` | Decodes every password on the codes page and in the README and checks it against the record it's listed with |
 | `tools/check_assets.mjs` | Checks that every picture and sound the codes page and the stories point to is in `tools/img/` and `tools/audio/`, as WebP and PNG |
-| `tools/stories/` | The stories: one page each, the list (`index.html`) and their stylesheet; their pictures are in `tools/img/stories/` |
+| `tools/stories/` | The stories: one page each, the list (`index.html`), its 3D cabinet (`cabinet.js`, plain WebGL) and their stylesheet; their pictures are in `tools/img/stories/` and `tools/img/cabinet/` |
 | `tools/nbajam_romcheck.py` | Checks `nbajam_password.py` against the game's own code in Mesen 2 (needs the ROM) |
 | `tools/disasm.py`, `tools/reasm.py` | SNES disassembler and reassembler |
 | `tools/arcade_gfx.py` | Arcade image decoder for NBA Jam, Tournament Edition and NBA Hangtime: every image in the graphics chips, and which ones nothing points to |
@@ -241,7 +243,12 @@ Entertainment made the Super Nintendo and Genesis ones. *NBA Hangtime* and
 portraits and clips are from the games running in Mesen 2, BizHawk, MAME and DOSBox-X. The ROMs are not included in
 this repo.
 
+The 3D cabinet on the stories page wears Midway's own artwork: the side art scans were shared by
+[MK3FAN](https://forum.arcadecontrols.com/index.php/topic,129070.0.html) of the Build Your Own Arcade Controls forum, and
+the marquee and control panel pictures are from the
+[LaunchBox Games Database](https://gamesdb.launchbox-app.com/games/details/10554).
+
 ## License
 
-The code and docs are [MIT](LICENSE). The game logos, portraits, screenshots and announcer clips come from
-the games and belong to their owners.
+The code and docs are [MIT](LICENSE). The game logos, portraits, screenshots, cabinet artwork and announcer clips
+belong to their owners.

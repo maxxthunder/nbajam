@@ -38,6 +38,7 @@ proof.
   [the Secret Midway menu](arcade_te.md#secret-midway-menu),
   [unused commentary](arcade_te.md#unused-commentary),
   [Tournament Mode](arcade_te.md#tournament-mode),
+  [roster changes](arcade_te.md#roster-changes-between-revisions),
   [shoving and Power](arcade_te.md#shoving-and-power),
   [fatigue and halftime substitutions](arcade_te.md#fatigue-halftime-substitutions-and-injured) and
   [unused graphics](arcade_te.md#unused-graphics).
