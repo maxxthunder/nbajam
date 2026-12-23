@@ -185,7 +185,8 @@ an operator setting, TRIVIA CONTEST (adjustment `20h`, on from the factory). Att
 
 At game over (`FFA217A0h`), a player gets questions only after a full game (`@1137A30h` = 4, i.e. all four quarters)
 and only while their trivia points (`@11397D0h` for player 1) are under 100 (`FFB7BAB0h`). Each question is multiple
-choice, worth 2 points. At 100 points the game shows "CONTEST DRAWING QUALIFIER", then "CONGRATUATIONS !!!" (sic) and an
+choice, worth 1, 2 or 3 points: of the 198 questions (16-byte records from `FFB818D0h`), 13 are worth 1, 163 worth 2
+and 22 worth 3, and the screen says which ("CORRECT ANSWER WORTH 2 POINTS"). At 100 points the game shows "CONTEST DRAWING QUALIFIER", then "CONGRATUATIONS !!!" (sic) and an
 8-letter password to mail to a Phoenix P.O. box with your name and PIN. Checked in MAME by forcing the quarter counter
 to 4 and the points to 98, then answering "What is the name of the NBA franchise in Miami?" with Heat: AAAAAA 0000 got
 `EOFTCSJN`. A one-quarter game (two credits) never reaches the questions.
@@ -493,6 +494,61 @@ confirms it: after the stats came "TRIVIA QUIZ" with the 100-point rules, then a
 TRAILBLAZERS PLAYER WEARS A HEADBAND DURING GAMES ?", worth 2 points), then GAME OVER. Only the panel of the player
 who entered a name was filled in.
 
+**The home questions.** `trivdata.bin` holds 198 questions. Its header has four offsets: the records (`0x12`), the
+string offsets (`0x95A`), a Huffman tree (`0xD64`) and the packed text (`0xD8E`); the count is the halfword at `0x10`. A
+record is 12 bytes: five string numbers (the question and four choices), the right choice and the points (13 are worth 1,
+163 worth 2, 22 worth 3). A right answer adds the points to the player's record (+`52h`, `800A44A0` in `PRES.BIN`), and
+reaching 100 adds 10 to the attribute points (+`30h`, `800A44C0`). Nobody with 100 points or without a loaded record is
+asked (`800A4264`). Seen in BizHawk with the points held at 99 and the first choice made right: "CORRECT ANSWER", then
+"TRIVIA MASTER!" and the champion screen, with the attribute points going from 0 to 10.
+
+<img src="images/ps_ht_trivia.png" alt="PlayStation Hangtime trivia quiz: a question about B.J. Tyler, and YOU ARE AN NBA HANGTIME TRIVIA CHAMPION!" width="808">
+
+The N64 cartridge has the same file (US ROM near `0xE0D00`). 196 of its 198 questions match the PlayStation's. The other
+two were corrected for the PlayStation:
+
+- Assists leader, 1994-95: the N64 marks Scottie Pippen, though another question there says John Stockton. The PlayStation
+  says Stockton, and fixes the choice "POOU RICHARDSON".
+- Defensive Player of the Year, 1987-88: the N64 has Horace Grant, the PlayStation Michael Jordan.
+
+The arcade has Pippen and Grant too. It words 178 questions exactly as the home versions do; most of the others differ
+only in punctuation or a word. It also has the 1985 draft's first pick twice, once as Hakeem Olajuwon and once as
+Patrick Ewing (right); the home versions say Ewing both times. Four answers are wrong in all three: the first pick of 1987 (Glenn Robinson, for David
+Robinson, who isn't a choice), the Orlando Magic's first season (1987-88, for 1989-90), Steve Kerr's team in 1988-89
+(Cleveland, for Phoenix) and Texas-El Paso's top scorer (Latrell Sprewell, who went to Alabama).
+
+### Sounds nothing can play
+
+**N64.** The cartridge has 1,023 samples and 1,503 short sequences that play them (`SSEQ` at ROM `0x131ED0`, samples
+from `0x14D040`). The game only starts a sound through a list of 1,231 sequence numbers (ROM `0x9B590`, read by
+`0x800633C0`; the library's other entry point, `0x800027A0`, has no caller). 95 samples aren't used by any sequence in
+the list. Transcribed with Whisper (short clips, so single words can be misheard), about 65 are the announcer:
+
+- "Secret player activated!" (`0x126`), "He's got a hotspot!" (`0xA7`), "He dunked on him!" (`0xA8`), "In heavy
+  traffic" (`0xAA`), "You can put it on the board" (`0xAB`), "Elevating!" (`0x14A`), "With the reverse!" (`0x1D6`).
+  The arcade boards have several of the same lines unused (see [Not covered](#not-covered)).
+- "Strike up the band, it's almost over!" (`0xB1`), "Just seconds left!" (`0x1BA`), "The shot clock goes off!"
+  (`0x1BB`), "A long way to go" (`0x203`), "Tie the game!" (`0x200`), "Retakes the lead!" (`0x156`), "He's smokin'!"
+  (`0x181`), "What a display!" (`0x217`), "What a debacle!" (`0x1B3`), "There's a lucky basket" (`0x214`), "The sky
+  hook!" (`0x183`), "A somersault!" (`0x17D`), "Throws it down" (`0x21C`).
+- about ten player names ("Ewing!", "Spud!", "Price!", "Walters!").
+
+A sample's rate is 22,050 Hz shifted by the tuning in its record: -2036 cents, or 6,802 Hz, for 971 of them, and -786
+(14,003 Hz) for 51. Four lines the arcade also has fit our arcade recordings best at 6,800 Hz (correlation 0.94 to 0.96).
+
+The rest are effects such as gunshots, thuds, screams and an engine. No "Tim Duncan" among them.
+
+**PlayStation.** Its 244 sound banks hold 729 sounds under their own numbers. All but 13 are in the matching list
+(`8006003C`): seven that sound like names ("Rodney", "Van Exel", "Oakley", "John", "Grant", "Tisdale", and "Albert" or
+"Calbert"), one short word ("Fade"?) and five effects or music clips. Their playback rate wasn't worked out; the names were
+clearest at 6,800 to 8,000 Hz.
+
+**PlayStation: two clip files nothing asks for.** `RETIN.XAF` and `RETOUT.XAF` (169 and 176 sectors) are in the
+program's file table, but the 14 other `.XAF` files are each asked for by name in the code (`IN`, `OUT`, `PREGAME` ...)
+and these two aren't. The short ones carry frame data in a format we didn't decode and the same 0.2 seconds of sound,
+so what they show isn't known. Swapping them with `IN` and `OUT` in a copy of the disc changed nothing we could see in
+the menus or up to tip-off.
+
 ### Grand champion ending
 
 Both have an ending for beating all 29 teams, and it isn't the arcade Hangtime's. A trophy comes up under
@@ -799,6 +855,8 @@ Claims from published lists, checked here:
     Famicom" (`$C30DF8`; seen in Mesen set to PAL).
   - With a multitap in port 1, Nintendo's connect check (`$C1C627`, marked "MODIFIED FROM SHVC MULTI5 CONNECT CHECK
     Ver1.00") sends the game to `$C30BEA`, a warning that the adapter must go in socket 2 (seen in Mesen).
+
+    <img src="images/htsnes_warnings.png" alt="Super Nintendo NBA Hang Time warnings: the multitap in the wrong socket, and an NTSC game pak in a PAL console" width="516">
 - Super Nintendo graphics. The cart has 248 RNC-packed blocks. The unpacker (`$C2FDAB`) takes each block's address
   as two immediates or from a table, and every block but one has a caller. The random runs read 106 of them,
   and all Mesen sessions on this cart together 228. Of the other 20, 18 are in the 29-entry per-team tables

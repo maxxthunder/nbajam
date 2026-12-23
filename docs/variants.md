@@ -113,7 +113,11 @@ data; the changes below are the ones that mean something. Secret characters and 
 - **TE prototype 2.00 → 1.00:** besides the location-test message ([arcade_te.md](arcade_te.md#match-up-codes)), the
   prototype's ending for beating every team is a placeholder: "Whoops, this is a test game and the end has not been
   programmed in yet. sorry!", then "We'll have a new challenge for you soon. We are updating this game every few
-  days."
+  days." It scrolls over NBA Jam's champagne photo, which stays still, then thanks you for playing (`FF9CF9C0h`). Seen
+  in MAME by sending an attract-mode screen (`FF9E8C60h`) straight there. The check for it (`FF9CF900h`) is the same as
+  the final's.
+
+  <img src="images/te_proto_ending.png" alt="Tournament Edition prototype ending: WHOOPS THIS IS A TEST GAME AND THE END HAS NOT BEEN PROGRAMMED IN YET. SORRY!" width="400">
 - **TE rosters** change in almost every revision, including a trade that was called off:
   [arcade_te.md](arcade_te.md#roster-changes-between-revisions).
 - **TE 2.1 → 3.0 2/26:** the backboard shatter and the left-hand side's Fatalities check are jumped over (the

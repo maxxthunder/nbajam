@@ -256,7 +256,13 @@ Keypad keys are bits of the pad word (`$4660` + 8 × player): # `0`, 9 `1`, 6 `2
 * `16`, 7 `17`, 4 `18`, 1 `19` (Option `9`, C `13`, Up `20`-Right `23`, B `25`, Pause `28`, A `29`). Every place the
 game tests them:
 
-- `$804502`, during the boot screens: Left + 1 + 4 + 6 + 9, story mode (published).
+- `$804502`, in the title loop: Left + 1 + 4 + 6 + 9, story mode (published). It is checked once a pass, after the
+  STARRING faces, so the keys have to be held until then. Checked in BizHawk: the High Voltage logo comes back and a
+  story scrolls past it (`$805448`, text at `$BDDF48`): "OKAY, SO ADISAK AN BRIAN AN NATE WERE GOING DOWN TO THE WHITE
+  PIG FOR SOME POP AN THIS BIG GUY COMES AT US WITH A HUGE HAMMER AN PAT STARTS SCREAMIN. REAL WEIRD. ANYWAY SO WE GET
+  POP AN CHIPS AND THEYRE TOTALLY OUT OF JERKEY. BUMMER! SO HACKEY GETS THIS IDEA THAT JERKEY IS JUST REALLY OLD MEAT
+  ANYWAY. WE GO DOWN TO THE BIG PIGGY WHERE HALF THE MEAT IS OLDER THAN ME AND BUY TWO POUNDS. SUFFICE TO SAY,
+  EVERYONE BUT ME GOT SICK AN MANAGEMENT GETS REALLLLY ANGRY ABOUT THE MESS. BYE!"
 - `$806BAA`, as team select opens: 1 + 5 + 9 extended rosters, 2 + 4 + 6 a 26-team record, 4 + 7 + 8 a 27-team record
   (all published).
 - `$80332E`, every pad read: * + # on any pad jumps to the reset at `$80210A`, the standard Jaguar soft reset.
@@ -264,10 +270,22 @@ game tests them:
   **"CARTRIDGE MEMORY CLEARED"** (`$6914` = -8). Not on the published list. Checked in BizHawk.
 - After the 27-team check (`$806C0E`): if any player's record has beaten all 27 teams and Tournament Mode is off, the
   extended rosters open (`$5F28`), and **each player without a secret character gets a 1-in-5 chance** (1 in 8 when
-  their record's byte 6 is set) of a random character from the secret table (`$860CE0`). BizHawk's Jaguar core doesn't
-  send keypad 0 to 5, so 4 + 7 + 8 can't be pressed; instead a read callback set player 1's teams-beaten byte (`$5F36`)
+  their record's byte 6 is set) of a random character from the secret table (`$860CE0`). We couldn't press
+  4 + 7 + 8 in BizHawk at the time (1, 4, 6 and 9 do register, see story mode above); instead a read callback set player 1's teams-beaten byte (`$5F36`)
   to 27 just as the check read it. Team select then showed the All-Stars and both slots as random secret characters
   (Gorilla and Morty).
+
+- **A 28th coaching tip.** The tip picker (`$808F84`) normally chooses from 27. With the extended rosters open
+  (`$5F28`) and `$6918` set by a match-up code (baby mode or small players), it chooses from 28; the extra one is
+  "ADISAK ATTACK / ATTACK, MY LITTLE MONKEYS! / ATTACK" (`$86096C`). Read from the code, not seen on screen; a
+  published list mentions the tip.
+- **Packed pictures: none left over.** All 297 packed blocks from `$9C4E0C` to `$AE0000` sit end to end and each has
+  a pointer (format: literals and matches, one flag byte per eight, a zero distance ends the block). The unpacked
+  sprites before and after them, and the sound samples, weren't checked.
+
+<p align="center">
+  <img src="images/jag_story_mode.png" alt="Two moments of the Jaguar's story mode: the text scrolling past the High Voltage pylon" width="480">
+</p>
 
 <p align="center">
   <img src="images/jag_memory_cleared.png" alt="CARTRIDGE MEMORY CLEARED" width="326">
@@ -688,8 +706,10 @@ Every file on both discs was checked against the names the programs use (PlaySta
 `OVERLAY.BIN`; Saturn `0` and the other `.BIN` files):
 
 - **Saturn: one dunk clip never named.** `DUK.BIN` lists the video clips (`\ZZ\WB2DUK.AVI` ... `\YY\AH1DUK.AVI`, two
-  per team, plus `\END\END.AVI`). Phoenix has `PH4DUK.AVI` in the list but not `PH2DUK.AVI`, which is on the disc
-  (`ZZ`) with nothing pointing to it. The other 54 clips are all listed.
+  per team, plus `\END\END.AVI`). Philadelphia (`PH`; Phoenix is `SU`) has `PH4DUK.AVI` in both of its
+  slots, so `PH2DUK.AVI`, on the disc (`ZZ`), never plays. The table (`DUK.BIN` `0x21D20`) has 55 entries, and every
+  other clip is in it once. The lost clip runs 7.1 seconds: a 76ers player blocks a shot, another drives in for a dunk,
+  then a play at the basket. The PlayStation version lists both Philadelphia clips (`PH2HALF.STR`, `PH4.STR`).
 - **PlayStation: two names don't match.** `MOVIE.EXE` lists 55 clips. For the Clippers it asks for `\2\LC3.STR` and
   `\2\LC2HALF.STR`, but the disc has `LC3HALF.STR` and `LC2.STR`. All the other names match.
 - **PlayStation: `HIDDEN.BIN`** holds the secret-player portraits, including the three cut characters above.

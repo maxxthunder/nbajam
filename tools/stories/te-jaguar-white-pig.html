@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>The White Pig, the hammer and the old meat · NBA Jam Secret Codes</title>
+<meta name="description" content="Hold five buttons while Tournament Edition on the Atari Jaguar runs its title sequence, and a story about the staff, a big guy with a hammer and two pounds of old meat scrolls past. The whole text, and how to see it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/te-jaguar-white-pig.html">
+<meta property="og:title" content="The White Pig, the hammer and the old meat">
+<meta property="og:description" content="Hold five buttons through the Jaguar&#x27;s title sequence and its makers tell you about the jerky.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/jag_white_pig_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/te-jaguar-white-pig.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Tournament Edition, Atari Jaguar</p>
+  <h1>The White Pig, the hammer and the old meat</h1>
+  <p class="lede">Hold five buttons while Tournament Edition on the Atari Jaguar shows off its players, and the game stops
+    to tell you a story. It has nothing to do with basketball.</p>
+  <p class="meta">2 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/te_consoles.md#jaguar-keypad">Tournament Edition research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>5</b><small>buttons to hold</small></div>
+    <div class="fact"><b>1</b><small>big guy with a huge hammer</small></div>
+    <div class="fact"><b>2 lb</b><small>of old meat</small></div>
+    <div class="fact"><b>0</b><small>basketballs</small></div>
+  </div>
+
+  <h2>The story, in full</h2>
+  <p>The code is a published one, usually listed as "story mode". The logo of High Voltage, the studio that made this
+    version, comes back, and this scrolls up beside its power pylon, spelled the way the game spells it:</p>
+  <p><q>OKAY, SO ADISAK AN BRIAN AN NATE WERE GOING DOWN TO THE WHITE PIG FOR SOME POP AN THIS BIG GUY COMES AT US WITH A
+    HUGE HAMMER AN PAT STARTS SCREAMIN. REAL WEIRD.</q></p>
+  <p><q>ANYWAY SO WE GET POP AN CHIPS AND THEYRE TOTALLY OUT OF JERKEY. BUMMER! SO HACKEY GETS THIS IDEA THAT JERKEY IS
+    JUST REALLY OLD MEAT ANYWAY. WE GO DOWN TO THE BIG PIGGY WHERE HALF THE MEAT IS OLDER THAN ME AND BUY TWO POUNDS.</q></p>
+  <p><q>SUFFICE TO SAY, EVERYONE BUT ME GOT SICK AN MANAGEMENT GETS REALLLLY ANGRY ABOUT THE MESS. BYE!</q></p>
+
+  <figure>
+    <picture><source srcset="../img/stories/jag_white_pig.webp" type="image/webp"><img src="../img/stories/jag_white_pig.png" width="664" height="492" alt="Four moments of the story scrolling up in blue letters beside a picture of a power pylon, from OKAY, SO ADISAK AN BRIAN AN NATE WERE to BYE!"></picture>
+    <figcaption>The story on the Jaguar, beside the High Voltage pylon.</figcaption>
+  </figure>
+
+  <p>The game doesn't say who told it, or whether any of it happened.</p>
+
+  <h2>Adisak has a coaching tip, too</h2>
+  <p>The same name turns up again in the coaching tips. There are normally 27, picked at random. With the extended
+    rosters open and the baby mode or small players code on, the game picks from 28. The extra one reads <q>ADISAK
+    ATTACK</q>, <q>ATTACK, MY LITTLE MONKEYS!</q>, <q>ATTACK</q>. We read those conditions from the code and haven't seen
+    the tip on screen.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>In BizHawk's Jaguar core (Virtual Jaguar). With the five buttons held, the story came up after the STARRING faces;
+      the same run without them showed no story. The check is at <code>$804502</code>, the scroller at
+      <code>$805448</code> and the text at <code>$BDDF48</code>. The tip picker is at <code>$808F84</code> and the 28th
+      tip's text at <code>$86096C</code>.</p>
+  </details>
+
+  <div class="try">
+    <h3>See it yourself</h3>
+    <p>When the title sequence starts, hold <b>Left</b> on the pad and <b>1</b>, <b>4</b>, <b>6</b> and <b>9</b> on the
+      keypad. Keep holding until the last STARRING faces have gone by. The Jaguar's other oddities are in
+      <a href="te-jaguar-oddities.html">Doom mode, a fake CD-ROM and a player called BLARG</a>.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

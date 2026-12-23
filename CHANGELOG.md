@@ -2,6 +2,25 @@
 
 Changes to the [secret codes page](https://maxxthunder.github.io/nbajam/codes.html) and [password checker](https://maxxthunder.github.io/nbajam/). The version is shown at the bottom of each page. **Codes page** and **Checker** are what visitors see; **Notes** are the [research notes](docs/); **README** is this repo's front page.
 
+## 1.18.0 (2026-12-22)
+- **Stories:** five new ones. What each version shows for beating every team; the 198 questions in Hangtime's quiz, with
+  the jokes and the wrong answers; and the warning screens for the wrong controller, socket or console. The
+  Nintendo 64 Hangtime cartridge has 95 sounds the game can't play, about 65 of them announcer lines, with twelve to
+  listen to. And the story hidden in the Atari Jaguar's Tournament Edition, in full, with
+  the buttons that bring it up.
+- **Stories:** the shoving story is corrected. A player with Max Power can be knocked down: about half the time he
+  shrugs the shove off, and otherwise he goes down in a slower fall. The story, its summary on the stories and codes
+  pages, and the 1.15.0 entry below said it was impossible; our first test had missed the slower fall.
+  "How we checked" now says what throwing elbows does.
+- **Notes:** how a shove decides between a fall, a slower fall and nothing ([arcade_te.md](docs/arcade_te.md#shoving-and-power)),
+  and how elbows work ([same page](docs/arcade_te.md#elbows)). The 95 N64 and 13 PlayStation Hangtime sounds nothing can
+  play ([hangtime.md](docs/hangtime.md#sounds-nothing-can-play)). The Jaguar's story mode in full
+  ([te_consoles.md](docs/te_consoles.md#jaguar-keypad)). The Saturn's lost clip is Philadelphia's, not Phoenix's.
+- **Stories and codes page:** the Hangtime contest story and the trivia password card said every right answer is worth
+  2 points. Most are, but some are worth 1 or 3.
+- **Notes:** Hangtime's quiz data in the arcade, N64 and PlayStation versions ([hangtime.md](docs/hangtime.md#n64-and-playstation)),
+  the Super Nintendo Hang Time warning screens, and pictures of Tournament Edition's prototype ending.
+
 ## 1.17.0 (2026-12-22)
 - **Codes page:** the arcade Tournament Edition baby-size code is corrected to Turbo, Shoot, Pass three times, the
   order other lists give; ours had Pass first, which doesn't work. Its screenshot now comes from the code entered

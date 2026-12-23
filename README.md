@@ -1,6 +1,6 @@
 # NBA Jam and NBA Hangtime: Secret Codes and Password Checker
 
-**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.17.0](https://img.shields.io/badge/version-1.17.0-e8742c)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/nbajam/codes.html)** &nbsp; **[Password checker →](https://maxxthunder.github.io/nbajam/)** &nbsp; **[Stories →](https://maxxthunder.github.io/nbajam/stories/)** &nbsp;[![v1.18.0](https://img.shields.io/badge/version-1.18.0-e8742c)](CHANGELOG.md)
 
 <p align="center">
   <img src="tools/img/logo_nbajam.png" alt="NBA Jam" height="96">

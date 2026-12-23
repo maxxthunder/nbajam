@@ -32,6 +32,7 @@ Every picture in these notes, grouped by the page it appears on, with a link to 
 | <img src="images/te_dropped_ads.png" alt="" width="160"> | [arcade_te.md: Unused graphics](arcade_te.md#unused-graphics) | The seven scorer's-table ads dropped in rev 3.0 2/26 |
 | <img src="images/te_title.png" alt="" width="160"> | [arcade_te.md: Title screen and attract mode](arcade_te.md#title-screen-and-attract-mode) | Tournament Edition title screen |
 | <img src="images/te_arcade_ending.png" alt="" width="160"> | [arcade_te.md: Grand champion ending](arcade_te.md#grand-champion-ending) | The rev 4.0 ending: YOU HAVE DEFEATED ALL 27 NBA TEAMS! beside the gold trophy |
+| <img src="images/te_proto_ending.png" alt="" width="160"> | [variants.md](variants.md) | Tournament Edition prototype ending |
 
 ## NBA Hangtime and Maximum Hangtime
 
@@ -41,6 +42,8 @@ Every picture in these notes, grouped by the page it appears on, with a link to 
 | <img src="images/mht_arcade_ending.png" alt="" width="160"> | [hangtime.md: Arcade: grand champion endings, and the boot screens](hangtime.md#arcade-grand-champion-endings-and-the-boot-screens) | The Maximum Hangtime L1.03 ending: YOU ARE THE GRAND CHAMPION! YOU'VE GOT MAXIMUM HANGTIME! |
 | <img src="images/ht_grand_champions.png" alt="" width="160"> | [hangtime.md: Arcade: grand champion endings, and the boot screens](hangtime.md#arcade-grand-champion-endings-and-the-boot-screens) | The GRAND CHAMPIONS (DEFEATED ALL 29 NBA TEAMS) records page with TURMEL, JAPPLE and JENIFR |
 | <img src="images/ht_trivia.png" alt="" width="160"> | [hangtime.md: Arcade: the trivia contest](hangtime.md#arcade-the-trivia-contest) | A trivia question (What year was Otis Thorpe born?) and the CONGRATUATIONS !!! screen with the password EOFTCSJN |
+| <img src="images/ps_ht_trivia.png" alt="" width="160"> | [hangtime.md: N64 and PlayStation](hangtime.md#n64-and-playstation) | PlayStation trivia quiz: a question and the champion screen |
+| <img src="images/htsnes_warnings.png" alt="" width="160"> | [hangtime.md: Super Nintendo and Genesis](hangtime.md#super-nintendo-and-genesis) | Super Nintendo Hang Time: multitap and NTSC warnings |
 | <img src="images/ht_sweepstakes_rules.png" alt="" width="160"> | [hangtime.md: Arcade: the trivia contest](hangtime.md#arcade-the-trivia-contest) | The two pages of NBA HANGTIME SWEEPSTAKES OFFICIAL RULES |
 | <img src="images/ht_title.png" alt="" width="160"> | [hangtime.md: Arcade: title screen and attract mode](hangtime.md#arcade-title-screen-and-attract-mode) | NBA Hangtime title screen |
 | <img src="images/ht_attract.png" alt="" width="160"> | [hangtime.md: Arcade: title screen and attract mode](hangtime.md#arcade-title-screen-and-attract-mode) | The M DOC RAPS highlights page and the MUSIC credits page |
@@ -76,6 +79,7 @@ Every picture in these notes, grouped by the page it appears on, with a link to 
 | <img src="images/genesis_te_rainbow_arc.png" alt="" width="160"> | [te_consoles.md: Match-up codes](te_consoles.md#match-up-codes) | Ball height in one shot with and without rainbow arc |
 | <img src="images/jag_cdrom_mode.png" alt="" width="160"> | [te_consoles.md: Jaguar](te_consoles.md#jaguar) | The fake CD-ROM loading screen |
 | <img src="images/jag_doom_mode.png" alt="" width="160"> | [te_consoles.md: Jaguar](te_consoles.md#jaguar) | Doom mode: all four players with the same head |
+| <img src="images/jag_story_mode.png" alt="" width="160"> | [te_consoles.md: Jaguar keypad](te_consoles.md#jaguar-keypad) | Story mode: the text scrolling past the High Voltage pylon |
 | <img src="images/jag_memory_cleared.png" alt="" width="160"> | [te_consoles.md: Jaguar keypad](te_consoles.md#jaguar-keypad) | CARTRIDGE MEMORY CLEARED |
 | <img src="images/jag_champion_secret.png" alt="" width="160"> | [te_consoles.md: Jaguar keypad](te_consoles.md#jaguar-keypad) | Team select with a 27-team record: Gorilla and Morty, and the All-Stars |
 | <img src="images/ps_cut_characters.png" alt="" width="160"> | [te_consoles.md: PlayStation: three cut characters](te_consoles.md#playstation-three-cut-characters) | The three cut characters at team select |

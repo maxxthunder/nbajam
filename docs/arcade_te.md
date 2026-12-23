@@ -391,18 +391,41 @@ The shove routine is `FF8B1870`, NBA Jam's with three changes:
 - **Power.** The shover's Power (player record `150h`, or 9 for a player with Max Power, `@10EB1D0` bit = player, set
   by the match-up code) is subtracted from the target's. If the target is 6 or more stronger, the throw is a quarter
   as fast, and `FF953ED0` is called with `FF89A520` (probably a sound; not checked). If 7 or more stronger, a 65% roll (`28Ah`) keeps the fall; otherwise the
-  target only stumbles (`FFFED000` up, `430h` = `10h`).
-- **Max Power on the target.** The target only stumbles, always: a quarter of the throw, the same short hop, and the
-  same call.
+  target stays up (`FFFED000` up, `430h` = `10h`, too low to start a fall: see below).
+- **Max Power on the target.** A quarter of the throw, the same short hop and the same call, and a coin flip for
+  `430h`: `10h` or `18h`.
+
+`430h` is an off-balance count. `FF878B10` takes 1 off each frame and starts a fall if the result is over 30 (move
+`2Fh`; a normal shove sets `20h`) or, for a player off the floor (`400h`), 16 to 30 (move `2Eh`, slower and
+almost on the spot). At 15 or less nothing happens. So a Max Power target goes down about half the time.
 
 The player record (`FF8C4800`, `170h` bytes each) holds Pass, Power and Clutch at `140h`, `150h` and `160h`, the same
 values as slots 3, 4 and 7 of the ratings table at `FF9F2680` (checked against the halftime screen for Porter,
 Robinson, Manning and Willis). Power runs from 0 to 9.
 
 Checked in MAME with random play: of 93 shoves that passed the roll, 74 ended in the fall (move `2Fh`); most of the
-rest stumbled (`31h`, `32h`). With every player's Max Power bit set (`@10EB1D0` = `0Fh`), 0 of 89 shoves knocked
-anyone down, and the target was back in 13-19 frames instead of 32-40. With the Power gap forced to 8 at
+rest stumbled (`31h`, `32h`). With every player's Max Power bit set (`@10EB1D0` = `0Fh`), 38 of 70 shoves
+started move `2Eh`, and 29 of those were seen flat on the floor (drawn body 40 pixels high or less); measured the
+same way without it, 34 of 39 ended on the floor. An earlier version of these notes said 0 of 89: that test counted only
+move `2Fh`. With the Power gap forced to 8 at
 `FF8B22D0`, 60 of 93 fell (65%). Entering Max Power (hold Down and all three buttons at the match-up) set bit 0.
+
+### Elbows
+
+The tip says to "quickly tap" turbo with the ball; the code wants a double tap. `FF87BC70` starts move `3Ah` when the
+player has the ball on the floor (moves 4 to 7 or `0Fh`) and turbo is pressed again within 8 frames of the last
+press. It needs 5 turbo and takes 4 (read from the code), and is refused in the first quarter until about 10 seconds
+have run off (`@10EAE50`). The game also starts a twin, move `39h`, without a tap when an opponent is very close
+(within 30 units; `FF8AC600`), and computer players use it. NBA Jam has the same code (`FF88F690`, moves `31h`, `32h`)
+and the same tip.
+
+Either move calls `FF8B3070` once. Every opponent within 40 units, in any direction, has a 50% chance of being thrown
+to the floor; the target's Power isn't checked, but Max Power gets the same coin flip as against a shove. These are the
+two protected moves with the ball in the list above, so while the elbows are out a shove works only 15% of the time.
+
+Checked in MAME with random play and a double tap (2 frames on, 2 off, 2 on): 396 elbows in five one-minute runs. Of
+the opponents within 40 units and still standing, 51 of 103 went down in the next 4 frames; of those farther away, 5
+of 546. Six runs with a single tap about 100 times each gave one move `3Ah`.
 
 ## Fatigue, halftime substitutions and INJURED
 

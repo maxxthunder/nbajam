@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N7S3RHL6');</script>
+<!-- End Google Tag Manager -->
+<title>Screens that tell you off · NBA Jam Secret Codes</title>
+<meta name="description" content="Plug a mouse into NBA Jam and the game stops. The warning screens of the Super Nintendo games and the arcade cabinets, and what sets them off.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/nbajam/stories/controller-warning-screens.html">
+<meta property="og:title" content="Screens that tell you off">
+<meta property="og:description" content="Plug a mouse into NBA Jam and the game stops. The warnings hidden in these games, and what sets them off.">
+<meta property="og:image" content="https://maxxthunder.github.io/nbajam/img/stories/warnings_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/nbajam/stories/controller-warning-screens.html">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Super Nintendo and arcade</p>
+  <h1>Screens that tell you off</h1>
+  <p class="lede">Most players never saw these. Plug in the wrong controller, use the wrong socket or put the cartridge in the wrong console, and the game stops and tells you what you did.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/nbajam/blob/main/docs/secrets.md#super-nintendo-controller-warning-screens">research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>16</b><small>frames a mouse gets before NBA Jam stops</small></div>
+    <div class="fact"><b>2</b><small>the only right socket for a multitap</small></div>
+    <div class="fact"><b>4</b><small>Super Nintendo warnings here</small></div>
+    <div class="fact"><b>0</b><small>ways past them but reset or power off</small></div>
+  </div>
+
+  <h2>No mice on the court</h2>
+  <p>NBA Jam on the Super Nintendo checks its controllers on every frame. An ordinary pad always leaves four signals at zero. A mouse or a light gun doesn't, and after 16 frames of that, about a quarter of a second, the game stops: <q>PROBLEM. A DEVICE NOT SUPPORTED BY THIS PROGRAM HAS BEEN CONNECTED. PLEASE USE THE STANDARD CONTROLLERS ONLY.</q></p>
+  <p>It doesn't have to happen at power-on. Swap a pad for a mouse in the middle of a game and the game is over. Unplugging the mouse doesn't help, because the program has stopped listening. Only reset or the power switch gets you out.</p>
+
+  <h2>Wrong socket</h2>
+  <p>Four players need a multitap, and it only works in the second controller socket. Put it in the first and NBA Jam stops the same way, with <q>PLEASE SWITCH OFF AND RECONNECT TO CONNECTOR #2</q>.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/warn_jam.webp" type="image/webp"><img src="../img/stories/warn_jam.png" width="520" height="224" alt="Super Nintendo NBA Jam: PROBLEM, a device not supported by this program has been connected; and WARNING, multiplayer five adapter should not be connected to connector #1"></picture>
+    <figcaption>NBA Jam's two warnings on the Super Nintendo.</figcaption>
+  </figure>
+
+  <p>NBA Hang Time makes the same multitap check, and its makers drew a picture for it: the console, a red cross on the wrong socket and a green arrow blinking at the right one.</p>
+  <p>It has one more. Put the American cartridge in a European console and you get <q>This NTSC game pak is not designed for your Super NES/Super Famicom. Please remove the game pak from the deck.</q></p>
+
+  <figure>
+    <picture><source srcset="../img/stories/warn_hangtime.webp" type="image/webp"><img src="../img/stories/warn_hangtime.png" width="520" height="224" alt="Super Nintendo NBA Hang Time: WARNING! The Super NES MultiPlayer 5 Adapter must be connected to Controller Socket #2, with a drawing of the console; and This NTSC game pak is not designed for your Super NES/Super Famicom"></picture>
+    <figcaption>NBA Hang Time's warnings: the wrong socket, and the wrong console.</figcaption>
+  </figure>
+
+  <h2>The cabinet has complaints too</h2>
+  <p>The arcade machines check themselves when switched on. If the memory holding the operator's settings and the records has gone bad, NBA Jam tells you which chip to blame: <q>CMOS CHIP UJ11 BAD. UNABLE TO RESTORE FACTORY SETTINGS.</q> Hangtime names chip U62.</p>
+  <p>It also checks the slam switch, which is there to notice someone hitting or kicking the machine. If it's stuck closed you get <q>WARNING -- SLAM SWITCH CLOSED</q>. NBA Hangtime prints that on the same line as <q>LEVEL 1 SECURITY CHECK</q>, so neither can be read.</p>
+
+  <figure>
+    <picture><source srcset="../img/stories/warn_arcade.webp" type="image/webp"><img src="../img/stories/warn_arcade.png" width="808" height="254" alt="Arcade boot screens: NBA Jam with CMOS CHIP UJ11 BAD, and NBA Hangtime with SLAM SWITCH CLOSED printed over LEVEL 1 SECURITY CHECK"></picture>
+    <figcaption>Left: NBA Jam with bad settings memory. Right: NBA Hangtime printing one warning over another line.</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>We forced each one in an emulator, without the real hardware. For NBA Jam we set the values its check at <code>$8AA86B</code> looks at. For Hang Time we made the multitap flag and the console's region bit read as set, which leads to the routines at <code>$C30BEA</code> and <code>$C30DF8</code>. For the arcade we made the stored checksum or the slam switch read wrong while the machine started.</p>
+  </details>
+
+  <div class="try">
+    <h3>More like this</h3>
+    <p>The Genesis has a warning of its own, and a crash screen that asks you to call the developer: <a href="genesis-crash-screen.html">"Please report all the below info to Iguana"</a>.</p>
+  </div>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>
